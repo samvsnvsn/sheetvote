@@ -1,0 +1,98 @@
+# sheetvote
+
+**Trace a scroll many times, keep what the tracings agree on.**
+
+A mesh tracer that slips onto the neighbouring sheet does not notice it. The mesh goes on, smooth and plausible, and the text on it is now two texts. One tracing cannot show where that happened. Several can, because they slip in different places.
+
+sheetvote traces every place about five times from random starts. The tracings vote, spot by spot, whether two spots of a mesh lie on the same sheet; the angle between the mesh and the sheet normals is a second witness. The mesh is cut where the evidence says that it changes the sheet.
+
+![The same four starts with GrowPatch and with sheetvote, before and after the vote](docs/same_starts.png)
+
+*PHerc. 139. Each row is one start. The colour shows on which sheet every spot really lies, judged by [an independent unrolling](https://github.com/AndreasHad04/pherc139-unrolled) that sheetvote never sees. White lines are the cuts: after them blue and orange are separate patches, each on one sheet. Four of 295 starts, picked because they show the effect clearly; the table below counts all of them.*
+
+## What you can do with it
+
+- **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
+- **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
+- **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
+- **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
+
+## How much better
+
+Same random starts, same surface prediction, everything counted. *Wrong pairs*: take two spots of one patch, how often are they on different sheets?
+
+![Area against wrong pairs on two scrolls](docs/chart.png)
+
+| | area | wrong pairs before | after the vote |
+|---|---|---|---|
+| **PHerc. 139**, GrowPatch, 295 starts | 223 → 189 cm² | 13.3 % | **1.9 %** |
+| the same starts, our tracer | 914 → 816 cm² | 23.4 % | **1.5 %** |
+| **PHerc. 332**, GrowPatch, 237 starts | 615 → 335 cm² | 16.2 % | **3.1 %** |
+| the same starts, our tracer | 816 → 608 cm² | 17.8 % | **4.3 %** |
+
+The judge is always something made by hand: sheets for PHerc. 139, 303 fibres of the Vesuvius Challenge team for PHerc. 332 (spots 2 to 4 mm apart). Other scrolls, all strictness levels, larger distances and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
+
+![The same places in the CT slice](docs/sections.png)
+
+*The same four starts in the CT slice. GrowPatch crosses from sheet to sheet without leaving the papyrus, which is why such a mesh looks fine.*
+
+## The data
+
+<!-- data:begin -->
+*(table)*
+<!-- data:end -->
+
+Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases). Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
+
+## Use
+
+```bash
+pip install git+https://github.com/samvsnvsn/sheetvote
+```
+
+Python 3.10 or newer on Linux, macOS or WSL. It runs on the CPU and reads the public scans over the net, only the pieces it needs.
+
+```bash
+# a second opinion about your traces (tifxyz folders)
+sheetvote clean PHerc0139 my_trace another_trace --out cleaned
+
+# confirmed patches of a whole scroll, slab by slab; here only the first slab
+sheetvote atlas PHerc1447 --out atlas/PHerc1447 --slabs 0
+sheetvote export atlas/PHerc1447/*_s2.npz --out PHerc1447.zip --least 1
+
+# your own scan: any surface prediction as Zarr, with or without sheet normals
+sheetvote atlas MyScroll --surface https://.../surface.zarr/0 --um 9.4 --out atlas/MyScroll
+
+# measure
+sheetvote judge atlas/PHercParis4/*_s2.npz --fibres eval_fibers
+
+sheetvote scrolls      # the 36 scrolls whose published predictions it knows by name
+```
+
+`clean` writes `NAME_p00`, `NAME_p01`, ... (pieces, vertices untouched), `NAME.report.json` (area, tracings and agreement of each piece) and `NAME.cuts.json` (load it in VC3D as a point collection to see where it cut). Four traces of 2 to 3 cm² take a minute and a half on 14 cores.
+
+`atlas` needs about 13 minutes and up to 60 GB of memory for a slab of 3 cm height with 27 cores; `--rows 4` makes thinner slabs for a smaller machine. `--strictness 3` or `4` gives fewer mistakes and less area.
+
+## How it works
+
+1. **Trace** ([tracer.py](sheetvote/tracer.py)). A net grows from a random spot of the surface prediction, always on the side that is easiest to continue, with springs that keep it even and smooth. Starts go where few tracings lie so far, until every place has about five.
+2. **Vote** ([votes.py](sheetvote/votes.py)). For two spots of a mesh, 36 to 216 voxels apart: every other tracing that lies on the mesh at both says *yes*; one that lies on it at the first and on another sheet at the second says *no*. A mesh never votes about itself.
+3. **Second witness** ([fields.py](sheetvote/fields.py)). A mesh that crosses to the next sheet runs at an angle to the sheets for a while. The team's Lasagna fields know the direction of the sheets; the two detectors of [OneSheet](https://github.com/praysimanjuntak/onesheet) measure how far the mesh climbed. Where a scan has no such fields, the votes decide alone.
+4. **Cut** ([cut.py](sheetvote/cut.py)). Votes and climbs become one number per pair of spots: how much more likely than not are they on one sheet. Groups join by the *sum* of the evidence between them, so a single lucky link cannot tie two sheets together.
+5. **Choose** ([atlas.py](sheetvote/atlas.py)). The biggest confirmed piece first, others only where nothing lies yet.
+
+## What it cannot do
+
+- It works on the surface prediction. Where two sheets are glued together in the prediction over centimetres, all tracings make the same mistake and agree on it.
+- It gives patches, not a scroll. It does not say which turn a patch belongs to; the patches are meant as input for fitting and for people.
+- Confirmed means *several tracings agree*, not *a human has checked*. The error that is left is in the tables.
+- It cuts good papyrus too: with GrowPatch traces of PHerc. 332 nearly half of the area does not pass.
+
+## Credits
+
+- Surface predictions, scans, Lasagna fields, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0).
+- Slip detectors: [OneSheet](https://github.com/praysimanjuntak/onesheet) by Pray Apostel, MIT; two functions are included unchanged with their licence.
+- The independent judge of PHerc. 139: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) by AndreasHad04, CC BY-NC 4.0.
+- GrowPatch / VC3D and vc_tomography: [ScrollPrize/villa](https://github.com/ScrollPrize/villa).
+
+The code is MIT. The patches are derived from Vesuvius Challenge data and are CC BY-NC 4.0. The code was written with AI assistance (Claude).

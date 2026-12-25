@@ -1,0 +1,5 @@
+__pycache__/
+*.egg-info/
+*.npz
+!sheetvote/evidence.npz
+.pytest_cache/

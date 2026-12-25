@@ -1,0 +1,141 @@
+"""A small made-up scroll: parallel wavy sheets, two of which are glued together in one spot.  No download, about a minute.
+
+A tracer that walks through the glued spot may come out on the wrong sheet.  Votes must find exactly those places.
+"""
+import numpy as np
+import pytest
+
+from sheetvote import atlas, clean, cut, tifxyz, tracer
+from sheetvote.scrolls import Scroll
+from sheetvote.surface import Surface
+from sheetvote.votes import STEP, Voters
+
+SPACING = 16.0                                                   # voxels between two sheets
+SHAPE = (640, 256, 640)
+
+
+def sheet_height(z, x, k):
+    return 40 + SPACING * k + 6 * np.sin(z / 90.0) + 5 * np.cos(x / 70.0)
+
+
+def sheet_number(p):
+    """Which sheet a point lies on (a float; whole numbers are the middles of the sheets)."""
+    return (p[..., 1] - sheet_height(p[..., 0], p[..., 2], 0)) / SPACING
+
+
+@pytest.fixture(scope="module")
+def scroll():
+    z, x = np.meshgrid(np.arange(SHAPE[0]), np.arange(SHAPE[2]), indexing="ij")
+    volume = np.zeros(SHAPE, bool)
+    for k in range(11):
+        h = sheet_height(z, x, k)
+        for d in range(-3, 4):
+            volume[z, np.rint(h + d).astype(int), x] = True
+    # a bridge from sheet 5 to sheet 6: the prediction leads from one to the other, and both sheets have a hole behind it
+    bridge = (np.abs(z - 320) < 90) & (np.abs(x - 320) < 45)
+    zb, xb = z[bridge], x[bridge]
+    t = np.clip((xb - 275) / 90.0, 0, 1)
+    low, high = sheet_height(zb, xb, 5), sheet_height(zb, xb, 6)
+    for d in range(-12, 29):
+        volume[zb, np.rint(low + d).astype(int), xb] = False
+    for d in range(-3, 4):
+        volume[zb, np.rint(low + (high - low) * t + d).astype(int), xb] = True
+    return Surface(np.packbits(volume, axis=2), np.zeros(3, int), int(volume.sum()))
+
+
+@pytest.fixture(scope="module")
+def tracings(scroll):
+    return atlas.trace_many(scroll, 60, seed=1, jobs=4)
+
+
+def wrong_pairs(number):
+    """Share of pairs of places that lie on different sheets."""
+    number = np.rint(number[np.isfinite(number)])
+    share = np.unique(number, return_counts=True)[1] / max(len(number), 1)
+    return 1 - (share ** 2).sum()
+
+
+def test_tracer_follows_a_free_sheet(scroll):
+    centre = np.array([320.0, sheet_height(320, 320, 2), 320.0])
+    net, _ = tracer.grow(scroll.bits, tracer.seed_net(centre, np.array([0, 1.0, 0]), np.array([1.0, 0, 0])))
+    number = sheet_number(net)
+    assert np.isfinite(number).sum() > 1500
+    assert np.nanmax(np.abs(number - 2)) < 0.25
+
+
+def test_votes_cut_the_wrong_turn(scroll, tracings):
+    judged = atlas.judge_all(tracings, Voters(tracings), None, np.zeros(3), [2.0], 4)
+    before, after = [], []
+    for net, (cuts, *_) in zip(tracings, judged):
+        number = sheet_number(net[::STEP, ::STEP])
+        before.append((np.isfinite(number).sum(), wrong_pairs(number)))
+        for k in range(cuts[0].max() + 1):
+            after.append(((cuts[0] == k).sum(), wrong_pairs(number[cuts[0] == k])))
+    before, after = np.array(before), np.array(after)
+    rate = lambda t: (t[:, 0] * t[:, 1]).sum() / t[:, 0].sum()
+    assert rate(before) > 0.02, "the made-up scroll is too easy: nothing went wrong"
+    assert rate(after) < 0.2 * rate(before)
+    assert after[:, 0].sum() > 0.6 * before[:, 0].sum(), "too much was thrown away"
+
+
+def test_choice_has_no_repeats(scroll, tracings):
+    judged = atlas.judge_all(tracings, Voters(tracings), None, np.zeros(3), [2.0], 4)
+    chosen = atlas.choose(tracings, [j[0][0] for j in judged], scroll.shape, 0, SHAPE[0], least=300)
+    assert chosen
+    seen = np.zeros([n // 24 + 1 for n in SHAPE], int)
+    for i, mask, _ in chosen:
+        cell = np.unique((tracings[i][mask] // 24).astype(int), axis=0)
+        seen[tuple(cell.T)] += 1
+    assert np.mean(seen[seen > 0] > 2) < 0.1                     # neighbouring sheets share cells, repeats would pile up
+
+
+def test_contraction_sums_the_evidence():
+    # 0-1 and 2-3 belong together; one strong link 1-2 is outvoted by three links that say no
+    a, b = np.array([0, 2, 1, 0, 0, 1]), np.array([1, 3, 2, 2, 3, 3])
+    group = cut.contract(4, a, b, np.array([5.0, 5.0, 3.0, -2.0, -2.0, -2.0]))
+    assert group[0] == group[1] and group[2] == group[3] and group[0] != group[2]
+
+
+def test_files_round_trip(tmp_path, tracings):
+    net = tifxyz.resample(tracings[0], tifxyz.SPACING / tracer.NODE)
+    votes, agree = np.full(net.shape[:2], 7), np.full(net.shape[:2], 0.9)
+    tifxyz.pack(tmp_path / "a.npz", [(net, votes, agree, 1.0)] * 2, dict(level=0))
+    patches, meta = tifxyz.unpack(tmp_path / "a.npz")
+    assert len(patches) == 2 and np.nanmax(np.abs(patches[1][0] - net)) <= 1 / 32 + 1e-3
+    assert (np.isfinite(patches[1][0]) == np.isfinite(net)).all()
+    tifxyz.write_tifxyz(tmp_path, "patch", tifxyz.tifxyz_files(net, spacing=20, um=9.6, votes=votes))
+    back, head = tifxyz.read_tifxyz(tmp_path / "patch")
+    assert np.nanmax(np.abs(back - net)) < 1e-3 and head["scale"] == [0.05, 0.05]
+
+
+@pytest.mark.parametrize("band", [3072, 250])                    # the trace in one go, and in three bands of slices
+def test_clean_cuts_a_foreign_trace(tmp_path, scroll, monkeypatch, band):
+    """A trace that changes from sheet 5 to sheet 6 comes back in pieces that do not."""
+    z, x = np.meshgrid(np.arange(60, 580, 20.0), np.arange(60, 580, 20.0), indexing="ij")
+    k = np.clip((x - 275) / 90, 0, 1)
+    y = sheet_height(z, x, 5) + SPACING * k
+    trace = np.stack([z, y, x], -1)
+    tifxyz.write_tifxyz(tmp_path, "trace", tifxyz.tifxyz_files(trace, spacing=20, um=9.6))
+
+    class Volume:
+        chunk, shape = 64, np.array(SHAPE)
+
+        def __init__(self, *_):
+            pass
+
+    monkeypatch.setattr(clean, "Volume", Volume)
+    monkeypatch.setattr(clean, "BAND", band)
+    monkeypatch.setattr(clean, "load_surface", lambda *_: scroll)
+    monkeypatch.setattr(clean, "starts_needed", lambda *_: 40)
+    clean.clean([str(tmp_path / "trace")], Scroll("made-up", "", 0, 9.6, ""), str(tmp_path / "out"), jobs=4)
+    pieces = []
+    for folder in (p for p in (tmp_path / "out").iterdir() if p.is_dir()):
+        net, head = tifxyz.read_tifxyz(folder)
+        row, column = head["first_row_column"]
+        pieces.append(np.full(trace.shape, np.nan))
+        pieces[-1][row:row + net.shape[0], column:column + net.shape[1]] = net
+        assert np.nanmax(np.abs(pieces[-1] - trace)) < 1e-3      # no vertex has moved
+    assert len(pieces) >= 2
+    on_the_way = (x > 275) & (x < 365)                           # between the sheets there is no right answer
+    assert wrong_pairs(np.where(on_the_way, np.nan, sheet_number(trace))) > 0.4
+    assert max(wrong_pairs(np.where(on_the_way, np.nan, sheet_number(p))) for p in pieces) < 0.02

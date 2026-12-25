@@ -1,0 +1,115 @@
+"""sheetvote atlas | clean | export | judge | scrolls"""
+from __future__ import annotations
+
+import argparse
+import os
+import zipfile
+
+import numpy as np
+
+from . import scrolls, tifxyz
+from .parallel import usable_cores
+
+
+def _scroll(args) -> scrolls.Scroll:
+    if not args.surface:
+        return scrolls.find(args.scroll)
+    if not args.um:
+        raise SystemExit("--surface needs --um, the voxel size of that volume")
+    return scrolls.Scroll(args.scroll, args.volume or "", 0, args.um, args.surface, args.fields or [], 0)
+
+
+def _source(parser):
+    parser.add_argument("scroll", help="name in scrolls.json, for example PHerc0332")
+    parser.add_argument("--surface", help="your own surface prediction instead: Zarr v2 of bytes (folder or URL), surface > 127")
+    parser.add_argument("--um", type=float, help="voxel size of --surface")
+    parser.add_argument("--volume", help="name of the scan, only written into the results")
+    parser.add_argument("--fields", nargs=3, metavar=("NX", "NY", "GRAD_MAG"), help="sheet normals for --surface; without them only the votes decide")
+    parser.add_argument("--tracings", type=float, default=5, help="tracings wanted on every place (5)")
+    parser.add_argument("--jobs", type=int, default=usable_cores())
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="sheetvote", description="Papyrus sheets by vote: trace many times, keep what the tracings agree on.")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    p = commands.add_parser("atlas", help="confirmed patches of a whole scroll")
+    _source(p)
+    p.add_argument("--out", required=True)
+    p.add_argument("--slabs", help="only these, for example 0-2 (default: all)")
+    p.add_argument("--rows", type=int, default=16, help="height of a slab in chunks (16 = 3072 voxels); less needs less memory")
+    p.add_argument("--strictness", type=lambda s: [float(v) for v in s.split(",")], default=[2.0], help="2 (default); 3 or 4 = fewer mistakes, less area; a list writes a file for each")
+
+    p = commands.add_parser("clean", help="a second opinion about existing traces: cut them where they change the sheet")
+    _source(p)
+    p.add_argument("traces", nargs="+", help="tifxyz folders")
+    p.add_argument("--level", type=int, default=0, help="level of the scan whose voxels the traces are in: 0 = full scan (default), 2 = grown on a level 2 prediction")
+    p.add_argument("--out", required=True)
+    p.add_argument("--strictness", type=float, default=2.0)
+    p.add_argument("--least", type=float, default=0.0, help="smallest piece to write, cm2")
+
+    p = commands.add_parser("export", help="files of the atlas -> tifxyz folders or one zip")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--out", required=True, help="a folder, or a name that ends with .zip")
+    p.add_argument("--least", type=float, default=0.0, help="smallest patch, cm2")
+
+    p = commands.add_parser("judge", help="how often does a patch change the sheet, by hand-traced fibres or sheets")
+    p.add_argument("patches", nargs="+", help="files of the atlas or folders with tifxyz patches")
+    p.add_argument("--fibres", help="folder of vc3d_fiber json files of the same scan, in full voxels")
+    p.add_argument("--sheets", help="folder with tifxyz folders of hand-made sheets of the same scan, in full voxels")
+    p.add_argument("--level", type=int, default=2, help="level of the patches (2)")
+    p.add_argument("--um", type=float, default=9.6, help="voxel size at that level")
+    p.add_argument("--jobs", type=int, default=usable_cores())
+
+    commands.add_parser("scrolls", help="scrolls with public surface predictions")
+    args = parser.parse_args(argv)
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+    if args.command == "scrolls":
+        for name, d in scrolls.known().items():
+            print(f"{name:12s} {d['volume']} level {d['level']} {d['um']:6.3f} um  {'votes + sheet normals' if d.get('fields') else 'votes only'}")
+    elif args.command == "atlas":
+        from .atlas import make_slab
+        from .volume import Volume
+        scroll = _scroll(args)
+        volume = Volume(scroll.surface, 0)
+        slabs = range(0, -(-int(volume.shape[0]) // volume.chunk), args.rows)
+        if args.slabs:
+            a, _, b = args.slabs.partition("-")
+            slabs = slabs[int(a):int(b or a) + 1]
+        for row in slabs:
+            make_slab(scroll, args.out, row, rows=args.rows, tracings=args.tracings, strictness=args.strictness, jobs=args.jobs)
+    elif args.command == "clean":
+        from .clean import clean
+        clean(args.traces, _scroll(args), args.out, level=args.level, tracings=args.tracings, strictness=args.strictness, jobs=args.jobs, least_cm2=args.least)
+    elif args.command == "export":
+        export(args.files, args.out, args.least)
+    elif args.command == "judge":
+        from .judge import report
+        if not (args.fibres or args.sheets):
+            parser.error("judge needs --fibres or --sheets")
+        report(args.patches, args.fibres, args.sheets, args.level, args.um, args.jobs)
+
+
+def export(files, out, least=0.0):
+    target = zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) if out.endswith(".zip") else out
+    count, total = 0, 0.0
+    for file in files:
+        patches, meta = tifxyz.unpack(file)
+        for k, (net, votes, agree) in enumerate(patches):
+            factor, ok = 2 ** meta["level"], np.isfinite(net[..., 0])
+            cm2 = float(ok.sum()) * (meta["spacing"] * meta["um"] * 1e-4) ** 2
+            if cm2 < least:
+                continue
+            name = f"{os.path.basename(file)[:-4]}_{k:05d}"
+            tifxyz.write_tifxyz(target, name, tifxyz.tifxyz_files(
+                net * factor, spacing=meta["spacing"] * factor, um=meta["um"] / factor, votes=votes, uuid=name, volume=meta["volume"],
+                source="sheetvote", votes_median=int(np.median(votes[ok])), agreement=round(float(agree[ok].mean()), 3)))
+            count, total = count + 1, total + cm2
+    if isinstance(target, zipfile.ZipFile):
+        target.close()
+    print(f"{count} patches, {total:.0f} cm2 -> {out}")
+
+
+if __name__ == "__main__":
+    main()
