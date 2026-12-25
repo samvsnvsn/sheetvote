@@ -10,6 +10,12 @@ sheetvote traces every place about five times from random starts. The tracings v
 
 *PHerc. 139. Each row is one start. The colour shows on which sheet every spot really lies, judged by [an independent unrolling](https://github.com/AndreasHad04/pherc139-unrolled) that sheetvote never sees. White lines are the cuts: after them blue and orange are separate patches, each on one sheet. Four of 295 starts, picked because they show the effect clearly; the table below counts all of them.*
 
+## What a slip does to the text
+
+![Sheet w046 as published, the same sheet cut by sheetvote, and sheet w045 at the same place](docs/text.png)
+
+*Two published sheets of PHerc. 139, read by the team's ink model (public data). In the middle of w046 the mesh lies on the next sheet: the lines of writing stop at the dashed line, and pieces of another text stand there. sheetvote cuts this piece out (orange; grey: other small pieces) without looking at the ink. Right: the published sheet w045 is on the right sheet here, and the lines go on. The unrolled scroll agrees: turn 42 around the piece, 43 inside it, 42 on w045.*
+
 ## What you can do with it
 
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
@@ -72,6 +78,19 @@ pip install git+https://github.com/samvsnvsn/sheetvote
 ```
 
 Python 3.10 or newer on Linux, macOS or WSL. It runs on the CPU and reads the public scans over the net, only the pieces it needs.
+
+Try it on one of the team's unverified traces of Paris 4. By the hand-traced fibres 29 % of its pairs are wrong. Half a minute on 8 cores:
+
+```bash
+T=auto_grown_20260421092005954_region_002
+for f in x.tif y.tif z.tif meta.json; do
+  curl -sfL --create-dirs -o trace/$f https://huggingface.co/buckets/scrollprize/datasets/resolve/spiral/PHercParis4/unverified_patches/$T/$f
+done
+sheetvote clean PHercParis4 trace --level 2 --out cleaned
+# trace: 0.86 cm2, 0.70 cm2 confirmed in 3 pieces
+```
+
+`--level 2`: this trace is in the voxels of level 2 of the scan. Traces in full-scan voxels need no `--level`.
 
 ```bash
 # a second opinion about your traces (tifxyz folders)
