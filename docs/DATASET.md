@@ -12,11 +12,13 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 `patches.csv` lists every patch with its area (cm²), its lowest and highest slice, how many other tracings lie on it (median) and how far they agree. Use it to take only what you need, for example patches of 1 cm² and more.
 
 <!-- data:begin -->
-| scroll | scan | voxel | `_s2`: patches | area | confirmed | wrong pairs | `_s4`: patches | area | confirmed | wrong pairs |
+| scroll | scan | voxel | `_s2`: patches | area | confirmed | wrong pairs (area judged) | `_s4`: patches | area | confirmed | wrong pairs (area judged) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| PHerc. 211 | `20250821151803` | 9.362 µm | 11,171 | 2,583 cm² | 62 % | 4.0 % | 5,585 | 1,054 cm² | 29 % | 1.2 % |
-| PHerc. 1203 | `20250820131727` | 9.362 µm | 12,784 | 2,672 cm² | 63 % | 6.1 % | 5,502 | 931 cm² | 26 % | 2.5 % |
-| PHerc. 1447 | `20250521151220` | 8.64 µm | 19,928 | 5,620 cm² | 75 % | 2.9 % | 15,690 | 3,187 cm² | 46 % | 1.2 % |
+| PHerc. 191 | `20250821151635` | 9.362 µm | 12,590 | 2,570 cm² | 59 % | 6.3 % (4.2 cm²) | 5,515 | 932 cm² | 25 % | 0.8 % (1.6 cm²) |
+| PHerc. 211 | `20250821151803` | 9.362 µm | 11,171 | 2,583 cm² | 62 % | 4.0 % (10 cm²) | 5,585 | 1,054 cm² | 29 % | 1.2 % (6.1 cm²) |
+| PHerc. 257 | `20250821151750` | 9.362 µm | 7,760 | 1,309 cm² | 53 % | 9.6 % (1.0 cm²) | 2,054 | 327 cm² | 17 % | 12.1 % (0.3 cm²) |
+| PHerc. 1203 | `20250820131727` | 9.362 µm | 12,784 | 2,672 cm² | 63 % | 6.1 % (69 cm²) | 5,502 | 931 cm² | 26 % | 2.5 % (36 cm²) |
+| PHerc. 1447 | `20250521151220` | 8.64 µm | 19,928 | 5,620 cm² | 75 % | 2.9 % (160 cm²) | 15,690 | 3,187 cm² | 46 % | 1.2 % (114 cm²) |
 <!-- data:end -->
 
 *Confirmed* is the share of everything traced in the scroll that passed the vote. It is high where a scroll is easy to follow and falls where sheets are pressed together. *Wrong pairs* is explained [below](#how-good-are-they).

@@ -6,9 +6,10 @@ import numpy as np
 import pytest
 
 from sheetvote import atlas, clean, cut, tifxyz, tracer
+from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface
-from sheetvote.votes import STEP, Voters
+from sheetvote.votes import LINKS, STEP, Voters
 
 SPACING = 16.0                                                   # voxels between two sheets
 SHAPE = (640, 256, 640)
@@ -141,3 +142,16 @@ def test_clean_cuts_a_foreign_trace(tmp_path, scroll, monkeypatch, band):
     on_the_way = (x > 275) & (x < 365)                           # between the sheets there is no right answer
     assert wrong_pairs(np.where(on_the_way, np.nan, sheet_number(trace))) > 0.4
     assert max(wrong_pairs(np.where(on_the_way, np.nan, sheet_number(p))) for p in pieces) < 0.02
+
+
+@pytest.mark.parametrize("rows", [1, 2, 3, 40])
+def test_climbs_of_narrow_strips(rows):
+    """Any strip gets an answer; one too narrow for the coarse grid gets "unknown"."""
+    class Flat(Fields):
+        frame = staticmethod(lambda p: p[..., ::-1])
+        sample = staticmethod(lambda p: (np.broadcast_to([0, 1.0, 0], p.shape), np.full(p.shape[:-1], 0.05)))
+
+    z, x = np.meshgrid(np.arange(rows) * 12.0, np.arange(40) * 12.0, indexing="ij")
+    climbs = object.__new__(Flat).climbs(np.stack([z, 0 * z, x], -1))
+    assert set(climbs) == set(LINKS)
+    assert (np.concatenate([c.ravel() for c in climbs.values()]) == UNKNOWN).all() == (rows <= THIN)

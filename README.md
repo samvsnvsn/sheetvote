@@ -44,12 +44,14 @@ Other scrolls, larger distances, a control, and what the judges themselves get w
 Confirmed patches for the scrolls of the 2027 ink detection prize, traced without a single hand-set point. *Wrong pairs* is measured with [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), patches that somebody else traced on the same scans.
 
 <!-- data:begin -->
-| scroll | patches | area | of it below the reserved third | mean patch | wrong pairs |
+| scroll | patches | area | of it below the reserved third | mean patch | wrong pairs (area judged) |
 |---|---|---|---|---|---|
-| PHerc. 211 | 11,171 | 2,583 cm² | 1,933 cm² | 0.9 cm² | 4.0 % |
-| PHerc. 1203 | 12,784 | 2,672 cm² | 1,795 cm² | 0.7 cm² | 6.1 % |
-| PHerc. 1447 | 19,928 | 5,620 cm² | 4,461 cm² | 1.1 cm² | 2.9 % |
-| **all 3** | **43,883** | **10,875 cm²** | **8,189 cm²** | | |
+| PHerc. 191 | 12,590 | 2,570 cm² | 1,758 cm² | 0.7 cm² | 6.3 % (4.2 cm²) |
+| PHerc. 211 | 11,171 | 2,583 cm² | 1,933 cm² | 0.9 cm² | 4.0 % (10 cm²) |
+| PHerc. 257 | 7,760 | 1,309 cm² | 671 cm² | 0.6 cm² | 9.6 % (1.0 cm²) |
+| PHerc. 1203 | 12,784 | 2,672 cm² | 1,795 cm² | 0.7 cm² | 6.1 % (69 cm²) |
+| PHerc. 1447 | 19,928 | 5,620 cm² | 4,461 cm² | 1.1 cm² | 2.9 % (160 cm²) |
+| **all 5** | **64,233** | **14,753 cm²** | **10,618 cm²** | | |
 <!-- data:end -->
 
 Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).

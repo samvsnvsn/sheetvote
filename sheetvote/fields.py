@@ -93,6 +93,8 @@ class Fields:
         """For every link of votes.LINKS the highest score on the straight way between its ends (x 50, 255 = unknown)."""
         points = self.frame(net[::THIN, ::THIN])
         ok = np.isfinite(points[..., 0])
+        if min(ok.shape) < 2:                                    # a single row of points faces nowhere
+            return {link: np.full(net[::STEP, ::STEP].shape[:2], UNKNOWN, "u1") for link in LINKS}
         n, density = np.full(points.shape, np.nan), np.full(ok.shape, np.nan)
         n[ok], density[ok] = self.sample(points[ok])
         with np.errstate(all="ignore"):
