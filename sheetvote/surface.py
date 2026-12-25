@@ -1,13 +1,19 @@
 """The binary surface prediction of one box of a scroll, eight voxels in a byte, shared by all workers."""
 from __future__ import annotations
 
+import copy
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.ndimage import label, uniform_filter
 
 from .parallel import forked, shared_zeros
 from .volume import Volume
+from .votes import normals
+
+REACH = 24                                                       # voxels; empty scan closer than this means the wall of the mask ..
+CROWDED = 0.15                                                   # .. unless this share of the voxels around is surface (papyrus: 0.18 to 0.30)
 
 _TARGET = {}                                                     # what the forked readers write into
 
@@ -58,7 +64,7 @@ def load_surface(volume: Volume, chunks: np.ndarray, jobs: int = 24) -> Surface 
 
 
 class Scan:
-    """A coarse copy of the masked scan inside a box.  The prediction also marks the walls of the mask, where no papyrus is."""
+    """A coarse copy of a scan inside a box."""
 
     def __init__(self, root: str, level: int, voxel: int, low, high):
         volume = Volume(root, level)
@@ -72,8 +78,31 @@ class Scan:
                 if block is not None:
                     self.data[tuple(slice(i * c, (i + 1) * c) for i in k)] = block
 
-    def filled(self, net) -> float:
-        """Share of the nodes that lie inside the masked scan."""
-        i = (net[np.isfinite(net[..., 0])] // self.voxel).astype(int) - self.low
-        i = i[((i >= 0) & (i < self.data.shape)).all(1)]
-        return float((self.data[tuple(i.T)] > 0).mean()) if len(i) else 0.0
+    def at(self, points):
+        """The voxels around these points; 0 outside the box."""
+        i = (points // self.voxel).astype(int) - self.low
+        inside = ((i >= 0) & (i < self.data.shape)).all(-1)
+        i[~inside] = 0
+        return np.where(inside, self.data[i[..., 0], i[..., 1], i[..., 2]], 0)
+
+
+class Walls:
+    """Patches that are no papyrus.  The prediction also marks the holder of the scroll and, where the scan was masked, the
+    wall of the mask; nothing disturbs a tracing there, so the vote confirms it.  The scroll is the largest connected part of
+    the masked scan.  A patch on the wall has empty scan close to it and hardly any other sheets around."""
+
+    def __init__(self, scroll, low, high):
+        self.scan = Scan(scroll.scan, scroll.scan_level, 2 ** (scroll.scan_level - scroll.level), (0, 0, 0), (10 ** 6,) * 3)
+        parts, _ = label(self.scan.data[::2, ::2, ::2] > 0)
+        self.scroll = copy.copy(self.scan)
+        self.scroll.voxel, self.scroll.data = 2 * self.scan.voxel, parts == np.bincount(parts.ravel())[1:].argmax() + 1
+        self.sheets = Scan(scroll.surface, 4, 16, np.asarray(low) - 64, np.asarray(high) + 64)
+        self.sheets.data = uniform_filter(self.sheets.data.astype("f4") / 255, 5)   # share of surface voxels, 80 voxels around
+
+    def has(self, net) -> bool:
+        ok = np.isfinite(net[..., 0])
+        x, n = net[ok], normals(net)[ok]
+        if self.scroll.at(x).mean() < 0.5:
+            return True
+        empty = any((self.scan.at(x + d * n) == 0).any() for d in range(-REACH, REACH + 1, 8))
+        return bool(empty and np.median(self.sheets.at(x)) < CROWDED)

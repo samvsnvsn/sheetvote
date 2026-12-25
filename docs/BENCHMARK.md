@@ -101,6 +101,22 @@ One thing speaks for us here: our evidence tables were learned on PHerc. 139, On
 
 To repeat it: `sheetvote clean PHerc0139 wraps/w* --out cleaned`, then [`bench/onesheet_judge.py`](../bench/onesheet_judge.py) puts the pieces into the layout that `wraps_check.py` reads.
 
+## 4,793 unverified traces of Paris 4, next to OneSheet
+
+The other way round: the scroll OneSheet was tuned on, and on which our tables were not. The team publishes its [unverified traces](https://huggingface.co/buckets/scrollprize/datasets/tree/spiral/PHercParis4/unverified_patches) of Paris 4, and the author of OneSheet publishes his cut of all of them. These are the 4,793 traces that lie between z 10,200 and 13,650, where the 645 hand-traced fibres are densest. In brackets: 95 % interval, from drawing the traces anew 400 times.
+
+| | area kept | mean piece | 2 to 4 mm | 4 to 8 mm | 8 to 15 mm |
+|---|---|---|---|---|---|
+| as published | 1,818 cm² | 0.49 cm² | 6.3 % (5.7 to 7.0) | 10.1 % (8.4 to 11.9) | 7.3 % (2.7 to 13.6) |
+| tiles of 32 × 32 vertices | 100 % | 0.29 cm² | 6.5 % (5.7 to 7.2) | 9.9 % (8.1 to 11.9) | too small |
+| OneSheet | 58.7 % | 0.34 cm² | 1.5 % (0.9 to 2.1) | 2.9 % (0.9 to 5.4) | 3.9 % (0.0 to 9.2) |
+| `sheetvote clean`, 1 | 86.6 % | 0.39 cm² | 1.5 % (1.0 to 1.9) | 2.5 % (1.3 to 4.0) | 3.6 % (0.3 to 9.8) |
+| **`sheetvote clean`, 2 (default)** | **81.0 %** | **0.36 cm²** | **1.4 % (1.0 to 1.9)** | **2.2 % (1.1 to 3.5)** | **1.7 % (0.0 to 5.4)** |
+| `sheetvote clean`, 3 | 73.0 % | 0.32 cm² | 1.2 % (0.7 to 1.8) | 2.3 % (0.9 to 3.8) | 2.1 % (0.0 to 6.1) |
+| `sheetvote clean`, 4 | 61.0 % | 0.28 cm² | 1.0 % (0.5 to 1.5) | 1.9 % (0.4 to 3.9) | 2.4 % (0.0 to 7.8) |
+
+The rate of mistakes is the same; the difference is the area. 1,473 cm² pass instead of 1,068. These traces are short and most of them are clean already, so there is less to gain here than on the long sheets of PHerc. 139.
+
 ## More scrolls
 
 Whole slabs of `sheetvote atlas`, strictness 2, 3 and 4.

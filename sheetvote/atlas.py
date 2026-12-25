@@ -17,7 +17,7 @@ from . import cut, tifxyz, tracer
 from .fields import Fields
 from .parallel import forked, shared_zeros
 from .scrolls import Scroll
-from .surface import Scan, Surface, load_surface
+from .surface import Surface, Walls, load_surface
 from .volume import Volume
 from .votes import STEP, Voters, ends, normals
 
@@ -259,18 +259,18 @@ def make_slab(scroll: Scroll, folder: str, row: int, *, rows=16, tracings=5.0, s
     raw = sum(int(np.isfinite(net[..., 0]).sum()) for net in nets) * node
     say(f"{scroll.name} z {row * c} of {int(volume.shape[0])}: read {loaded - begin:.0f} s, {len(nets)} tracings from "
         f"{count} starts ({raw:.0f} cm2) {traced - loaded:.0f} s, evidence {time.time() - traced:.0f} s")
-    scan = Scan(scroll.scan, scroll.scan_level, 2 ** (scroll.scan_level - scroll.level), surface.origin, surface.origin + surface.shape) if scroll.scan else None
+    walls = Walls(scroll, surface.origin, surface.origin + surface.shape) if scroll.scan else None
     z = row * c - surface.origin[0], min((row + rows) * c, int(volume.shape[0])) - surface.origin[0]
     for k, name in enumerate(names):
         cuts = [j[0][k] for j in judged]
         chosen = choose(nets, cuts, surface.shape, *z)
-        patches = []
+        patches, unique = [], 0.0
         for i, mask, new in chosen:
             piece = cut_out(nets[i], mask, judged[i][1], judged[i][2], surface.origin)
-            if piece and (scan is None or scan.filled(piece[0]) > 0.5):
+            if piece and not (walls and walls.has(piece[0])):
                 patches.append((*piece, new))
+                unique += float(mask.sum()) * new * node
         confirmed = sum(int((q >= 0).sum()) for q in cuts) * STEP ** 2 * node / raw
-        unique = sum(float(mask.sum()) * new for _, mask, new in chosen) * node
         meta = dict(scroll=scroll.name, volume=scroll.volume, level=scroll.level, um=scroll.um, spacing=tifxyz.SPACING,
                     z=[row * c, int(z[1] + surface.origin[0])], starts=count, tracings=len(nets), raw_cm2=round(raw, 1),
                     confirmed_share=round(confirmed, 3), unique_cm2=round(unique, 1), strictness=strictness[k])

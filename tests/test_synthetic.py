@@ -5,10 +5,10 @@ A tracer that walks through the glued spot may come out on the wrong sheet.  Vot
 import numpy as np
 import pytest
 
-from sheetvote import atlas, clean, cut, tifxyz, tracer
+from sheetvote import atlas, clean, cut, surface, tifxyz, tracer
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
-from sheetvote.surface import Surface
+from sheetvote.surface import Surface, Walls
 from sheetvote.votes import LINKS, STEP, Voters
 
 SPACING = 16.0                                                   # voxels between two sheets
@@ -155,3 +155,28 @@ def test_climbs_of_narrow_strips(rows):
     climbs = object.__new__(Flat).climbs(np.stack([z, 0 * z, x], -1))
     assert set(climbs) == set(LINKS)
     assert (np.concatenate([c.ravel() for c in climbs.values()]) == UNKNOWN).all() == (rows <= THIN)
+
+
+def test_patches_that_are_no_papyrus(monkeypatch):
+    """The scan is masked below y = 160 and has a holder below z = 64; sheets begin at y = 224."""
+    cells = {"scan": np.full((40, 40, 40), 100, "u1"), "surface": np.full((40, 40, 40), 64, "u1")}
+    cells["scan"][:, :10] = 0
+    cells["scan"][4:8] = 0
+    cells["surface"][:, :14] = 20
+
+    class Volume:
+        chunk, shape = 40, np.full(3, 40)
+
+        def __init__(self, root, _):
+            self.read = lambda k: cells[root]
+
+    monkeypatch.setattr(surface, "Volume", Volume)
+    walls = Walls(Scroll("made-up", "", 0, 9.6, "surface", scan="scan", scan_level=4), (0, 0, 0), (640, 640, 640))
+    z, x = np.meshgrid(np.arange(160, 560, 20.0), np.arange(160, 560, 20.0), indexing="ij")
+    at = lambda y, dz=0: np.stack([z + dz, 0 * z + y, x], -1)
+    assert walls.has(at(120.0)) and walls.has(at(165.0))         # outside, on the wall
+    assert not walls.has(at(200.0)) and not walls.has(at(400.0))
+    assert walls.has(at(400.0)[:3] * [0, 1, 1] + [30, 0, 0])     # in the holder
+    cells["surface"][:] = 64                                     # sheets right at the wall: this is the outermost one
+    walls = Walls(Scroll("made-up", "", 0, 9.6, "surface", scan="scan", scan_level=4), (0, 0, 0), (640, 640, 640))
+    assert not walls.has(at(165.0))

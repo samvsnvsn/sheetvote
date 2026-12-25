@@ -31,7 +31,11 @@ Same random starts, same surface prediction, everything counted. *Wrong pairs*: 
 | the same starts, our tracer | 816 → 608 cm² | 17.8 % | **4.3 %** |
 | **PHerc. 139**, the 37 published sheets | 1,469 → 1,201 cm² | 30.5 % | **6.7 %** |
 
-The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets. Those 37 sheets are the test that [OneSheet](https://github.com/praysimanjuntak/onesheet) published. It leaves 5.5 % wrong pairs on 60 % of the area; sheetvote leaves 4.8 % on 75 % (strictness 3) or 3.1 % on 65 % (strictness 4).
+The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets.
+
+[OneSheet](https://github.com/praysimanjuntak/onesheet) is the other tool that cuts traces where they change the sheet. On its own published test (the 37 sheets) and on Paris 4, the scroll it was tuned on, sheetvote keeps 28 % and 47 % more area at the same rate of mistakes:
+
+![sheetvote and OneSheet on the same traces of two scrolls](docs/onesheet.png)
 
 Other scrolls, larger distances, a control, and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
