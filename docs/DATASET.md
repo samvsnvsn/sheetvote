@@ -1,6 +1,6 @@
 # The patches
 
-Confirmed patches of papyrus surface, made by `sheetvote atlas` from the published surface predictions (`surface-20260413222639-surface-m7`). No patch was drawn, chosen or corrected by hand.
+Confirmed patches of papyrus surface, made by `sheetvote atlas` from the published surface predictions (`surface-20260413222639-surface-m7`). No patch was drawn, chosen or corrected by hand. Patches on the holder of the scroll and on the wall of the masked scan are left out.
 
 ## Files
 
@@ -14,11 +14,12 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 <!-- data:begin -->
 | scroll | scan | voxel | `_s2`: patches | area | confirmed | wrong pairs (area judged) | `_s4`: patches | area | confirmed | wrong pairs (area judged) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| PHerc. 191 | `20250821151635` | 9.362 µm | 12,590 | 2,570 cm² | 59 % | 6.3 % (4.2 cm²) | 5,515 | 932 cm² | 25 % | 0.8 % (1.6 cm²) |
-| PHerc. 211 | `20250821151803` | 9.362 µm | 11,171 | 2,583 cm² | 62 % | 4.0 % (10 cm²) | 5,585 | 1,054 cm² | 29 % | 1.2 % (6.1 cm²) |
-| PHerc. 257 | `20250821151750` | 9.362 µm | 7,760 | 1,309 cm² | 53 % | 9.6 % (1.0 cm²) | 2,054 | 327 cm² | 17 % | 12.1 % (0.3 cm²) |
-| PHerc. 1203 | `20250820131727` | 9.362 µm | 12,784 | 2,672 cm² | 63 % | 6.1 % (69 cm²) | 5,502 | 931 cm² | 26 % | 2.5 % (36 cm²) |
-| PHerc. 1447 | `20250521151220` | 8.64 µm | 19,928 | 5,620 cm² | 75 % | 2.9 % (160 cm²) | 15,690 | 3,187 cm² | 46 % | 1.2 % (114 cm²) |
+| PHerc. 125 | `20250821151825` | 9.362 µm | 18,401 | 3,815 cm² | 61 % | 5.2 % (83 cm²) | 7,957 | 1,266 cm² | 26 % | 1.8 % (36 cm²) |
+| PHerc. 191 | `20250821151635` | 9.362 µm | 12,371 | 2,373 cm² | 59 % | 6.3 % (4.2 cm²) | 5,219 | 786 cm² | 25 % | 0.8 % (1.6 cm²) |
+| PHerc. 211 | `20250821151803` | 9.362 µm | 10,958 | 2,413 cm² | 62 % | 4.0 % (10 cm²) | 5,259 | 937 cm² | 29 % | 1.2 % (6.1 cm²) |
+| PHerc. 257 | `20250821151750` | 9.362 µm | 7,589 | 1,174 cm² | 53 % | 9.6 % (1.0 cm²) | 1,811 | 232 cm² | 17 % | 12.1 % (0.3 cm²) |
+| PHerc. 1203 | `20250820131727` | 9.362 µm | 12,633 | 2,539 cm² | 63 % | 6.1 % (69 cm²) | 5,299 | 830 cm² | 26 % | 2.5 % (36 cm²) |
+| PHerc. 1447 | `20250521151220` | 8.64 µm | 19,712 | 5,547 cm² | 75 % | 2.9 % (160 cm²) | 15,507 | 3,162 cm² | 46 % | 1.2 % (114 cm²) |
 <!-- data:end -->
 
 *Confirmed* is the share of everything traced in the scroll that passed the vote. It is high where a scroll is easy to follow and falls where sheets are pressed together. *Wrong pairs* is explained [below](#how-good-are-they).

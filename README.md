@@ -14,7 +14,7 @@ sheetvote traces every place about five times from random starts. The tracings v
 
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
 - **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
-- **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
+- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 6 of 13 so far; the others follow as they finish.
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
 
 ## How much better
@@ -47,15 +47,20 @@ Other scrolls, larger distances, a control, and what the judges themselves get w
 
 Confirmed patches for the scrolls of the 2027 ink detection prize, traced without a single hand-set point. *Wrong pairs* is measured with [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), patches that somebody else traced on the same scans.
 
+![One slice of every scroll with its patches, and a close-up](docs/gallery.png)
+
+*One slice of each scroll with the patches that cross it (upper row), and the white square enlarged (lower row). Colours only tell neighbours apart.*
+
 <!-- data:begin -->
 | scroll | patches | area | of it below the reserved third | mean patch | wrong pairs (area judged) |
 |---|---|---|---|---|---|
-| PHerc. 191 | 12,590 | 2,570 cm² | 1,758 cm² | 0.7 cm² | 6.3 % (4.2 cm²) |
-| PHerc. 211 | 11,171 | 2,583 cm² | 1,933 cm² | 0.9 cm² | 4.0 % (10 cm²) |
-| PHerc. 257 | 7,760 | 1,309 cm² | 671 cm² | 0.6 cm² | 9.6 % (1.0 cm²) |
-| PHerc. 1203 | 12,784 | 2,672 cm² | 1,795 cm² | 0.7 cm² | 6.1 % (69 cm²) |
-| PHerc. 1447 | 19,928 | 5,620 cm² | 4,461 cm² | 1.1 cm² | 2.9 % (160 cm²) |
-| **all 5** | **64,233** | **14,753 cm²** | **10,618 cm²** | | |
+| PHerc. 125 | 18,401 | 3,815 cm² | 2,095 cm² | 0.7 cm² | 5.2 % (83 cm²) |
+| PHerc. 191 | 12,371 | 2,373 cm² | 1,636 cm² | 0.5 cm² | 6.3 % (4.2 cm²) |
+| PHerc. 211 | 10,958 | 2,413 cm² | 1,821 cm² | 0.8 cm² | 4.0 % (10 cm²) |
+| PHerc. 257 | 7,589 | 1,174 cm² | 583 cm² | 0.3 cm² | 9.6 % (1.0 cm²) |
+| PHerc. 1203 | 12,633 | 2,539 cm² | 1,703 cm² | 0.6 cm² | 6.1 % (69 cm²) |
+| PHerc. 1447 | 19,712 | 5,547 cm² | 4,405 cm² | 1.1 cm² | 2.9 % (160 cm²) |
+| **all 6** | **81,664** | **17,862 cm²** | **12,243 cm²** | | |
 <!-- data:end -->
 
 Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
