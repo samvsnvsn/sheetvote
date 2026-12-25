@@ -1,0 +1,78 @@
+From 619c952bf91b40d02229bb63c94dc417549b845a Mon Sep 17 00:00:00 2001
+From: samvsnvsn <223481660+samvsnvsn@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 18:26:01 +0000
+Subject: [PATCH] vc_object_store: look up the regions of one object instead of
+ searching for them
+
+A query for the regions of one named object walked through the whole R-tree.
+Linking new patches asks it once per patch: 16 s each on the PHerc. 332 spiral
+store with 4.7 million regions, 0.4 ms now, same rows.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011kzbVzJNRqYTE4ojhUseKW
+---
+ vc_object_store/src/Queries.cpp               |  9 ++++++---
+ .../tests/cpp/test_coherent_store.cpp         | 20 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/vc_object_store/src/Queries.cpp b/vc_object_store/src/Queries.cpp
+index 0f7f72e..897aff0 100644
+--- a/vc_object_store/src/Queries.cpp
++++ b/vc_object_store/src/Queries.cpp
+@@ -564,9 +564,12 @@ std::vector<SpatialRegion> selectPhysicalRegions(sqlite3* db, const ObjectSelect
+         if (const auto& cache = lease->second->spatialCache)
+             if (auto result = cache->query(db, selection)) return *result;
+     const auto filter = objectFilter(db, selection);
+-    // CROSS JOIN preserves the R-tree-first plan even with a kind filter.
+-    std::string sql = std::string("SELECT ") + detail::regionColumns + " FROM spatial_regions_rtree r "
+-        "CROSS JOIN spatial_regions b ON b.id=r.id CROSS JOIN objects o ON o.id=b.object_id "
++    // CROSS JOIN fixes the plan: one named object starts from its own regions, everything
++    // else from the R-tree, even with a kind filter.
++    const std::string from = selection.uuids.size() == 1
++        ? "objects o CROSS JOIN spatial_regions b ON b.object_id=o.id CROSS JOIN spatial_regions_rtree r ON r.id=b.id "
++        : "spatial_regions_rtree r CROSS JOIN spatial_regions b ON b.id=r.id CROSS JOIN objects o ON o.id=b.object_id ";
++    std::string sql = std::string("SELECT ") + detail::regionColumns + " FROM " + from +
+         "CROSS JOIN object_bounds h ON h.object_id=b.object_id " +
+         ((selection.family || selection.minLength) ?
+             std::string(" JOIN ") + (selection.kind == "fiber" ? "fibers" : "tracks") + " d ON d.object_id=o.id " : "") +
+diff --git a/vc_object_store/tests/cpp/test_coherent_store.cpp b/vc_object_store/tests/cpp/test_coherent_store.cpp
+index dd5e8fe..4b299de 100644
+--- a/vc_object_store/tests/cpp/test_coherent_store.cpp
++++ b/vc_object_store/tests/cpp/test_coherent_store.cpp
+@@ -802,6 +802,25 @@ void followupAtomicityAndPolicy()
+     }
+ }
+ 
++void regionsOfOneObject(){
++    // Linking asks for the bounds of every new object by name, with a box around everything.
++    TemporaryDirectory dir;auto opt=options(HistoryMode::Off);opt.spatialIndex=true;opt.spatialCacheBytes=0;
++    auto store=ObjectStore::create(dir.path/"named",opt);const auto named=util::newUuid();
++    {auto w=store.write();store.upsertObject(w,track(named));store.putGeometry(w,named,shape());
++        for(int i=0;i<500;++i){const auto id=util::newUuid();store.upsertObject(w,track(id));store.putGeometry(w,id,shape());}w.commit();}
++    auto r=store.read();auto* db=ObjectStoreImplAccess::conn(r);size_t steps=0;
++    ObjectSelection selection;selection.kind="track";selection.bbox=std::array<double,6>{-1e30,-1e30,-1e30,1e30,1e30,1e30};
++    const auto ask=[&]{steps=0;
++        sqlite3_progress_handler(db,1,[](void* count){++*static_cast<size_t*>(count);return 0;},&steps);
++        auto regions=store.spatialRegions(r,selection);sqlite3_progress_handler(db,0,nullptr,nullptr);return regions;};
++    require(ask().size()==501,"a box around everything finds every object");const auto everything=steps;
++    selection.uuids={named};const auto regions=ask();
++    require(regions.size()==1&&regions.front().objectUuid==named,"a named object keeps its own regions");
++    require(steps*20<everything,"the regions of one object are looked up, not searched for among all");
++    selection.bbox=std::array<double,6>{100,100,100,200,200,200};
++    require(ask().empty(),"the box still counts for a named object");
++}
++
+ void firstInheritedDeletion(HistoryMode baseMode,HistoryMode overlayMode){
+     Fixture f(baseMode,overlayMode);auto store=ObjectStore::open(f.overlay,options(overlayMode));
+     StoreStatus before;ObjectVersion original;
+@@ -1362,6 +1381,7 @@ int main()try{
+     trackDatasetGroups();
+     selectedRelationshipSubset(HistoryMode::On); selectedRelationshipSubset(HistoryMode::Off);
+     selectedTrackDatasetsOfPartitions();
++    regionsOfOneObject();
+     selectedGraphCapture(HistoryMode::On); selectedGraphCapture(HistoryMode::Off);
+     fittingRelationshipPolicy();
+     for (const auto mode : {HistoryMode::Off, HistoryMode::On}) unifiedExpectations(mode);
+-- 
+2.55.0.windows.3
+

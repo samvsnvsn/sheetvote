@@ -136,6 +136,10 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 - Confirmed means *several tracings agree*, not *a human has checked*. The error that is left is in the tables.
 - It cuts good papyrus too: with GrowPatch traces of PHerc. 332 nearly half of the area does not pass.
 
+## Two fixes for villa
+
+Two faults in the team's tools got in the way of this work: `vc_tomography` draws bands across the slice where two half-scans meet, and `vc_object_store` needs hours to take in new patches. Patches, pictures and numbers are in [villa/](villa/README.md).
+
 ## Credits
 
 - Surface predictions, scans, Lasagna fields, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0).

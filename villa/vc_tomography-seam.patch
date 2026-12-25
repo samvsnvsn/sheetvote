@@ -1,0 +1,240 @@
+From 6974466cd2910701350fd878f4210ca5ab13256f Mon Sep 17 00:00:00 2001
+From: samvsnvsn <223481660+samvsnvsn@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 17:39:43 +0000
+Subject: [PATCH] vc_tomography: join neighbouring scans by a factor, not a
+ shift
+
+Scans of one sample differ by the beam and the flats, which scale a ray. The
+luminosity step added the difference of the levels at the seam instead: right
+at the seam, but rays behind dense material (the case, the holder) carry less
+light than that difference, fall to zero or below, and the logarithm makes a
+stripe of each. PHerc1545, 20250720045926, slice 13504: bands across the scroll
+that are gone with the factor.
+
+legacy_reference keeps the shift, as the reference does.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011kzbVzJNRqYTE4ojhUseKW
+---
+ .../vc_tomography/docs/reconstruction.md      |  2 +-
+ .../include/vc_tomography/accumulate.hpp      |  7 ++++++
+ .../src/common/accumulate_core.hpp            | 19 +++++++++++++++
+ .../vc_tomography/src/core/pipeline.cpp       |  9 ++++---
+ .../vc_tomography/src/cpu/accumulate.cpp      | 12 ++++++++++
+ .../vc_tomography/src/cuda/accumulate.cu      | 17 +++++++++++++
+ .../vc_tomography/tests/test_rows_of_scans.py | 24 +++++++++++++++----
+ 7 files changed, 81 insertions(+), 9 deletions(-)
+
+diff --git a/foundation/vc_tomography/docs/reconstruction.md b/foundation/vc_tomography/docs/reconstruction.md
+index 9c6d792..e4b9e28 100644
+--- a/foundation/vc_tomography/docs/reconstruction.md
++++ b/foundation/vc_tomography/docs/reconstruction.md
+@@ -342,7 +342,7 @@ changed with `--set paganin.delta_beta=500`.
+ | `z_interp` | `lanczos8` | interpolation between detector rows (`lanczos8`, `lanczos3`, `cubic`, `linear`) |
+ | `x_interp` | `sinc` | resampling of a scan at a fractional column offset (`sinc` is exact) |
+ | `exposure_arc` | `0` | `auto` deconvolves the blur from rotation during each exposure. Uses measured spacings in `views` mode and periodic filtering on a one-turn grid. |
+-| `luminosity_repartition` | `100` | match the brightness of neighbouring scans at their seam; `0` disables it |
++| `luminosity_repartition` | `100` | match the brightness of neighbouring scans at their seam: a scan's rays are multiplied by the ratio of the two levels there (`legacy_reference` shifts them instead, as the reference does); `0` disables it |
+ | `only_scan` | all scans | reconstruct one scan alone (`main`, `companion`, `companion2`, or `HA`, `TA`, `TA2`, ...) |
+ | `angle_subset` | all | `I/N`: the `I`-th of `N` interleaved subsets of the angles. `0/2` and `1/2` give two reconstructions with independent noise, for resolution measurements. |
+ | `noise_split` | none | add noise to the raw frames to make denoiser training pairs (below) |
+diff --git a/foundation/vc_tomography/include/vc_tomography/accumulate.hpp b/foundation/vc_tomography/include/vc_tomography/accumulate.hpp
+index e08671b..2979530 100644
+--- a/foundation/vc_tomography/include/vc_tomography/accumulate.hpp
++++ b/foundation/vc_tomography/include/vc_tomography/accumulate.hpp
+@@ -251,6 +251,10 @@ void luminosity_sums(const float* R, const float* RW, int L, int H, int NX, int
+ // (A_ha, B_ha) and the TA sums A_tot - A_ha ... exactly as nabuxx (two contributions)
+ void luminosity_apply(float* R, const float* RW, const float* W_prev, const float* A_ha, const float* B_ha,
+                       const float* A_tot, const float* B_tot, int L, int H, int NX, float repartition);
++// the same step by a factor instead of a shift (all but the legacy reference): R *= the gains of the scans before and
++// of the added one, by their shares of the weight; weak rays stay above zero
++void luminosity_scale(float* R, const float* RW, const float* W_prev, const float* A_ha, const float* B_ha,
++                      const float* A_tot, const float* B_tot, int L, int H, int NX, float repartition);
+ // R = RW > 0 ? R / RW : 0
+ void divide(float* R, const float* RW, std::size_t n);
+ // R += A (the sums of one row of scans added to those of the rows before)
+@@ -270,6 +274,9 @@ void luminosity_sums(const float* R, const float* RW, int L, int H, int NX, int
+ void luminosity_apply(float* R, const float* RW, const float* W_prev, const float* A_ha, const float* B_ha,
+                       const float* A_tot, const float* B_tot, int L, int H, int NX, float repartition,
+                       void* stream = nullptr);
++void luminosity_scale(float* R, const float* RW, const float* W_prev, const float* A_ha, const float* B_ha,
++                      const float* A_tot, const float* B_tot, int L, int H, int NX, float repartition,
++                      void* stream = nullptr);
+ void divide(float* R, const float* RW, std::size_t n, void* stream = nullptr);
+ void add_into(float* R, const float* A, std::size_t n, void* stream = nullptr);
+ void mend_null_weights(float* R, const float* RW, int L, int H, int NX, float threshold, int x0, int x1,
+diff --git a/foundation/vc_tomography/src/common/accumulate_core.hpp b/foundation/vc_tomography/src/common/accumulate_core.hpp
+index 8ff5f49..4597b1e 100644
+--- a/foundation/vc_tomography/src/common/accumulate_core.hpp
++++ b/foundation/vc_tomography/src/common/accumulate_core.hpp
+@@ -480,6 +480,25 @@ HR_HD float luminosity_diff(float A_ha, float B_ha, float A_tot, float B_tot) {
+     return sub(lum1, lum0);
+ }
+ 
++// What takes the scans before and the added one to one level at their seam, as factors. Scans of one sample differ by
++// the beam and the flats, which scale a ray: a shift that is right at the seam takes the rays behind dense material
++// to zero and below, and the logarithm makes streaks of them.
++struct LuminosityGains {
++    float before = 1.f, added = 1.f;
++};
++HR_HD LuminosityGains luminosity_gains(float A_ha, float B_ha, float A_tot, float B_tot, float rep) {
++    const float w1 = B_tot - B_ha;
++    const float lum0 = B_ha > 0.f ? A_ha / B_ha : 0.f, lum1 = w1 > 0.f ? (A_tot - A_ha) / w1 : 0.f;
++    if (!(lum0 > 0.f) || !(lum1 > 0.f)) return {};   // no light at the seam: nothing to compare
++    const float level = lum1 + (lum0 - lum1) * (rep + 100.f) / 200.f;
++    return {level / lum0, level / lum1};
++}
++// the factor of a sum of both, by the added scan's share of the weight
++HR_HD float luminosity_gain(const LuminosityGains& g, float w_prev, float w) {
++    const float share = w > 0.f ? fminf(fmaxf(1.f - w_prev / w, 0.f), 1.f) : 0.f;
++    return g.before + (g.added - g.before) * share;
++}
++
+ // ---------------------------------------------------------------- mend
+ HR_HD int nearest_supported(const float* w, int NX, int x, float lim) {
+     for (int d = 1; d < NX; ++d) {
+diff --git a/foundation/vc_tomography/src/core/pipeline.cpp b/foundation/vc_tomography/src/core/pipeline.cpp
+index 14d6e07..3219363 100644
+--- a/foundation/vc_tomography/src/core/pipeline.cpp
++++ b/foundation/vc_tomography/src/core/pipeline.cpp
+@@ -1408,7 +1408,8 @@ namespace {
+     static decltype(auto) name(A&&... a) { return ns::name(std::forward<A>(a)...); }
+ #define VC_TOMOGRAPHY_BACKEND_OPS(ns)                                                                              \
+     VC_TOMOGRAPHY_FORWARD(ns, add_into) VC_TOMOGRAPHY_FORWARD(ns, luminosity_sums)                                 \
+-    VC_TOMOGRAPHY_FORWARD(ns, luminosity_apply) VC_TOMOGRAPHY_FORWARD(ns, divide)                                  \
++    VC_TOMOGRAPHY_FORWARD(ns, luminosity_apply) VC_TOMOGRAPHY_FORWARD(ns, luminosity_scale)                        \
++    VC_TOMOGRAPHY_FORWARD(ns, divide)                                                                              \
+     VC_TOMOGRAPHY_FORWARD(ns, extend_filter_context) VC_TOMOGRAPHY_FORWARD(ns, prepare_measured)                \
+     VC_TOMOGRAPHY_FORWARD(ns, mend_null_weights)                                                               \
+     VC_TOMOGRAPHY_FORWARD(ns, add_scaled) VC_TOMOGRAPHY_FORWARD(ns, minus_log) VC_TOMOGRAPHY_FORWARD(ns, multiply) \
+@@ -1519,11 +1520,13 @@ void SliceReconstructor::Impl::grid_block(int L, int H, const std::vector<ScanCh
+         tick("accumulate");
+         if (joins) {
+             Ops::luminosity_sums(aR, aRW, L, H, NX, seam[s], this->lum, b.Atot, b.Btot);
+-            Ops::luminosity_apply(aR, aRW, b.Wp, b.Aha, b.Bha, b.Atot, b.Btot, L, H, NX, cfg.luminosity_repartition);
++            // (the legacy reference shifts the levels, as the reference does)
++            if (cfg.legacy_reference) Ops::luminosity_apply(aR, aRW, b.Wp, b.Aha, b.Bha, b.Atot, b.Btot, L, H, NX, cfg.luminosity_repartition);
++            else Ops::luminosity_scale(aR, aRW, b.Wp, b.Aha, b.Bha, b.Atot, b.Btot, L, H, NX, cfg.luminosity_repartition);
+         }
+         if (sharp && joins) {
+             Ops::luminosity_sums(aR2, aRW2, L, H, NX, seam[s], this->lum, b.Atot2, b.Btot2);
+-            Ops::luminosity_apply(aR2, aRW2, b.Wp2, b.Aha2, b.Bha2, b.Atot2, b.Btot2, L, H, NX, cfg.luminosity_repartition);
++            Ops::luminosity_scale(aR2, aRW2, b.Wp2, b.Aha2, b.Bha2, b.Atot2, b.Btot2, L, H, NX, cfg.luminosity_repartition);
+         }
+         tick("luminosity");
+         before = true;
+diff --git a/foundation/vc_tomography/src/cpu/accumulate.cpp b/foundation/vc_tomography/src/cpu/accumulate.cpp
+index d2fc261..08b97cf 100644
+--- a/foundation/vc_tomography/src/cpu/accumulate.cpp
++++ b/foundation/vc_tomography/src/cpu/accumulate.cpp
+@@ -253,6 +253,18 @@ void luminosity_apply(float* R, const float* RW, const float* W_prev, const floa
+         }
+ }
+ 
++void luminosity_scale(float* R, const float* RW, const float* W_prev, const float* A_ha, const float* B_ha,
++                      const float* A_tot, const float* B_tot, int L, int H, int NX, float rep) {
++#pragma omp parallel for collapse(2)
++    for (int j = 0; j < L; ++j)
++        for (int t = 0; t < H; ++t) {
++            const int q = j * H + t;
++            const LuminosityGains g = luminosity_gains(A_ha[q], B_ha[q], A_tot[q], B_tot[q], rep);
++            const std::size_t o = static_cast<std::size_t>(q) * NX;
++            for (int x = 0; x < NX; ++x) R[o + x] *= luminosity_gain(g, W_prev[o + x], RW[o + x]);
++        }
++}
++
+ void add_into(float* R, const float* A, std::size_t n) { each(n, elementwise::AddInto{R, A}); }
+ void divide(float* R, const float* RW, std::size_t n) { each(n, elementwise::Divide{R, RW}); }
+ 
+diff --git a/foundation/vc_tomography/src/cuda/accumulate.cu b/foundation/vc_tomography/src/cuda/accumulate.cu
+index cd2186a..a89e318 100644
+--- a/foundation/vc_tomography/src/cuda/accumulate.cu
++++ b/foundation/vc_tomography/src/cuda/accumulate.cu
+@@ -105,6 +105,15 @@ __global__ void lum_apply_kernel(float* R, const float* RW, const float* Wp, con
+     R[o] = __fadd_rn(R[o], __fsub_rn(__fmul_rn(d, Wp[o]), __fmul_rn(dfin, RW[o])));
+ }
+ 
++__global__ void lum_scale_kernel(float* R, const float* RW, const float* Wp, const float* Aha, const float* Bha,
++                                 const float* Atot, const float* Btot, int LH, int NX, float rep) {
++    const int x = blockIdx.x * blockDim.x + threadIdx.x;
++    const int q = blockIdx.y + 65535 * blockIdx.z;  // rows of (L * H) may exceed gridDim.y's limit
++    if (x >= NX || q >= LH) return;
++    const size_t o = static_cast<size_t>(q) * NX + x;
++    R[o] *= luminosity_gain(luminosity_gains(Aha[q], Bha[q], Atot[q], Btot[q], rep), Wp[o], RW[o]);
++}
++
+ __global__ void mend_kernel(float* R, const float* RW, int LH, int NX, float thr, int x0, int x1) {
+     const int q = blockIdx.x * blockDim.x + threadIdx.x;
+     if (q >= LH) return;
+@@ -270,6 +279,14 @@ void luminosity_apply(float* R, const float* RW, const float* W_prev, const floa
+     VC_TOMOGRAPHY_CUDA_CHECK(cudaGetLastError());
+ }
+ 
++void luminosity_scale(float* R, const float* RW, const float* W_prev, const float* A_ha, const float* B_ha,
++                      const float* A_tot, const float* B_tot, int L, int H, int NX, float rep, void* stream) {
++    const int LH = L * H;
++    dim3 grid((NX + 255) / 256, std::min(LH, 65535), (LH + 65534) / 65535);
++    lum_scale_kernel<<<grid, 256, 0, as_stream(stream)>>>(R, RW, W_prev, A_ha, B_ha, A_tot, B_tot, LH, NX, rep);
++    VC_TOMOGRAPHY_CUDA_CHECK(cudaGetLastError());
++}
++
+ void add_into(float* R, const float* A, std::size_t n, void* stream) { each(n, elementwise::AddInto{R, A}, as_stream(stream)); }
+ void divide(float* R, const float* RW, std::size_t n, void* stream) { each(n, elementwise::Divide{R, RW}, as_stream(stream)); }
+ 
+diff --git a/foundation/vc_tomography/tests/test_rows_of_scans.py b/foundation/vc_tomography/tests/test_rows_of_scans.py
+index 2851de5..aa547a0 100644
+--- a/foundation/vc_tomography/tests/test_rows_of_scans.py
++++ b/foundation/vc_tomography/tests/test_rows_of_scans.py
+@@ -58,9 +58,8 @@ def test_heights_are_the_union_over_the_rows(tmp_path, device):
+ def test_the_luminosity_step_joins_the_scans_of_each_row(tmp_path, device):
+     """The second scan of the first row reads 3 % above its neighbour and that of the second row 2 % below. The step
+     compares a scan with the earlier scans of its own row at their seam (another row holds other rows of the detector
+-    around a height, so it is not compared with), and takes it to their level: per angle and row, the difference of
+-    the two levels in a window around the seam (12 rows either side), so what is left is the step x how far a row's
+-    value lies from the window's mean (here under a tenth of the step)."""
++    around a height, so it is not compared with), and takes it to their level: per angle and row, the ratio of the two
++    levels in a window around the seam (12 rows either side), so nothing is left of a step that scales every ray."""
+     kw = dict(backprojector="fbp", grid_size=0, rot_center=11.5)
+     gains = (1.03, 0.98)
+     own = slice(26, 38)                                   # merged columns the second scans hold alone
+@@ -73,13 +72,13 @@ def test_the_luminosity_step_joins_the_scans_of_each_row(tmp_path, device):
+         left_off = off.reconstruct(h, h + 1, debug=True)["sino"][:, 0, own] - expect
+         left_on = on.reconstruct(h, h + 1, debug=True)["sino"][:, 0, own] - expect
+         np.testing.assert_allclose(left_off, step, atol=1e-4, err_msg=str(h))
+-        assert np.abs(left_on).max() < 0.12 * abs(step), (h, np.abs(left_on).max())
++        assert np.abs(left_on).max() < 0.005 * abs(step), (h, np.abs(left_on).max())
+         np.testing.assert_allclose(on.reconstruct(h, h + 1, debug=True)["sino"][:, 0, 2:14], expect, atol=2e-5, err_msg=str(h))   # the first scans stay
+     for h in (0, 2):                                      # heights both rows hold: each row joined in itself, then both by their weights
+         expect = -np.log(value(h) / LEVEL)
+         left_off = off.reconstruct(h, h + 1, debug=True)["sino"][:, 0, own] - expect
+         left_on = on.reconstruct(h, h + 1, debug=True)["sino"][:, 0, own] - expect
+-        assert np.abs(left_off).max() > 0.004 and np.abs(left_on).max() < 0.12 * 0.03, (h, np.abs(left_off).max(), np.abs(left_on).max())
++        assert np.abs(left_off).max() > 0.004 and np.abs(left_on).max() < 0.005 * 0.03, (h, np.abs(left_off).max(), np.abs(left_on).max())
+     # chunks give the slices that single heights give
+     whole = on.reconstruct(-6, 8)
+     for h in (-6, 0, 3, 7):
+@@ -90,6 +89,21 @@ def test_the_luminosity_step_joins_the_scans_of_each_row(tmp_path, device):
+         recon([g[0], g[2], g[1], g[3]], device, **dict(kw, luminosity_repartition=100.))
+ 
+ 
++@pytest.mark.parametrize("gain", [1.05, 0.95])
++def test_the_luminosity_step_keeps_the_rays_behind_dense_material(tmp_path, device, gain):
++    """The second scan reads 5 % off, and a rod in its own part lets 1 % of the light through: less than the levels at
++    the seam differ by. The rod keeps its attenuation (a shift of the levels would take its rays below zero, or make
++    them several times brighter)."""
++    p = np.arange(NGRID + 1)
++    light = np.full(ND + 16, 0.6)
++    light[34:37] = 0.01                                    # (clear of the window at the seam)
++    scans = [raw_scan(tmp_path / f"{c}.h5", np.broadcast_to(np.rint(LEVEL * g * light[16 * c:16 * c + ND]).astype(np.uint16), (len(p), NR, ND)),
++                      p * (360.0 / NGRID), shift_x=16 * c, flats=LEVEL) for c, g in enumerate((1.0, gain))]
++    r = recon(scans, device, backprojector="fbp", grid_size=0, rot_center=11.5, luminosity_repartition=100.)
++    sino = r.reconstruct(5, 6, debug=True)["sino"][:, 0, 2:-2]
++    np.testing.assert_allclose(sino, np.broadcast_to(-np.log(light[2:-2]), sino.shape), atol=2e-3)
++
++
+ def test_rows_the_beam_does_not_light_are_not_seen_through(tmp_path, device):
+     kw = dict(backprojector="fbp", grid_size=0, rot_center=11.5, luminosity_repartition=0.)
+     weight = np.zeros((NR, ND), np.float32)
+-- 
+2.55.0.windows.3
+
