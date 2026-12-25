@@ -20,7 +20,7 @@ sheetvote traces every place about five times from random starts. The tracings v
 
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
 - **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
-- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 7 of 13 so far; the others follow as they finish.
+- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 8 of 13 so far; the others follow as they finish.
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
 
 ## How much better
@@ -55,7 +55,7 @@ Confirmed patches for the scrolls of the 2027 ink detection prize, traced withou
 
 ![One slice of every scroll with its patches, and a close-up](docs/gallery.png)
 
-*One slice of six of the scrolls with the patches that cross it (upper row), and the white square enlarged (lower row). Colours only tell neighbours apart.*
+*One slice of each scroll with the patches that cross it, and below it the white square enlarged. Colours only tell neighbours apart.*
 
 <!-- data:begin -->
 | scroll | patches | area | of it below the reserved third | mean patch | wrong pairs (area judged) |
@@ -65,9 +65,10 @@ Confirmed patches for the scrolls of the 2027 ink detection prize, traced withou
 | PHerc. 211 | 10,958 | 2,413 cm² | 1,821 cm² | 0.8 cm² | 4.0 % (10 cm²) |
 | PHerc. 257 | 7,589 | 1,174 cm² | 583 cm² | 0.3 cm² | 9.6 % (1.0 cm²) |
 | PHerc. 358 | 12,011 | 2,338 cm² | 1,636 cm² | 0.5 cm² | 5.2 % (7.1 cm²) |
+| PHerc. 813 | 9,507 | 1,798 cm² | 1,097 cm² | 0.5 cm² | 5.5 % (35 cm²) |
 | PHerc. 1203 | 12,633 | 2,539 cm² | 1,703 cm² | 0.6 cm² | 6.1 % (69 cm²) |
 | PHerc. 1447 | 19,712 | 5,547 cm² | 4,405 cm² | 1.1 cm² | 2.9 % (160 cm²) |
-| **all 7** | **93,675** | **20,200 cm²** | **13,879 cm²** | | |
+| **all 8** | **103,182** | **21,998 cm²** | **14,977 cm²** | | |
 <!-- data:end -->
 
 The writing is on them:
