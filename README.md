@@ -70,6 +70,12 @@ Confirmed patches for the scrolls of the 2027 ink detection prize, traced withou
 | **all 7** | **93,675** | **20,200 cm²** | **13,879 cm²** | | |
 <!-- data:end -->
 
+The writing is on them:
+
+![An ink model on one of the patches, on the hand-made mesh, and the known text](docs/reading.png)
+
+*PHerc. 1447, the patch with the most known text on it. Left: read by an ink model ([argus-v3](https://huggingface.co/ruiconte/argus-v3)). Middle: the hand-made mesh at the same place, read by the same model. Right: the [public hand labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). Nobody drew, chose or corrected the patch. Our patches cover 64 % of the labelled area, and there the model finds the known text on them as well as on the hand-made mesh: AUC 0.834 against 0.821 ([how it was measured](docs/BENCHMARK.md#can-one-read-on-the-patches)).*
+
 Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
 
 ## Use
@@ -134,6 +140,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 - Surface predictions, scans, Lasagna fields, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0).
 - Slip detectors: [OneSheet](https://github.com/praysimanjuntak/onesheet) by Pray Apostel, MIT; two functions are included unchanged with their licence.
 - The independent judges: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) by AndreasHad04 (CC BY-NC 4.0) and [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) by Qualzz20 (MIT).
+- Ink model and labels of the reading test: [argus-v3](https://huggingface.co/ruiconte/argus-v3) by ruiconte (MIT) and [the labels of PHerc. 1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces) by YoussefMoNader (CC BY-NC 4.0).
 - GrowPatch / VC3D and vc_tomography: [ScrollPrize/villa](https://github.com/ScrollPrize/villa).
 
 The code is MIT. The patches are derived from Vesuvius Challenge data and are CC BY-NC 4.0. The code was written with AI assistance (Claude).

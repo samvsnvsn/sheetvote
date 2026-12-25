@@ -128,3 +128,19 @@ Whole slabs of `sheetvote atlas`, strictness 2, 3 and 4.
 | PHerc. Paris 4, z 9216 to 10752 | fibres, 2 to 4 mm | 665 / 494 / 311 cm² | 1.4 / 1.0 / 0.5 % |
 | the same | fibres, 4 to 8 mm | | 2.4 / 2.7 / 3.3 % |
 | the same | fibres, 8 to 15 mm | | 5.7 / 8.5 / 15.6 % |
+
+## Can one read on the patches?
+
+PHerc. 1447 has two windings (w058 and w060) with [public hand labels of the ink](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces), 1.76 million labelled pixels on hand-made meshes, z 11,103 to 14,487, below the reserved third. The patches of our data set (strictness 2) that lie on these windings, 11 of them, cover 64 % of the labelled pixels. The same ink model, [argus-v3](https://huggingface.co/ruiconte/argus-v3), which was not trained on this scroll, read both surfaces in the same way: 17 layers one voxel apart, tiles of 256 pixels with overlap, four views, the side that faces the axis of the scroll. Every labelled pixel takes the value of the nearest spot of the surface, at most 3 voxels away. Scores on the 1.13 million pixels that lie on both, 26 % of them ink; in brackets the 95 % interval from drawing the 149 squares of 2.2 mm anew 2,000 times.
+
+| surface | average precision | AUC |
+|---|---|---|
+| **our patches, traced without a human** | **0.700** | **0.834 (0.80 to 0.86)** |
+| the hand-made meshes | 0.692 | 0.821 (0.79 to 0.85) |
+| difference | +0.008 (-0.013 to +0.028) | +0.013 (-0.004 to +0.030) |
+
+So a reader loses nothing on our patches. The labels were drawn on the hand-made meshes, so if anything the comparison favours those.
+
+![The three patches with the most labelled text](reading_all.png)
+
+*The three patches with the most labelled text. White: no surface, or more than 6 voxels from the hand-made mesh. Right column: black = labelled as ink, grey = labelled as free of ink, light grey = no label.*
