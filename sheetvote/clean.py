@@ -56,13 +56,16 @@ def near(nets, counts):
 
 
 def band_of(net, low, high):
-    """The rows and columns of a net that reach into slices low .. high (steps that all grids share), None if none do."""
+    """The rows and columns of a net that reach into slices low .. high (steps that all grids share), None if none do
+    or if they are too few to say which way the sheet faces."""
     with np.errstate(invalid="ignore"):
         inside = (net[..., 0] >= low) & (net[..., 0] < high)
     if not inside.any():
         return None
     step = np.lcm(STEP, THIN)
     window = tuple(slice(int(k.min()) // step * step, int(k.max()) + 1) for k in np.nonzero(inside))
+    if min(inside[window].shape) < 2:
+        return None
     return window, np.where(inside[window][..., None], net[window], np.nan)
 
 
@@ -145,6 +148,8 @@ def clean(folders, scroll: Scroll, out, *, level=0, tracings=5.0, strictness=2.0
     total = 0
     for low, high in zip(edges[:-1], edges[1:]):
         parts = {i: part for i, net in enumerate(nets) if (part := band_of(net, low - OVERLAP, high + OVERLAP))}
+        if not parts:                                            # nothing between two traces far apart
+            continue
         answers, count = look_at([part for _, part in parts.values()], scroll, volume, tracings, jobs)
         total += count
         for (i, (window, part)), (votes, climbs) in zip(parts.items(), answers or []):

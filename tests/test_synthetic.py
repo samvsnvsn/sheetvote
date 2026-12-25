@@ -116,6 +116,7 @@ def test_clean_cuts_a_foreign_trace(tmp_path, scroll, monkeypatch, band):
     y = sheet_height(z, x, 5) + SPACING * k
     trace = np.stack([z, y, x], -1)
     tifxyz.write_tifxyz(tmp_path, "trace", tifxyz.tifxyz_files(trace, spacing=20, um=9.6))
+    tifxyz.write_tifxyz(tmp_path, "strip", tifxyz.tifxyz_files(trace[:1], spacing=20, um=9.6))   # too narrow to judge
 
     class Volume:
         chunk, shape = 64, np.array(SHAPE)
@@ -127,9 +128,10 @@ def test_clean_cuts_a_foreign_trace(tmp_path, scroll, monkeypatch, band):
     monkeypatch.setattr(clean, "BAND", band)
     monkeypatch.setattr(clean, "load_surface", lambda *_: scroll)
     monkeypatch.setattr(clean, "starts_needed", lambda *_: 40)
-    clean.clean([str(tmp_path / "trace")], Scroll("made-up", "", 0, 9.6, ""), str(tmp_path / "out"), jobs=4)
+    clean.clean([str(tmp_path / "trace"), str(tmp_path / "strip")], Scroll("made-up", "", 0, 9.6, ""), str(tmp_path / "out"), jobs=4)
     pieces = []
     for folder in (p for p in (tmp_path / "out").iterdir() if p.is_dir()):
+        assert folder.name.startswith("trace_p")
         net, head = tifxyz.read_tifxyz(folder)
         row, column = head["first_row_column"]
         pieces.append(np.full(trace.shape, np.nan))
