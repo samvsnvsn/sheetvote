@@ -25,12 +25,15 @@ Same random starts, same surface prediction, everything counted. *Wrong pairs*: 
 
 | | area | wrong pairs before | after the vote |
 |---|---|---|---|
-| **PHerc. 139**, GrowPatch, 295 starts | 223 → 189 cm² | 13.3 % | **1.9 %** |
-| the same starts, our tracer | 914 → 816 cm² | 23.4 % | **1.5 %** |
+| **PHerc. 139**, GrowPatch, 295 starts | 223 → 189 cm² | 22.9 % | **3.5 %** |
+| the same starts, our tracer | 914 → 816 cm² | 38.5 % | **3.1 %** |
 | **PHerc. 332**, GrowPatch, 237 starts | 615 → 335 cm² | 16.2 % | **3.1 %** |
 | the same starts, our tracer | 816 → 608 cm² | 17.8 % | **4.3 %** |
+| **PHerc. 139**, the 37 published sheets | 1,469 → 1,201 cm² | 30.5 % | **6.7 %** |
 
-The judge is always something made by hand: sheets for PHerc. 139, 303 fibres of the Vesuvius Challenge team for PHerc. 332 (spots 2 to 4 mm apart). Other scrolls, all strictness levels, larger distances and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
+The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets. Those 37 sheets are the test that [OneSheet](https://github.com/praysimanjuntak/onesheet) published. It leaves 5.5 % wrong pairs on 60 % of the area; sheetvote leaves 4.8 % on 75 % (strictness 3) or 3.1 % on 65 % (strictness 4).
+
+Other scrolls, larger distances, a control, and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
 ![The same places in the CT slice](docs/sections.png)
 
@@ -38,11 +41,18 @@ The judge is always something made by hand: sheets for PHerc. 139, 303 fibres of
 
 ## The data
 
+Confirmed patches for the scrolls of the 2027 ink detection prize, traced without a single hand-set point. *Wrong pairs* is measured with [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), patches that somebody else traced on the same scans.
+
 <!-- data:begin -->
-*(table)*
+| scroll | patches | area | of it below the reserved third | mean patch | wrong pairs |
+|---|---|---|---|---|---|
+| PHerc. 211 | 11,171 | 2,583 cm² | 1,933 cm² | 0.9 cm² | 4.0 % |
+| PHerc. 1203 | 12,784 | 2,672 cm² | 1,795 cm² | 0.7 cm² | 6.1 % |
+| PHerc. 1447 | 19,928 | 5,620 cm² | 4,461 cm² | 1.1 cm² | 2.9 % |
+| **all 3** | **43,883** | **10,875 cm²** | **8,189 cm²** | | |
 <!-- data:end -->
 
-Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases). Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
+Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
 
 ## Use
 
@@ -71,7 +81,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 
 `clean` writes `NAME_p00`, `NAME_p01`, ... (pieces, vertices untouched), `NAME.report.json` (area, tracings and agreement of each piece) and `NAME.cuts.json` (load it in VC3D as a point collection to see where it cut). Four traces of 2 to 3 cm² take a minute and a half on 14 cores.
 
-`atlas` needs about 13 minutes and up to 60 GB of memory for a slab of 3 cm height with 27 cores; `--rows 4` makes thinner slabs for a smaller machine. `--strictness 3` or `4` gives fewer mistakes and less area.
+`atlas` needs 5 to 13 minutes and up to 60 GB of memory for a slab of 3 cm height with 27 cores, less than two hours for a whole scroll; `--rows 4` makes thinner slabs for a smaller machine. `--strictness 3` or `4` gives fewer mistakes and less area.
 
 ## How it works
 
@@ -92,7 +102,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 
 - Surface predictions, scans, Lasagna fields, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0).
 - Slip detectors: [OneSheet](https://github.com/praysimanjuntak/onesheet) by Pray Apostel, MIT; two functions are included unchanged with their licence.
-- The independent judge of PHerc. 139: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) by AndreasHad04, CC BY-NC 4.0.
+- The independent judges: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) by AndreasHad04 (CC BY-NC 4.0) and [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) by Qualzz20 (MIT).
 - GrowPatch / VC3D and vc_tomography: [ScrollPrize/villa](https://github.com/ScrollPrize/villa).
 
 The code is MIT. The patches are derived from Vesuvius Challenge data and are CC BY-NC 4.0. The code was written with AI assistance (Claude).

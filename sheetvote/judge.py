@@ -7,7 +7,8 @@ are counted as lying on different sheets when their mean heights differ by more 
 
 A hand-made sheet is a second trace of the same papyrus.  Where a patch lies on it (closer than 4 voxels), every other
 place of the patch that the hand-made sheet also reaches should lie on it too; it is on another sheet when it is more
-than 6 voxels away.  This judge is only as good as the hand-made sheets, so judge them by each other as well.
+than 6 voxels away.  This judge is only as good as the hand-made sheets, so judge them by each other as well.  Any other
+set of traces will do, for example ATLAS-15k.
 """
 from __future__ import annotations
 
@@ -56,7 +57,7 @@ def judge_net(net, spacing, fibres):
     points, name, index = fibres
     same, other = np.zeros(len(DISTANCE) - 1), np.zeros(len(DISTANCE) - 1)
     ok = np.isfinite(net[..., 0])
-    if ok.sum() < 9:
+    if ok.sum() < 9 or min(ok.shape) < 2:
         return 0.0, same, other
     low, high = np.nanmin(net, (0, 1)) - 24, np.nanmax(net, (0, 1)) + 24
     a, b = np.searchsorted(points[:, 0], [low[0], high[0]])
@@ -107,19 +108,30 @@ def read_sheets(folder, factor, low, high, spacing=7.0):
         if np.isfinite(net[..., 0]).sum() >= 50:
             sheets.append(net)
     if not sheets:
-        raise SystemExit(f"no hand-made sheet of {folder} reaches these patches (see --level)")
+        raise SystemExit(f"no hand-made sheet of {folder} reaches these patches")
     return sheets
 
 
-def judge_on_sheets(net, sheets: Voters):
-    """-> places on the hand-made sheet that covers most of the patch, share of pairs of places on different sheets"""
-    ok = np.isfinite(net[..., 0])
-    if ok.sum() < 12:
+def judge_on_sheets(net, sheets: Voters, own=-1, most=1200):
+    """-> places of the patch that lie on a hand-made sheet, share of pairs of places on different sheets
+
+    Two places count once, however many hand-made sheets know them.  ``own`` = number of the sheet the patch was cut
+    from, when hand-made sheets are judged by each other.
+    """
+    step = max(1, int(np.ceil(np.sqrt(np.isfinite(net[..., 0]).sum() / most))))
+    ok = np.isfinite(net[::step, ::step, 0])
+    if ok.sum() < 12 or min(net.shape[:2]) < 2:
         return 0.0, np.nan
-    state, _ = sheets.status(net[ok].astype("f8"), normals(net)[ok].astype("f8"), most=60)
-    on, off = (state == 1).sum(1).astype(float), (state == 2).sum(1).astype(float)
-    most = on.max(initial=0)
-    return (most, (on * off).sum() / (on * (on + off)).sum()) if most >= 12 else (0.0, np.nan)
+    state, _ = sheets.status(net[::step, ::step][ok].astype("f8"), normals(net)[::step, ::step][ok].astype("f8"), own, 400)
+    on, off = (state == 1).astype("f4"), (state == 2).astype("f4")
+    known = float(on.any(0).sum()) if len(on) else 0.0
+    if known < 6:
+        return 0.0, np.nan
+    other = on.T @ off
+    other = (other + other.T) > 0
+    same = (on.T @ on > 0) & ~other
+    np.fill_diagonal(same, False)
+    return known * step ** 2, other.sum() / max(other.sum() + same.sum(), 1)
 
 
 def _one(i):
@@ -133,29 +145,33 @@ def _one_on_sheets(i):
     return float(np.isfinite(net[..., 0]).sum()) * spacing ** 2, on * spacing ** 2, wrong
 
 
-def read_patches(path, level):
-    """A file of the atlas or a folder of tifxyz patches -> [(net in voxels of that level, spacing)]"""
+def read_patches(path, level, um):
+    """A file of the atlas (which knows its level and voxel size) or a folder of tifxyz patches
+    -> [(net in voxels of that level, spacing)], level, um"""
     if not os.path.isdir(path):
         patches, meta = tifxyz.unpack(path)
-        return [(net, meta["spacing"]) for net, *_ in patches]
+        return [(net, meta["spacing"]) for net, *_ in patches], meta["level"], meta["um"]
     nets = []
     for meta in sorted(glob.glob(os.path.join(path, "*", "meta.json"))):
         net, head = tifxyz.read_tifxyz(os.path.dirname(meta))
         nets.append((net / 2 ** level, 1.0 / float(np.ravel(head["scale"])[0]) / 2 ** level))
-    return nets
+    return nets, level, um
 
 
 def report(paths, fibre_folder, sheet_folder, level, um, jobs, say=print):
-    cm = um * 1e-4
-    fibres = read_fibres(fibre_folder, 2 ** level) if fibre_folder else None
+    fibres = {}
     for path in paths:
-        nets = read_patches(path, level)
+        nets, at, voxel = read_patches(path, level, um)
+        cm = voxel * 1e-4
         name = os.path.basename(os.path.normpath(path))
         if not nets:
             say(f"{name}: no patches")
             continue
-        _NOW.update(nets=nets, fibres=fibres)
-        if fibres is not None:
+        _NOW.update(nets=nets)
+        if fibre_folder:
+            if at not in fibres:
+                fibres[at] = read_fibres(fibre_folder, 2 ** at)
+            _NOW.update(fibres=fibres[at])
             with forked(jobs) as pool:
                 rows = list(pool.imap_unordered(_one, range(len(nets)), 32))
             same, other = sum(r[2] for r in rows), sum(r[3] for r in rows)
@@ -166,7 +182,7 @@ def report(paths, fibre_folder, sheet_folder, level, um, jobs, say=print):
                     say(f"   {DISTANCE[k] * cm * 10:4.1f} to {DISTANCE[k + 1] * cm * 10:4.1f} mm apart: {other[k] / pairs:6.2%} on different sheets ({pairs:.0f} pairs)")
         if sheet_folder:
             points = np.concatenate([net[np.isfinite(net[..., 0])][::7] for net, _ in nets])
-            sheets = read_sheets(sheet_folder, 2 ** level, points.min(0), points.max(0))
+            sheets = read_sheets(sheet_folder, 2 ** at, points.min(0), points.max(0))
             _NOW.update(sheets=Voters(sheets))
             with forked(jobs) as pool:
                 rows = np.array(list(pool.imap_unordered(_one_on_sheets, range(len(nets)), 32)))

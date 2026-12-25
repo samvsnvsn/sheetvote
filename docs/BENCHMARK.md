@@ -1,6 +1,6 @@
 # How the numbers were made
 
-Everything here can be repeated with `sheetvote judge` and public data. Nothing was tuned on PHerc. 332, Paris 4 or 814; the two evidence tables (`sheetvote/evidence.npz`) were learned once on PHerc. 139 and then left alone.
+Everything here can be repeated with `sheetvote judge` and public data. Nothing was tuned on any other scroll than PHerc. 139; the two evidence tables (`sheetvote/evidence.npz`) were learned there once and then left alone.
 
 **Wrong pairs** is the measure everywhere: take two spots of one patch that the judge knows; how often are they on two different sheets? A patch that never leaves its sheet has 0 %. A patch that is half on one sheet and half on the next has 50 %.
 
@@ -11,8 +11,17 @@ Everything here can be repeated with `sheetvote judge` and public data. Nothing 
 | fibres | papyrus fibres followed by hand through the scan; a fibre never changes the sheet | Vesuvius Challenge team ([PHerc. 332](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/), 303 fibres; [Paris 4](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/eval_fibers/), 645) |
 | hand-made sheets | the published windings, traced and corrected by hand | Vesuvius Challenge team |
 | unrolled scroll | PHerc. 139 unrolled into 108 turns | [AndreasHad04/pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) |
+| ATLAS-15k | 14,678 patches of the writing side in 28 scrolls, 2,306 cm², on the same scans as our data | [Qualzz20/ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) |
 
-Judges make mistakes too. On Paris 4 the hand-made windings, judged by one another, have 13.7 % wrong pairs, exactly what they say about our patches (13.6 %), while the fibres give the same patches 1.4 %. There the windings measure their own noise, so on Paris 4 only the fibres are used. On PHerc. 139 the hand-made sheets and the unrolled scroll disagree in places; "hand-made sheets" below means the places where the two agree, about 55 % of the area. These are the easier places.
+Judges make mistakes too. A set of hand-made sheets can be tested on itself: cut every sheet into tiles of 1.2 cm and let the other sheets count the wrong pairs inside each tile.
+
+| hand-made sheets of | wrong pairs, judged by one another |
+|---|---|
+| PHerc. 139, only the places where the unrolled scroll agrees | 5 % |
+| PHerc. Paris 4, z 9216 to 10752 | 23 % |
+| PHerc. 814 | 27 % |
+
+On Paris 4 and 814 the windings mostly measure their own noise: they give our patches 28 % on both scrolls, while the fibres of Paris 4 give the same patches 1.4 %. So the hand-made sheets are used on PHerc. 139 only, and there only where the unrolled scroll agrees with them (about 55 % of the area; these are the easier places).
 
 ## Same starts, same prediction: PHerc. 139
 
@@ -20,16 +29,16 @@ Judges make mistakes too. On Paris 4 the hand-made windings, judged by one anoth
 
 | | area kept | mean patch | wrong pairs, hand-made sheets | wrong pairs, unrolled scroll |
 |---|---|---|---|---|
-| GrowPatch | 223 cm² | 1.94 cm² | 13.3 % | 22.1 % |
-| GrowPatch + `clean`, strictness 1 | 197 | 1.33 | 2.7 % | 7.2 % |
-| **GrowPatch + `clean`, 2 (default)** | **189** | **1.25** | **1.9 %** | **5.2 %** |
-| GrowPatch + `clean`, 3 | 177 | 1.09 | 1.1 % | 3.6 % |
-| GrowPatch + `clean`, 4 | 155 | 0.86 | 0.8 % | 2.5 % |
-| our tracer, uncut | 914 | 3.75 | 23.4 % | 40.3 % |
-| **sheetvote, strictness 2 (default)** | **816** | **2.06** | **1.5 %** | **11.0 %** |
-| sheetvote, 3 | 763 | 1.84 | 0.9 % | 9.3 % |
-| sheetvote, 4 | 661 | 1.44 | 0.3 % | 7.5 % |
-| sheetvote, 5 | 525 | 0.82 | 0.1 % | 4.7 % |
+| GrowPatch | 223 cm² | 1.94 cm² | 22.9 % | 22.1 % |
+| GrowPatch + `clean`, strictness 1 | 197 | 1.33 | 5.1 % | 7.2 % |
+| **GrowPatch + `clean`, 2 (default)** | **189** | **1.25** | **3.5 %** | **5.2 %** |
+| GrowPatch + `clean`, 3 | 177 | 1.09 | 2.2 % | 3.6 % |
+| GrowPatch + `clean`, 4 | 155 | 0.86 | 1.4 % | 2.5 % |
+| our tracer, uncut | 914 | 3.75 | 38.5 % | 40.3 % |
+| **sheetvote, strictness 2 (default)** | **816** | **2.06** | **3.1 %** | **11.0 %** |
+| sheetvote, 3 | 763 | 1.84 | 1.7 % | 9.3 % |
+| sheetvote, 4 | 661 | 1.44 | 0.7 % | 7.5 % |
+| sheetvote, 5 | 525 | 0.82 | 0.2 % | 4.7 % |
 
 Mean patch = mean over the area, so it answers "how big is the patch I am standing on". The unrolled scroll judges nearly all of the area, the hard places too, and has mistakes of its own; the truth lies between the two columns.
 
@@ -54,13 +63,13 @@ One number to be careful with: far apart there are few fibres. Leaving out 300 o
 
 ## Is it only because the pieces are smaller?
 
-No. Control: the same cuts, but turned by 180° on every patch. The pieces are as small as before, only cut in the wrong places. On 192 patches of our tracer on PHerc. 139 (unrolled scroll / hand-made sheets):
+No. Control: the same cuts, but turned by 180° on every patch. The pieces are as small as before, only cut in the wrong places. 238 patches of our tracer on PHerc. 139, strictness 2:
 
-| | area kept | wrong pairs |
-|---|---|---|
-| uncut | 100 % | 40.1 % / 22.6 % |
-| cut by the votes | 81 % | 8.8 % / 1.1 % |
-| the same cuts, turned | 81 % | 26 to 33 % / 12 to 18 % |
+| | area kept | wrong pairs, hand-made sheets | wrong pairs, unrolled scroll |
+|---|---|---|---|
+| uncut | 100 % | 40.5 % | 40.8 % |
+| cut by sheetvote | 86 % | 4.5 % | 11.5 % |
+| the same cuts, turned | 75 % | 29.4 % | 31.2 % |
 
 ## Next to the patches that are used today
 
@@ -68,11 +77,29 @@ PHerc. 332, the whole scroll, judged by the 303 fibres. The two other sets are t
 
 | | patches | area | mean patch | 2 to 4 mm | 4 to 8 mm | 8 to 15 mm |
 |---|---|---|---|---|---|---|
-| patches of the current best fit (by Will Stevens) | 50,788 | 2,050 cm² | 0.06 cm² | 3.4 % | too small | too small |
+| patches of the current best fit (by Will Stevens) | 50,789 | 2,050 cm² | 0.06 cm² | 3.4 % | too small | too small |
 | graph patches of the team | 600 | 200 cm² | 0.48 cm² | 2.8 % | 5.3 % | 29 % (few) |
 | **sheetvote atlas, strictness 2** | **2,941** | **920 cm²** | **1.32 cm²** | **3.1 %** | **5.9 %** | **10.9 %** |
 
 At the same rate of mistakes a sheetvote patch is about 20 times as large as those of the current fit. Theirs add up to more than twice the area. (Eight tracings per place here, five in all other runs.)
+
+## The 37 published sheets of PHerc. 139, next to OneSheet
+
+[OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces with the sheet normals alone. Its author published a test: the 37 windings w023 to w059, 1,469 cm² of hand-corrected traces, judged by the unrolled scroll. This is his program (`wraps_check.py`), his rule and his published pieces; only the last lines are ours. His numbers came out the same to the last digit.
+
+| | wrong pairs | area kept | mean piece |
+|---|---|---|---|
+| as published | 30.5 % | 100 % | 42 cm² |
+| cut into tiles of 32 × 32 vertices | 16.6 % | 100 % | 0.3 cm² |
+| OneSheet | 5.5 % | 60.5 % | 7.3 cm² |
+| **`sheetvote clean`, strictness 2 (default)** | **6.7 %** | **81.7 %** | **16.5 cm²** |
+| `sheetvote clean`, 3 | 4.8 % | 75.0 % | 13.4 cm² |
+| `sheetvote clean`, 4 | 3.1 % | 65.0 % | 8.6 cm² |
+| `sheetvote clean`, 5 | 1.7 % | 51.7 % | 3.8 cm² |
+
+One thing speaks for us here: our evidence tables were learned on PHerc. 139, OneSheet was tuned on Paris 4 only.
+
+To repeat it: `sheetvote clean PHerc0139 wraps/w* --out cleaned`, then [`bench/onesheet_judge.py`](../bench/onesheet_judge.py) puts the pieces into the layout that `wraps_check.py` reads.
 
 ## More scrolls
 
@@ -80,11 +107,8 @@ Whole slabs of `sheetvote atlas`, strictness 2, 3 and 4.
 
 | slab | judge | area without repeats | wrong pairs |
 |---|---|---|---|
-| PHerc. 139, z 3072 to 6144 | hand-made sheets | 1,309 / 1,182 / 989 cm² | 1.3 / 0.8 / 0.3 % |
+| PHerc. 139, z 3072 to 6144 | hand-made sheets | 1,309 / 1,182 / 989 cm² | 2.5 / 1.5 / 0.7 % |
 | the same | unrolled scroll | | 9.0 / 8.6 / 7.9 % |
 | PHerc. Paris 4, z 9216 to 10752 | fibres, 2 to 4 mm | 665 / 494 / 311 cm² | 1.4 / 1.0 / 0.5 % |
 | the same | fibres, 4 to 8 mm | | 2.4 / 2.7 / 3.3 % |
 | the same | fibres, 8 to 15 mm | | 5.7 / 8.5 / 15.6 % |
-| PHerc. 814, z 0 to 3072 | hand-made sheets | 281 / 199 / 122 cm² | 14.4 / 10.3 / 6.4 % |
-
-PHerc. 814 is the hard one. Its hand-made sheets are of the same kind as those of Paris 4, whose own noise is 14 %, so part of the 14.4 % may be theirs.

@@ -57,8 +57,8 @@ def main(argv=None):
     p.add_argument("patches", nargs="+", help="files of the atlas or folders with tifxyz patches")
     p.add_argument("--fibres", help="folder of vc3d_fiber json files of the same scan, in full voxels")
     p.add_argument("--sheets", help="folder with tifxyz folders of hand-made sheets of the same scan, in full voxels")
-    p.add_argument("--level", type=int, default=2, help="level of the patches (2)")
-    p.add_argument("--um", type=float, default=9.6, help="voxel size at that level")
+    p.add_argument("--level", type=int, default=2, help="for folders: level at which to judge, the one with voxels of about 9 um (2); files of the atlas know theirs")
+    p.add_argument("--um", type=float, default=9.6, help="for folders: voxel size at that level (9.6)")
     p.add_argument("--jobs", type=int, default=usable_cores())
 
     commands.add_parser("scrolls", help="scrolls with public surface predictions")
@@ -93,7 +93,7 @@ def main(argv=None):
 
 def export(files, out, least=0.0):
     target = zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) if out.endswith(".zip") else out
-    count, total = 0, 0.0
+    count, total, table = 0, 0.0, "name,area_cm2,z_low,z_high,votes_median,agreement\n"
     for file in files:
         patches, meta = tifxyz.unpack(file)
         for k, (net, votes, agree) in enumerate(patches):
@@ -101,13 +101,19 @@ def export(files, out, least=0.0):
             cm2 = float(ok.sum()) * (meta["spacing"] * meta["um"] * 1e-4) ** 2
             if cm2 < least:
                 continue
-            name = f"{os.path.basename(file)[:-4]}_{k:05d}"
+            name, z = f"{os.path.basename(file)[:-4]}_{k:05d}", net[..., 0][ok] * factor
+            known = dict(votes_median=int(np.median(votes[ok])), agreement=round(float(agree[ok].mean()), 3))
             tifxyz.write_tifxyz(target, name, tifxyz.tifxyz_files(
-                net * factor, spacing=meta["spacing"] * factor, um=meta["um"] / factor, votes=votes, uuid=name, volume=meta["volume"],
-                source="sheetvote", votes_median=int(np.median(votes[ok])), agreement=round(float(agree[ok].mean()), 3)))
+                net * factor, spacing=meta["spacing"] * factor, um=meta["um"] / factor, votes=votes, uuid=name, volume=meta["volume"], source="sheetvote", **known))
+            table += f"{name},{cm2:.4f},{z.min():.0f},{z.max():.0f},{known['votes_median']},{known['agreement']}\n"
             count, total = count + 1, total + cm2
     if isinstance(target, zipfile.ZipFile):
+        target.writestr("patches.csv", table)
         target.close()
+    else:
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "patches.csv"), "w") as file:
+            file.write(table)
     print(f"{count} patches, {total:.0f} cm2 -> {out}")
 
 

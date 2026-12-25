@@ -118,6 +118,8 @@ class Voters:
         self._slot = np.full(self.count, -1, np.int64)
 
     def status(self, x, n, own=-1, most=1500):
+        inside = ((x > self.low - CELL) & (x < self.low + (self.cells + 1) * CELL)).all(1)
+        x = np.where(inside[:, None], x, self.low - 10 * CELL)   # nobody lies there
         return _status(x, n, own, self.points, self.voter, self.start, self.low, self.cells, self._slot, most)
 
     def ask(self, net, own=-1):
@@ -125,8 +127,7 @@ class Voters:
         ok = np.isfinite(net[::STEP, ::STEP, 0])
         x = net[::STEP, ::STEP][ok].astype("f8")
         n = normals(net)[::STEP, ::STEP][ok].astype("f8")
-        inside = ((x > self.low - CELL) & (x < self.low + (self.cells + 1) * CELL)).all(1)
-        state, _ = self.status(np.where(inside[:, None], x, self.low - 10 * CELL), n, own)
+        state, _ = self.status(x, n, own)
         grid = np.zeros((len(state), *ok.shape), "u1")
         grid[:, ok] = state
         yes, no = {}, {}

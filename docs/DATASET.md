@@ -6,18 +6,20 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 
 | file | what |
 |---|---|
-| `SCROLL_s2.zip` | the default: every patch as a tifxyz folder. Take this one. |
+| `SCROLL_s2.zip` | the default: every patch as a tifxyz folder, and `patches.csv`. Take this one. |
 | `SCROLL_s4.zip` | the strict version: fewer mistakes, less area, smaller patches |
-| `SCROLL_npz.zip` | the same patches in one compact file per 3072 slices (`SCROLL_zNNNNN_sX.npz`), strictness 2, 3 and 4 |
 
-`sheetvote export` turns the compact files into tifxyz, `--least 1` keeps only patches of 1 cm² and more. In Python:
+`patches.csv` lists every patch with its area (cm²), its lowest and highest slice, how many other tracings lie on it (median) and how far they agree. Use it to take only what you need, for example patches of 1 cm² and more.
 
-```python
-from sheetvote import tifxyz
-patches, meta = tifxyz.unpack("PHerc1447_z03072_s2.npz")
-net, votes, agreement = patches[0]     # net: rows, columns, (z, y, x), nan = no vertex
-full = net * 2 ** meta["level"]        # voxels of the full scan
-```
+<!-- data:begin -->
+| scroll | scan | voxel | `_s2`: patches | area | confirmed | wrong pairs | `_s4`: patches | area | confirmed | wrong pairs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PHerc. 211 | `20250821151803` | 9.362 µm | 11,171 | 2,583 cm² | 62 % | 4.0 % | 5,585 | 1,054 cm² | 29 % | 1.2 % |
+| PHerc. 1203 | `20250820131727` | 9.362 µm | 12,784 | 2,672 cm² | 63 % | 6.1 % | 5,502 | 931 cm² | 26 % | 2.5 % |
+| PHerc. 1447 | `20250521151220` | 8.64 µm | 19,928 | 5,620 cm² | 75 % | 2.9 % | 15,690 | 3,187 cm² | 46 % | 1.2 % |
+<!-- data:end -->
+
+*Confirmed* is the share of everything traced in the scroll that passed the vote. It is high where a scroll is easy to follow and falls where sheets are pressed together. *Wrong pairs* is explained [below](#how-good-are-they).
 
 ## One patch
 
@@ -33,8 +35,12 @@ Patches come largest first. A place of a sheet is given once; neighbours may ove
 
 ## Which slices are reserved
 
-The 2027 ink detection prize reserves the third of each of the 13 scrolls with the highest z for judging. Whoever trains for that prize must leave out the patches there. The z range of every patch is in its `bbox` and in the file name of the compact files.
+The 2027 ink detection prize reserves the third of each of the 13 scrolls with the highest z for judging. Whoever trains for that prize must leave out the patches there. The z range of every patch is in `patches.csv`.
 
 ## How good are they
 
-Measured with hand-made truth on four scrolls (see [BENCHMARK.md](BENCHMARK.md)): 1 to 4 % wrong pairs for spots 2 to 4 mm apart at strictness 2, except PHerc. 814, which is much harder (14 %). For the 13 prize scrolls there is little or no hand-made truth, so there is no such number. The table in the README gives a hint instead: the share of the traced area that the other tracings confirm. It is high where a scroll is easy to follow and falls where sheets are pressed together.
+*Wrong pairs*: take two spots of one patch, up to 6 mm apart; how often do they lie on two different sheets? The judge is [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k): patches of the writing side that somebody else traced on the same scans, with other tools. Where the two disagree, either can be wrong, so this counts their mistakes too. A patch that never leaves its sheet has 0 %.
+
+Scrolls with truth made by hand (fibres, unrolled sheets) are in [BENCHMARK.md](BENCHMARK.md).
+
+To repeat it: [`bench/atlas15k.py`](../bench/atlas15k.py) turns ATLAS-15k into tifxyz folders, `sheetvote judge --sheets` does the rest.
