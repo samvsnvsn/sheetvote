@@ -129,6 +129,25 @@ Whole slabs of `sheetvote atlas`, strictness 2, 3 and 4.
 | the same | fibres, 4 to 8 mm | | 2.4 / 2.7 / 3.3 % |
 | the same | fibres, 8 to 15 mm | | 5.7 / 8.5 / 15.6 % |
 
+## Before and after the vote, on the prize scrolls
+
+All tracings of a scroll, every pair of spots up to 6 mm apart, judged by ATLAS-15k. The first column is what one gets without the vote. For PHerc. 211, 1203 and 1447 the uncut tracings were not judged.
+
+<!-- before:begin -->
+| scroll | uncut | strictness 2 | 3 | 4 |
+|---|---|---|---|---|
+| PHerc. 125 | 43 % | **5.7 %** | 3.5 % | 2.1 % |
+| PHerc. 191 | 38 % | **8.8 %** | 5.5 % | 3.3 % |
+| PHerc. 257 | 54 % | **13.3 %** | 9.9 % | 7.0 % |
+| PHerc. 358 | 41 % | **6.0 %** | 3.4 % | 1.9 % |
+| PHerc. 813 | 41 % | **6.5 %** | 4.1 % | 2.2 % |
+| PHerc. 826 | 41 % | **6.0 %** | 4.1 % | 2.5 % |
+| PHerc. 1218 | 49 % | **7.7 %** | 4.6 % | 2.6 % |
+| PHerc. 1545 | 51 % | **7.3 %** | 4.3 % | 2.1 % |
+<!-- before:end -->
+
+The tracings overlap about five times, so this is not the table of the finished patches: those are [chosen from the pieces](DATASET.md), the largest first, and come out a little better.
+
 ## Can one read on the patches?
 
 PHerc. 1447 has two windings (w058 and w060) with [public hand labels of the ink](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces), 1.76 million labelled pixels on hand-made meshes, z 11,103 to 14,487, below the reserved third. The patches of our data set (strictness 2) that lie on these windings, 11 of them, cover 64 % of the labelled pixels. The same ink model, [argus-v3](https://huggingface.co/ruiconte/argus-v3), which was not trained on this scroll, read both surfaces in the same way: 17 layers one voxel apart, tiles of 256 pixels with overlap, four views, the side that faces the axis of the scroll. Every labelled pixel takes the value of the nearest spot of the surface, at most 3 voxels away. Scores on the 1.13 million pixels that lie on both, 26 % of them ink; in brackets the 95 % interval from drawing the 149 squares of 2.2 mm anew 2,000 times.

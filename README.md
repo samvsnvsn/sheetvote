@@ -20,7 +20,7 @@ sheetvote traces every place about five times from random starts. The tracings v
 
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
 - **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
-- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 8 of 13 so far; the others follow as they finish.
+- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 11 of 13 so far; the other two follow as they finish.
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
 
 ## How much better
@@ -66,9 +66,12 @@ Confirmed patches for the scrolls of the 2027 ink detection prize, traced withou
 | PHerc. 257 | 7,589 | 1,174 cm² | 583 cm² | 0.3 cm² | 9.6 % (1.0 cm²) |
 | PHerc. 358 | 12,011 | 2,338 cm² | 1,636 cm² | 0.5 cm² | 5.2 % (7.1 cm²) |
 | PHerc. 813 | 9,507 | 1,798 cm² | 1,097 cm² | 0.5 cm² | 5.5 % (35 cm²) |
+| PHerc. 826 | 11,386 | 2,694 cm² | 1,665 cm² | 0.8 cm² | 5.2 % (58 cm²) |
 | PHerc. 1203 | 12,633 | 2,539 cm² | 1,703 cm² | 0.6 cm² | 6.1 % (69 cm²) |
+| PHerc. 1218 | 12,370 | 1,724 cm² | 1,398 cm² | 0.3 cm² | 7.0 % (45 cm²) |
 | PHerc. 1447 | 19,712 | 5,547 cm² | 4,405 cm² | 1.1 cm² | 2.9 % (160 cm²) |
-| **all 8** | **103,182** | **21,998 cm²** | **14,977 cm²** | | |
+| PHerc. 1545 | 12,221 | 1,980 cm² | 1,441 cm² | 0.4 cm² | 5.7 % (43 cm²) |
+| **all 11** | **139,159** | **28,396 cm²** | **19,481 cm²** | | |
 <!-- data:end -->
 
 The writing is on them:
@@ -77,7 +80,7 @@ The writing is on them:
 
 *PHerc. 1447, the patch with the most known text on it. Left: read by an ink model ([argus-v3](https://huggingface.co/ruiconte/argus-v3)). Middle: the hand-made mesh at the same place, read by the same model. Right: the [public hand labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). Nobody drew, chose or corrected the patch. Our patches cover 64 % of the labelled area, and there the model finds the known text on them as well as on the hand-made mesh: AUC 0.834 against 0.821 ([how it was measured](docs/BENCHMARK.md#can-one-read-on-the-patches)).*
 
-Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
+Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Every patch shows the written side the same way as the published sheets ([how we know](docs/DATASET.md#which-way-a-patch-faces)); the files of 25 December did not, please take the new ones. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
 
 ## Use
 
@@ -128,6 +131,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 3. **Second witness** ([fields.py](sheetvote/fields.py)). A mesh that crosses to the next sheet runs at an angle to the sheets for a while. The team's Lasagna fields know the direction of the sheets; the two detectors of [OneSheet](https://github.com/praysimanjuntak/onesheet) measure how far the mesh climbed. Where a scan has no such fields, the votes decide alone.
 4. **Cut** ([cut.py](sheetvote/cut.py)). Votes and climbs become one number per pair of spots: how much more likely than not are they on one sheet. Groups join by the *sum* of the evidence between them, so a single lucky link cannot tie two sheets together.
 5. **Choose** ([atlas.py](sheetvote/atlas.py)). The biggest confirmed piece first, others only where nothing lies yet.
+6. **Turn** ([facing.py](sheetvote/facing.py)). Every patch is laid out with the written side the same way as in the published sheets, so a render is neither mirrored nor back to front. The scan, the shape of the scroll and the patches around decide.
 
 ## What it cannot do
 

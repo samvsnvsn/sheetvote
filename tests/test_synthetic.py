@@ -5,7 +5,7 @@ A tracer that walks through the glued spot may come out on the wrong sheet.  Vot
 import numpy as np
 import pytest
 
-from sheetvote import atlas, clean, cut, surface, tifxyz, tracer
+from sheetvote import atlas, clean, cut, facing, surface, tifxyz, tracer
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -100,9 +100,9 @@ def test_contraction_sums_the_evidence():
 def test_files_round_trip(tmp_path, tracings):
     net = tifxyz.resample(tracings[0], tifxyz.SPACING / tracer.NODE)
     votes, agree = np.full(net.shape[:2], 7), np.full(net.shape[:2], 0.9)
-    tifxyz.pack(tmp_path / "a.npz", [(net, votes, agree, 1.0)] * 2, dict(level=0))
+    tifxyz.pack(tmp_path / "a.npz", [(net, votes, agree, 1.0, 3.0)] * 2, dict(level=0))
     patches, meta = tifxyz.unpack(tmp_path / "a.npz")
-    assert len(patches) == 2 and np.nanmax(np.abs(patches[1][0] - net)) <= 1 / 32 + 1e-3
+    assert len(patches) == 2 and np.nanmax(np.abs(patches[1][0] - net)) <= 1 / 32 + 1e-3 and patches[1][3] == 3
     assert (np.isfinite(patches[1][0]) == np.isfinite(net)).all()
     tifxyz.write_tifxyz(tmp_path, "patch", tifxyz.tifxyz_files(net, spacing=20, um=9.6, votes=votes))
     back, head = tifxyz.read_tifxyz(tmp_path / "patch")
@@ -180,3 +180,28 @@ def test_patches_that_are_no_papyrus(monkeypatch):
     cells["surface"][:] = 64                                     # sheets right at the wall: this is the outermost one
     walls = Walls(Scroll("made-up", "", 0, 9.6, "surface", scan="scan", scan_level=4), (0, 0, 0), (640, 640, 640))
     assert not walls.has(at(165.0))
+
+
+@pytest.mark.parametrize("scanned", [True, False])               # with the scan, and by the shape of the scroll alone
+def test_every_patch_shows_the_written_side(scanned):
+    """A roll of papyrus around y = x = 256: sheets 8 voxels thick, 20 apart.  Some patches come back to front."""
+    y, x = np.mgrid[0:512, 0:512] - 256.0
+    roll = np.where(np.hypot(y, x) % 20 < 8, 120, 60).astype("u1")
+
+    class Scan:
+        chunk = 64
+
+        def read(self, k):
+            return np.repeat(roll[None, k[1] * 64:(k[1] + 1) * 64, k[2] * 64:(k[2] + 1) * 64], 64, 0)
+
+    random, patches = np.random.default_rng(0), []
+    for k in range(5, 12):                                       # on the inner face of sheet k
+        for start in np.arange(0, 6.2, 0.9):
+            h, t = np.meshgrid(np.arange(20, 230, 6.0), start + np.arange(0, 120, 6.0) / (20 * k), indexing="ij")
+            net = np.stack([h, 256 + 20 * k * np.sin(t), 256 + 20 * k * np.cos(t)], -1)
+            net = net[:, ::-1] if random.integers(2) else net
+            patches.append((net, *(np.zeros(net.shape[:2]),) * 2, 1.0))
+    outward = lambda net: (np.cross(np.gradient(net, axis=0), np.gradient(net, axis=1)) * (net - [0, 256, 256]))[..., 1:].sum() > 0
+    assert 10 < sum(outward(p[0]) for p in patches) < len(patches) - 10
+    for net, _, _, _, odds in facing.turned(patches, Scan() if scanned else None):
+        assert outward(net) and odds > 2

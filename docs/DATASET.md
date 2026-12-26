@@ -9,7 +9,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 | `SCROLL_s2.zip` | the default: every patch as a tifxyz folder, and `patches.csv`. Take this one. |
 | `SCROLL_s4.zip` | the strict version: fewer mistakes, less area, smaller patches |
 
-`patches.csv` lists every patch with its area (cm²), its lowest and highest slice, how many other tracings lie on it (median) and how far they agree. Use it to take only what you need, for example patches of 1 cm² and more.
+`patches.csv` lists every patch with its area (cm²), its lowest and highest slice, how many other tracings lie on it (median), how far they agree, and how sure its [side](#which-way-a-patch-faces) is. Use it to take only what you need, for example patches of 1 cm² and more.
 
 <!-- data:begin -->
 | scroll | scan | voxel | `_s2`: patches | area | confirmed | wrong pairs (area judged) | `_s4`: patches | area | confirmed | wrong pairs (area judged) |
@@ -20,8 +20,11 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 | PHerc. 257 | `20250821151750` | 9.362 µm | 7,589 | 1,174 cm² | 53 % | 9.6 % (1.0 cm²) | 1,811 | 232 cm² | 17 % | 12.1 % (0.3 cm²) |
 | PHerc. 358 | `20250821151737` | 9.362 µm | 12,011 | 2,338 cm² | 58 % | 5.2 % (7.1 cm²) | 4,846 | 766 cm² | 23 % | 1.4 % (4.5 cm²) |
 | PHerc. 813 | `20250821151723` | 9.362 µm | 9,507 | 1,798 cm² | 58 % | 5.5 % (35 cm²) | 3,674 | 555 cm² | 23 % | 2.0 % (18 cm²) |
+| PHerc. 826 | `20250821151701` | 9.362 µm | 11,386 | 2,694 cm² | 67 % | 5.2 % (58 cm²) | 6,560 | 1,185 cm² | 33 % | 2.2 % (33 cm²) |
 | PHerc. 1203 | `20250820131727` | 9.362 µm | 12,633 | 2,539 cm² | 63 % | 6.1 % (69 cm²) | 5,299 | 830 cm² | 26 % | 2.5 % (36 cm²) |
+| PHerc. 1218 | `20250521120456` | 8.64 µm | 12,370 | 1,724 cm² | 54 % | 7.0 % (45 cm²) | 3,671 | 409 cm² | 18 % | 2.4 % (16 cm²) |
 | PHerc. 1447 | `20250521151220` | 8.64 µm | 19,712 | 5,547 cm² | 75 % | 2.9 % (160 cm²) | 15,507 | 3,162 cm² | 46 % | 1.2 % (114 cm²) |
+| PHerc. 1545 | `20250821151648` | 9.362 µm | 12,221 | 1,980 cm² | 50 % | 5.7 % (43 cm²) | 3,459 | 464 cm² | 16 % | 1.8 % (14 cm²) |
 <!-- data:end -->
 
 *Confirmed* is the share of everything traced in the scroll that passed the vote. It is high where a scroll is easy to follow and falls where sheets are pressed together. *Wrong pairs* is explained [below](#how-good-are-they).
@@ -30,13 +33,27 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 
 - `x.tif`, `y.tif`, `z.tif`: voxels of the full-size scan named as `volume` in `meta.json`; -1 = no vertex. Vertices are 20 voxels of about 9 µm apart (0.19 mm).
 - `votes.tif`: how many *other* tracings lie on this vertex.
-- `meta.json`: `scale`, `bbox`, `area_cm2`, `votes_median` and `agreement`, the share of *yes* among all votes about this patch. Sort by it if you want the safest first.
+- `meta.json`: `scale`, `bbox`, `area_cm2`, `votes_median`, `side`, and `agreement`, the share of *yes* among all votes about this patch. Sort by it if you want the safest first.
 
 VC3D opens the folders as segments, `vc_tifxyz2obj`, `vc_render_tifxyz` and villa's spiral fitting read them as they are.
 
 The coordinates belong to the older reconstructions of each scan, the ones the surface predictions were made on. To use the patches on the volumes of 23 December 2026, move the folders with [HARMOS](https://github.com/AndreasHad04/vctomo-align); it covers ten of the 13 prize scrolls, the other three have no new volume.
 
 Patches come largest first. A place of a sheet is given once; neighbours may overlap a little, a patch keeps up to 30 % of area that an earlier one already has.
+
+## Which way a patch faces
+
+Every patch is laid out like the sheets the team publishes: rows run up the scroll, and the normal (rows × columns, in z, y, x) points into the papyrus, away from the writing. So the layers of a render come in the usual order, and text is not mirrored.
+
+A tracer does not know which side it is on, so [three witnesses](../sheetvote/facing.py) decide afterwards:
+
+- The surface prediction follows the written face. Behind it the scan is bright (papyrus), in front of it darker (the gap to the next sheet).
+- The written face looks to the middle of the scroll. The middle is found from the patches themselves: it is the place that has the backs of most of them turned to the outside.
+- Patches that lie along each other face the same way.
+
+`side` in `patches.csv` is the resulting certainty, 0.5 to 1. The check: of our patches on the 37 hand-made sheets of PHerc. 139 (made without knowing them), 986 face the same way as the sheet and none the other way ([`bench/side.py`](../bench/side.py)). Before the witnesses were asked it was 542 to 444. In the prize scrolls 92 to 97 % of the area looks to the [middle lines](https://github.com/yupengtang/vesuvius-3d-ink) that yupengtang published, which are not used here (before: 46 to 60 %).
+
+The files of 25 December did not have this: half of the patches in them are laid out the other way round. If you took them, take the new ones.
 
 ## Which slices are reserved
 

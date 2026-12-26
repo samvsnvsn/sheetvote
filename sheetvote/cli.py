@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import os
 import zipfile
 
@@ -93,19 +94,20 @@ def main(argv=None):
 
 def export(files, out, least=0.0):
     target = zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) if out.endswith(".zip") else out
-    count, total, table = 0, 0.0, "name,area_cm2,z_low,z_high,votes_median,agreement\n"
+    count, total, table = 0, 0.0, "name,area_cm2,z_low,z_high,votes_median,agreement,side\n"
     for file in files:
         patches, meta = tifxyz.unpack(file)
-        for k, (net, votes, agree) in enumerate(patches):
+        for k, (net, votes, agree, odds) in enumerate(patches):
             factor, ok = 2 ** meta["level"], np.isfinite(net[..., 0])
             cm2 = float(ok.sum()) * (meta["spacing"] * meta["um"] * 1e-4) ** 2
             if cm2 < least:
                 continue
             name, z = f"{os.path.basename(file)[:-4]}_{k:05d}", net[..., 0][ok] * factor
-            known = dict(votes_median=int(np.median(votes[ok])), agreement=round(float(agree[ok].mean()), 3))
+            known = dict(votes_median=int(np.median(votes[ok])), agreement=round(float(agree[ok].mean()), 3),
+                         side=round(1 / (1 + math.exp(-odds)), 3))
             tifxyz.write_tifxyz(target, name, tifxyz.tifxyz_files(
                 net * factor, spacing=meta["spacing"] * factor, um=meta["um"] / factor, votes=votes, uuid=name, volume=meta["volume"], source="sheetvote", **known))
-            table += f"{name},{cm2:.4f},{z.min():.0f},{z.max():.0f},{known['votes_median']},{known['agreement']}\n"
+            table += f"{name},{cm2:.4f},{z.min():.0f},{z.max():.0f},{known['votes_median']},{known['agreement']},{known['side']}\n"
             count, total = count + 1, total + cm2
     if isinstance(target, zipfile.ZipFile):
         target.writestr("patches.csv", table)

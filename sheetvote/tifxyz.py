@@ -66,16 +66,16 @@ def write_tifxyz(target, name, files):
 # ---- the files of the dataset: one per slab of a scroll
 
 def pack(path, patches, meta):
-    """patches = [(net, votes, agreement, share of new area)], nets 20 voxels apart.
+    """patches = [(net, votes, agreement, share of new area, side)], nets 20 voxels apart; side = see facing.py.
 
     nodes = z, y, x in 1/16 voxel, first differences over all patches one after another; mask = which vertices exist,
-    as bits; votes = other tracings on the vertex; agree = share of YES among the votes about it, x 200.
+    as bits; votes = other tracings on the vertex; agree = share of YES among the votes about it, x 200; side = one per patch.
     """
     if not patches:
         np.savez(path, meta=json.dumps(meta))
         return
-    nodes, shape, mask, votes, agree, new = [], [], [], [], [], []
-    for net, v, a, share in patches:
+    nodes, shape, mask, votes, agree, new, side = [], [], [], [], [], [], []
+    for net, v, a, share, odds in patches:
         ok = np.isfinite(net[..., 0])
         nodes.append(np.round(net[ok] * 16).astype("i4"))
         shape.append(ok.shape)
@@ -83,22 +83,24 @@ def pack(path, patches, meta):
         votes.append(np.minimum(v[ok], 255).astype("u1"))
         agree.append(np.round(a[ok] * 200).astype("u1"))
         new.append(share)
+        side.append(odds)
     count = np.array([len(n) for n in nodes], "i4")
     nodes = np.concatenate(nodes)
     np.savez_compressed(path, nodes=np.diff(nodes, axis=0, prepend=np.zeros((1, 3), "i4")), shape=np.array(shape, "i4"),
                         mask=np.concatenate(mask), votes=np.concatenate(votes), agree=np.concatenate(agree),
-                        new=np.array(new, "f4"), count=count, meta=json.dumps(meta))
+                        new=np.array(new, "f4"), side=np.array(side, "f4"), count=count, meta=json.dumps(meta))
 
 
 def unpack(path):
-    """-> [(net (rows, columns, zyx; nan = none), votes, agreement)], meta"""
+    """-> [(net (rows, columns, zyx; nan = none), votes, agreement, side)], meta"""
     data = np.load(path)
     meta, out = json.loads(str(data["meta"])), []
     if "nodes" not in data.files:
         return out, meta
     nodes, mask, votes, agree = np.cumsum(data["nodes"], 0) / 16.0, data["mask"], data["votes"], data["agree"]
+    side = data["side"] if "side" in data.files else np.zeros(len(data["shape"]))
     at = byte = 0
-    for rows, columns in data["shape"]:
+    for (rows, columns), odds in zip(data["shape"], side):
         size = -(-rows * columns // 8)
         ok = np.unpackbits(mask[byte:byte + size])[: rows * columns].reshape(rows, columns).astype(bool)
         byte += size
@@ -106,5 +108,5 @@ def unpack(path):
         net, v, a = np.full((rows, columns, 3), np.nan, "f4"), np.zeros((rows, columns), "u1"), np.zeros((rows, columns), "f4")
         net[ok], v[ok], a[ok] = nodes[at:at + n], votes[at:at + n], agree[at:at + n] / 200.0
         at += n
-        out.append((net, v, a))
+        out.append((net, v, a, float(odds)))
     return out, meta

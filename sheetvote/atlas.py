@@ -14,6 +14,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, label
 
 from . import cut, tifxyz, tracer
+from .facing import turned
 from .fields import Fields
 from .parallel import forked, shared_zeros
 from .scrolls import Scroll
@@ -270,6 +271,7 @@ def make_slab(scroll: Scroll, folder: str, row: int, *, rows=16, tracings=5.0, s
             if piece and not (walls and walls.has(piece[0])):
                 patches.append((*piece, new))
                 unique += float(mask.sum()) * new * node
+        patches = turned(patches, Volume(scroll.scan, scroll.level) if scroll.scan else None)
         confirmed = sum(int((q >= 0).sum()) for q in cuts) * STEP ** 2 * node / raw
         meta = dict(scroll=scroll.name, volume=scroll.volume, level=scroll.level, um=scroll.um, spacing=tifxyz.SPACING,
                     z=[row * c, int(z[1] + surface.origin[0])], starts=count, tracings=len(nets), raw_cm2=round(raw, 1),
