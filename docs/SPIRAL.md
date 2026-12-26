@@ -76,6 +76,7 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 Notes:
 
 - OneSheet was the first to show that patches nobody has checked can beat checked ones: by 6.7 points over the three windows (4.4 to 8.9), with patches grown from the team's surface tracks and the same count of the windings. New here are patches that need nothing but the surface prediction, and the cut.
+- In the three windows of Paris 4 the windings are counted on the team's surface tracks. `sheetvote spiral` counts on tracks of its own, and by the marks of people that count is as good (table at the end of this page).
 - The numbers in italics are OneSheet's own, from its documentation. Our run of the checked patches and of the fit without patches comes out within 2.4 points of them.
 - A different seed moves the main score of a window by about one point.
 - PHerc. 332 is no such success. The team already has a good fit there, made from tens of thousands of small patches. With our 2,941 added, 55.4 % of the hidden fibre points lie within a quarter winding, without them 55.2 %.

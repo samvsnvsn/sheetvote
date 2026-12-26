@@ -65,7 +65,7 @@ The team unrolls whole scrolls with a spiral fit. It wants patches that people h
 | OneSheet v0.20, as published | 66 % |
 | **sheetvote** | **68 %** |
 
-The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. Two more windows of Paris 4 and fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
+The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here; for scrolls without any, `sheetvote spiral` draws its own. Two more windows of Paris 4 and fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
 
 ## The data
 
