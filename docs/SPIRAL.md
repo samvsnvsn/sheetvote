@@ -19,3 +19,7 @@ Written on 26 December 2026, 00:28 UTC, before any fit with our patches.
 - **V**: the patches that people checked, run here again as a control. It should come out near the published 55.5, 73.8 and 74.8 %.
 - Seed 1 in all three windows first, seeds 2 and 3 as far as the time allows.
 - "Better than checked patches" is claimed only if the 95 % interval of the difference (all windows, whole marks drawn again) lies above zero; "as good as" only if its lower end is above -3 points. Everything is reported, whatever comes out.
+
+Added on 26 December 2026, 01:30 UTC, still before the first score of a fit with our patches:
+
+- **SO** and **SOL**: like S and SL, but with every confirmed piece of every tracing instead of a set without repeats, so the patches lie several deep. OneSheet found that small patches which lie on one another hold each other in a fit. Our data set has no such overlaps, because it was made for reading.
