@@ -159,7 +159,7 @@ The tracings overlap about five times, so this is not the table of the finished 
 
 ## Patches for prize scrolls, next to OneSheet
 
-Since version 0.20 OneSheet makes patches for these scrolls too: it grows them from the team's surface tracks and drops those that do not agree with a count of the windings. Here are its 4,000 patches for a window of 1,500 slices, made with its own two commands and their defaults, and ours in the same slices. The judge is ATLAS-15k, for pairs of spots up to 6 mm apart. *Covered* is the share of the ATLAS-15k patches that has one of these patches on it. *Mean patch* is taken over the area: how large is the patch that a random spot lies on.
+Since version 0.20 OneSheet makes patches for these scrolls too: it grows them from the team's surface tracks and drops those that do not agree with a count of the windings. Here are its 4,000 patches for a window of 1,500 slices, made with its own two commands and their defaults, for PHerc. 800 also 20,000, and ours in the same slices. The judge is ATLAS-15k, for pairs of spots up to 6 mm apart. *Covered* is the share of the ATLAS-15k patches that has one of these patches on it. *Mean patch* is taken over the area: how large is the patch that a random spot lies on.
 
 <!-- grown:begin -->
 | | patches | area, every place once | covered | mean patch | wrong pairs |
@@ -172,6 +172,8 @@ Since version 0.20 OneSheet makes patches for these scrolls too: it grows them f
 | PHerc. 800, z 11,000 to 12,500 | | | | | |
 | OneSheet, grown | 4,000 | 375 cm² | 37 % | 0.32 cm² | 3.1 % |
 | OneSheet, grown and checked | 3,419 | 329 cm² | 34 % | 0.32 cm² | 1.9 % |
+| OneSheet, grown, 20,000 asked for | 19,989 | 644 cm² | 52 % | 0.30 cm² | 3.3 % |
+| OneSheet, grown and checked, 20,000 asked for | 17,166 | 574 cm² | 49 % | 0.31 cm² | 2.1 % |
 | **sheetvote, strictness 2** | 3,231 | 613 cm² | 52 % | 0.73 cm² | 3.0 % |
 | sheetvote, strictness 3 | 2,556 | 434 cm² | 43 % | 0.60 cm² | 2.0 % |
 | PHerc. 813, z 6,000 to 7,500 | | | | | |
@@ -186,7 +188,7 @@ Since version 0.20 OneSheet makes patches for these scrolls too: it grows them f
 | sheetvote, strictness 3 | 1,030 | 170 cm² | 27 % | 0.40 cm² | 4.3 % |
 <!-- grown:end -->
 
-Ours are larger. In PHerc. 800 they cover more of the papyrus at the same rate of mistakes, in PHerc. 125 as much as the grown ones at half the rate. In PHerc. 813 and 826 they cover less than the grown ones, at a little more than half the rate. The two are made for different things, though: OneSheet's patches lie three or four deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own: [SPIRAL.md](SPIRAL.md).
+Ours are larger. In PHerc. 800 they cover more of the papyrus than 4,000 of OneSheet's at the same rate of mistakes. With 20,000 the two tools are level: 49 % covered at 2.1 % wrong pairs, ours 52 % at 3.0 or 43 % at 2.0. In PHerc. 125 ours cover as much as 4,000 grown ones at half the rate, in PHerc. 813 and 826 less than those, at a little more than half the rate; there too OneSheet would cover more with more patches. The two are made for different things, though: OneSheet's patches lie three to eight deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own. In this window of PHerc. 800 ours do, 85 against 75 % of a hidden area on one winding: [SPIRAL.md](SPIRAL.md).
 
 ## Can one read on the patches?
 
