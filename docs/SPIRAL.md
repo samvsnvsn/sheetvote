@@ -64,6 +64,17 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 
+### The finished surfaces, by a second judge
+
+[spiralfiteval](https://github.com/jo-tud/spiralfiteval) by Johannes Pfeffer knows nothing of the fit. It takes the surface of every winding as the fitter writes it out and holds it against the winding marks and the hidden fibres. Cells: how often the surface slips to a neighbouring sheet from one winding to the next / how many pairs of marks are exactly the right number of windings apart / jumps to another sheet per 1,000 voxels along the fibres.
+
+| input | z 9900 | z 13400 | z 8000 |
+|---|---|---|---|
+| **V**: patches checked by people | 15.4 % / 77 % / 12.3 |  |  |
+| **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 |  |  |
+| *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
+| *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 8.2 % / 84 % / 10.9 | 0.0 % / 100 % / 9.2 | 2.9 % / 95 % / 8.8 |
+
 ### PHerc. 800, z 11000 to 12500
 
 Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit.
