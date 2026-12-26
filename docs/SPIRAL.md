@@ -37,3 +37,7 @@ Added on 26 December 2026, 03:56 UTC. Known by then: S and V in all three window
 Added on 26 December 2026, 04:44 UTC. Known by then: S and V in all three windows, SO in two, SL and SOL in the first. Not known: anything about this arm, and any fit of PHerc. 800:
 
 - **SOCL**: `link_windings.py` drops a patch as a whole when less than 95 % of it agrees on one winding, and that takes 55 to 62 % of the patches of SO away. Here a patch is cut where the count changes instead: every vertex takes the number of the nearest surface track (at most 4 voxels away), a vertex without one that of its nearest neighbour on the patch (at most 6 steps), the majority of 5 x 5 vertices decides, and pieces of 60 vertices or more stay. In the first window that keeps 96 % of the vertices. The pieces then go through `link_windings.py` as before.
+
+Added on 26 December 2026, 04:56 UTC, with the same scores known:
+
+- **SOCR**: the patches and links of SOCL, but the fitter keeps their rims. By default it cuts one vertex off every edge, which is wise for a trace that runs on until it fails, and takes a third of the area of small patches. The rims of ours were confirmed by the vote like everything else. villa has a setting for this in the `meta.json` of a patch: `"spiral_patch_erode_cells": 0`.
