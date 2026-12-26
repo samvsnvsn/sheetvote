@@ -10,6 +10,75 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 - villa's fitter at commit `5a4388f`, 30,000 steps. Every fit gets the umbilicus, the outer shell, the sheet normals and the winding inference. No surface tracks, no fibres, no points set by people.
 - The score is taken on marks that people made and no fit has seen: arcs drawn along a sheet within a slice, fibres that run up the scroll, and marks that count windings. A point is right if it lies within 0.45 windings and 6 voxels of where the fit puts it. The main number is the mean of the three kinds.
 
+## Results so far
+
+Written on 26 December 2026, 07:20 UTC. The fits go on, and the tables grow with them. One window of Paris 4 has every kind of input by now, the other two are running.
+
+**In that window (z 9900 to 10900) our patches make a better fit than the patches that people checked**: 68 % of the hidden points lie on the right winding, against 57 %. Without patches it is 31 %. The 95 % interval of the gain over the checked patches is +6 to +17 points. By the rule of the plan below this becomes a general claim only when all three windows are in.
+
+![The fit without patches, with checked patches and with ours, in one slice](spiral_fit.png)
+
+*Slice 10343. Blue: the windings of the fit. Dots: points on arcs that people drew along the sheets and no fit has seen, green on the right winding, orange on a wrong one. OneSheet's program picks the place by rule: where these arcs lie densest in the slice.*
+
+What it took, step by step:
+
+- Our patches as they are published, every place once (S): 53 %.
+- All confirmed pieces, several deep (SO): 59 %.
+- The windings counted, patches that do not agree with the count left out (SOL): 64 %. In the window at z 8000 this costs more than it brings, because it leaves holes.
+- The patches cut where the count changes instead of left out (SOCL): 68 %. `sheetvote spiral` does this too, and it lets the pieces keep their rims (SOCR), which changes nothing measurable here.
+
+<!-- results -->
+### PHerc. Paris 4
+
+Share of the hidden points that lie on the right winding, in %: the mean of the three kinds, below it arcs / fibres / marks. Where a fit was run with more than one seed the cell holds the mean and says how many.
+
+| input | patches in the three windows | z 9900 | z 13400 | z 8000 | mean |
+|---|---|---|---|---|---|
+| **A**: no patches | none | 30.9<br><sub>33 / 16 / 44</sub> | not run | not run |  |
+| **V**: patches checked by people | 9,424 / 14,775 / 12,246 | 56.6<br><sub>74 / 29 / 66</sub> (2 seeds) | 73.5<br><sub>88 / 44 / 88</sub> | 74.6<br><sub>99 / 49 / 75</sub> | 68.3 |
+| **S**: ours without repeats | 1,780 / 2,044 / 1,791 | 53.4<br><sub>72 / 29 / 59</sub> (2 seeds) | 72.4<br><sub>93 / 43 / 82</sub> | 67.8<br><sub>93 / 43 / 68</sub> | 64.6 |
+| **SL**: ... with counted windings | 702 / 1,013 / 767 | 58.4<br><sub>67 / 33 / 75</sub> | not run | not run |  |
+| **SO**: ours, several deep | 8,494 / 9,674 / 8,816 | 59.4<br><sub>76 / 37 / 66</sub> | 70.5<br><sub>89 / 45 / 78</sub> | 72.7<br><sub>94 / 50 / 74</sub> | 67.5 |
+| **SOL**: ... with counted windings | 3,221 / 4,370 / 3,503 | 63.7<br><sub>75 / 37 / 80</sub> | 75.6<br><sub>93 / 49 / 85</sub> | 69.1<br><sub>79 / 46 / 82</sub> | 69.5 |
+| **SOCL**: ... cut where the count changes | 6,236 / 7,504 / 6,065 | 68.1<br><sub>84 / 40 / 81</sub> | not run | not run |  |
+| **SOCR**: ... and with their rims | 6,236 / 7,504 / 6,065 | 67.6<br><sub>84 / 39 / 80</sub> | not run | not run |  |
+| **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
+| *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
+| *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.8<br><sub>89 / 44 / 88</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.0 |
+| *published by OneSheet: OneSheet's grown patches* | | 56.8<br><sub>72 / 25 / 74</sub> | 70.5<br><sub>94 / 44 / 73</sub> | 70.2<br><sub>96 / 41 / 73</sub> | 65.8 |
+| *published by OneSheet: ... checked and with counted windings* | | 65.6<br><sub>81 / 36 / 80</sub> | 80.4<br><sub>94 / 53 / 94</sub> | 78.0<br><sub>99 / 47 / 88</sub> | 74.7 |
+
+Differences over the windows that both have, with the 95 % interval when whole marks are drawn again (computed with OneSheet's own `fit_pooled.py`):
+
+| | points | 95 % interval | windows |
+|---|---|---|---|
+| SOCL against V | +11.5 | +6.4 to +16.6 | 1 |
+| SOCR against V | +11.0 | +6.5 to +15.7 | 1 |
+| SOL against V | +1.2 | -2.9 to +4.4 | 3 |
+| SO against V | -0.7 | -3.5 to +2.4 | 3 |
+| V against A | +25.7 | +19.9 to +31.5 | 1 |
+| S against A | +22.5 | +17.7 to +27.3 | 1 |
+| SO against S | +3.0 | +0.6 to +6.0 | 3 |
+| SOL against SO | +2.0 | -2.9 to +5.3 | 3 |
+| SOCL against SOL | +4.4 | +1.9 to +7.1 | 1 |
+| SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
+| SK against SL | +4.2 | +1.1 to +7.5 | 1 |
+
+### PHerc. 800, z 11000 to 12500
+
+Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit.
+
+| input | patches | on one winding |
+|---|---|---|
+| **A**: no patches, only sheet normals and sheet density | none | 32.0 % |
+<!-- /results -->
+
+Notes:
+
+- The numbers in italics are OneSheet's own, from its documentation. Our run of the checked patches and of the fit without patches comes out within 2.4 points of them.
+- A different seed moves the main score of a window by about one point.
+- PHerc. 332 is no such success. The team already has a good fit there, made from tens of thousands of small patches. With our 2,941 added, 55.4 % of the hidden fibre points lie within a quarter winding, without them 55.2 %.
+
 ## The plan
 
 Written on 26 December 2026, 00:28 UTC, before any fit with our patches.

@@ -50,6 +50,23 @@ Other scrolls, larger distances, a control, and what the judges themselves get w
 
 *The same four starts in the CT slice. GrowPatch crosses from sheet to sheet without leaving the papyrus, which is why such a mesh looks fine.*
 
+## In a spiral fit
+
+The team unrolls whole scrolls with a spiral fit. It wants patches that people have checked, and only Paris 4 has many of those. `sheetvote spiral` makes the whole input from public data, and nobody looks at a patch. On Paris 4 one can see what that is worth, because people have marked there how the sheets run:
+
+![Three fits of the same slice: without patches, with patches checked by people, with ours](docs/spiral_fit.png)
+
+*PHerc. Paris 4, slice 10343. Blue: the windings of the fit. Dots: points on arcs that people drew along the sheets and no fit has seen, green on the right winding, orange on a wrong one. The place is picked by rule, not by us.*
+
+| input of the fit, z 9900 to 10900 | hidden points on the right winding |
+|---|---|
+| no patches | 31 % |
+| patches checked by people | 57 % |
+| OneSheet v0.20, as published | 66 % |
+| **sheetvote** | **68 %** |
+
+The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. Two more windows of Paris 4 and fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
+
 ## The data
 
 Confirmed patches for the scrolls of the 2027 ink detection prize, traced without a single hand-set point. *Wrong pairs* is measured with [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), patches that somebody else traced on the same scans.
