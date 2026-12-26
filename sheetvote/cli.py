@@ -40,6 +40,7 @@ def main(argv=None):
     p.add_argument("--slabs", help="only these, for example 0-2 (default: all)")
     p.add_argument("--rows", type=int, default=16, help="height of a slab in chunks (16 = 3072 voxels); less needs less memory")
     p.add_argument("--strictness", type=lambda s: [float(v) for v in s.split(",")], default=[2.0], help="2 (default); 3 or 4 = fewer mistakes, less area; a list writes a file for each")
+    p.add_argument("--overlap", action="store_true", help="every confirmed piece, also where another one lies already (several deep): for a spiral fit")
 
     p = commands.add_parser("clean", help="a second opinion about existing traces: cut them where they change the sheet")
     _source(p)
@@ -79,7 +80,7 @@ def main(argv=None):
             a, _, b = args.slabs.partition("-")
             slabs = slabs[int(a):int(b or a) + 1]
         for row in slabs:
-            make_slab(scroll, args.out, row, rows=args.rows, tracings=args.tracings, strictness=args.strictness, jobs=args.jobs)
+            make_slab(scroll, args.out, row, rows=args.rows, tracings=args.tracings, strictness=args.strictness, jobs=args.jobs, overlap=args.overlap)
     elif args.command == "clean":
         from .clean import clean
         clean(args.traces, _scroll(args), args.out, level=args.level, tracings=args.tracings, strictness=args.strictness, jobs=args.jobs, least_cm2=args.least)

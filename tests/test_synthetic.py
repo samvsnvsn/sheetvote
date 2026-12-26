@@ -88,6 +88,8 @@ def test_choice_has_no_repeats(scroll, tracings):
         cell = np.unique((tracings[i][mask] // 24).astype(int), axis=0)
         seen[tuple(cell.T)] += 1
     assert np.mean(seen[seen > 0] > 2) < 0.1                     # neighbouring sheets share cells, repeats would pile up
+    everything = atlas.choose(tracings, [j[0][0] for j in judged], scroll.shape, 0, SHAPE[0], least=300, overlap=True)
+    assert sum(m.sum() for _, m, _ in everything) > 2 * sum(m.sum() for _, m, _ in chosen)
 
 
 def test_contraction_sums_the_evidence():

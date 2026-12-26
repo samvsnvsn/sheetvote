@@ -12,7 +12,7 @@ import urllib3
 from numcodecs import get_codec
 
 BUCKET = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/"
-_POOL = urllib3.PoolManager(maxsize=96, retries=urllib3.Retry(5, backoff_factor=0.5))
+_POOL = urllib3.PoolManager(maxsize=96, retries=urllib3.Retry(5, backoff_factor=0.5), timeout=urllib3.Timeout(connect=15, read=60))   # without a limit one dead connection stops a whole run
 
 
 def fetch(url: str) -> bytes | None:

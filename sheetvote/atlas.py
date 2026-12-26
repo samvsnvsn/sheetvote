@@ -173,8 +173,11 @@ def widen(places, shape):
     return np.repeat(np.repeat(places, STEP, 0), STEP, 1)[: shape[0], : shape[1]]
 
 
-def choose(nets, cuts, box, z_low, z_high, least=LEAST):
-    """-> [(net number, mask of nodes, share that is new)], only nodes with z in z_low .. z_high"""
+def choose(nets, cuts, box, z_low, z_high, least=LEAST, overlap=False):
+    """-> [(net number, mask of nodes, share that is new)], only nodes with z in z_low .. z_high
+
+    ``overlap``: every piece as it is, also where another one lies already
+    """
     all_pieces = [(int(c), i, m) for i, q in enumerate(cuts) for m, c in enumerate(np.bincount(q[q >= 0]))]
     all_pieces.sort(reverse=True)
     cells = np.asarray(box) // 24 + 2
@@ -194,7 +197,7 @@ def choose(nets, cuts, box, z_low, z_high, least=LEAST):
         old = np.zeros(q.shape, bool)
         old[q] = _covered(net[::STEP, ::STEP][q].astype("f8"), normal[i][q].astype("f8"), kept, head, following, cells)
         new = q & ~old
-        if new.sum() < 0.7 * q.sum():                            # mostly known already: only the new part, in whole pieces
+        if not overlap and new.sum() < 0.7 * q.sum():            # mostly known already: only the new part, in whole pieces
             part, _ = label(new)
             q = np.isin(part, 1 + np.flatnonzero(np.bincount(part.ravel())[1:] * STEP ** 2 >= least))
             if not q.any():
@@ -227,11 +230,11 @@ def cut_out(net, mask, votes, agree, shift):
 
 # ---- one slab
 
-def make_slab(scroll: Scroll, folder: str, row: int, *, rows=16, tracings=5.0, strictness=(2.0,), jobs=30, say=print):
-    """Chunk rows ``row`` .. ``row + rows`` of a scroll -> FOLDER/SCROLL_zNNNNN_sX.npz for every strictness."""
+def make_slab(scroll: Scroll, folder: str, row: int, *, rows=16, tracings=5.0, strictness=(2.0,), jobs=30, overlap=False, say=print):
+    """Chunk rows ``row`` .. ``row + rows`` of a scroll -> FOLDER/SCROLL_zNNNNN_sX.npz (.._sX_all.npz with ``overlap``) for every strictness."""
     begin, volume = time.time(), Volume(scroll.surface, 0)
     c, last = volume.chunk, -(-int(volume.shape[0]) // volume.chunk)
-    names = [os.path.join(folder, f"{scroll.name}_z{row * c:05d}_s{s:g}.npz") for s in strictness]
+    names = [os.path.join(folder, f"{scroll.name}_z{row * c:05d}_s{s:g}{'_all' * overlap}.npz") for s in strictness]
     if all(map(os.path.exists, names)):
         return names
     os.makedirs(folder, exist_ok=True)
@@ -264,7 +267,7 @@ def make_slab(scroll: Scroll, folder: str, row: int, *, rows=16, tracings=5.0, s
     z = row * c - surface.origin[0], min((row + rows) * c, int(volume.shape[0])) - surface.origin[0]
     for k, name in enumerate(names):
         cuts = [j[0][k] for j in judged]
-        chosen = choose(nets, cuts, surface.shape, *z)
+        chosen = choose(nets, cuts, surface.shape, *z, overlap=overlap)
         patches, unique = [], 0.0
         for i, mask, new in chosen:
             piece = cut_out(nets[i], mask, judged[i][1], judged[i][2], surface.origin)
