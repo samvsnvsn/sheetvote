@@ -12,7 +12,7 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 11:13 UTC. The fits go on, and the tables grow with them.
+Written on 26 December 2026, 11:34 UTC. The fits go on, and the tables grow with them.
 
 **Over the three windows our patches make a better fit than the patches that people checked, by 3.9 points, and only just beyond chance (95 % interval +0.1 to +8.4).** Of the hidden points lie on the right winding:
 
@@ -20,7 +20,7 @@ Written on 26 December 2026, 11:13 UTC. The fits go on, and the tables grow with
 |---|---|---|---|
 | with our patches (SOCRK) | **69 %** | **81 %** | 66 % |
 | with checked patches (V) | 57 % | 74 % | **75 %** |
-| without patches (A) | 31 % | 28 % | running |
+| without patches (A) | 31 % | 28 % | 40 % |
 
 What stands behind the mean:
 
@@ -79,6 +79,8 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SOCR against V | +11.0 | +6.5 to +15.7 | 1 |
 | SOL against V | +1.2 | -2.9 to +4.4 | 3 |
 | SO against V | -0.7 | -3.5 to +2.4 | 3 |
+| V against A | +35.3 | +29.6 to +39.8 | 3 |
+| S against A | +31.6 | +26.7 to +35.3 | 3 |
 | SO against S | +3.0 | +0.6 to +6.0 | 3 |
 | SOL against SO | +2.0 | -2.9 to +5.3 | 3 |
 | SOCL against SOL | +5.0 | +3.0 to +7.4 | 2 |
@@ -88,12 +90,13 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 | SOK against SOL | +3.5 | +1.4 to +5.7 | 1 |
 | S against V | -3.7 | -6.3 to -1.2 | 3 |
-| A against V | -35.4 | -40.4 to -29.4 | 2 |
+| A against V | -35.3 | -39.7 to -29.5 | 3 |
 | SOCRK against SOK | +1.7 | +0.2 to +3.3 | 1 |
 | SOCL against SO | +9.7 | +6.2 to +13.0 | 2 |
 | SOCL against S | +11.8 | +8.8 to +14.8 | 2 |
 | SOCRK against SO | +4.6 | +1.3 to +8.6 | 3 |
-| SOCRK against A | +45.3 | +40.6 to +49.4 | 2 |
+| SOCRK against A | +39.1 | +35.1 to +43.4 | 3 |
+| SO against A | +34.6 | +30.1 to +38.3 | 3 |
 
 ### The finished surfaces, by a second judge
 
@@ -209,7 +212,7 @@ Added on 26 December 2026, 09:54 UTC. Known by then, besides the scores above: S
 
 Added on 26 December 2026, 11:13 UTC, about two hours before its first score. Known by then: SOCRK in all three windows (68.9, 81.0, 66.4 %), A in two; on PHerc. 1447, z 13000 to 14500, both fits (88.2 % with our patches, 25.3 % without); on PHerc. 800 A and OL:
 
-- **SOCRX**: made after we had seen where SOCRK fails, at one place in the window at z 8000. Two sheets there carry the same number. `link_windings.py` takes one piece per number from every ray, so nobody notices, and the fitter is told distances that are wrong by one. SOCRX has the patches of SOCRK, but nothing is told across a place where the count contradicts itself: outwards along a ray the number has to grow from sheet to sheet, and where the next sheet carries the same number again the ray is cut, also when only another ray within 20 voxels saw it. On average every second ray meets such a place. Otherwise as in `link_windings.py`: 30,000 rays, up to 12 pieces of each, at random.
+- **SOCRX**: made after we had seen where SOCRK fails, at one place in the window at z 8000. Two sheets there carry the same number. `link_windings.py` takes one piece per number from every ray, so nobody notices, and the fitter is told distances that are wrong by one. SOCRX has the patches of SOCRK, but nothing is told across a place where the count contradicts itself: outwards along a ray the number has to grow from sheet to sheet, and where the next sheet carries the same number again the ray is cut, also when only another ray within 20 voxels saw it. On average every second ray meets such a place itself; with the places that only a ray close by has seen, 64, 80 and 91 % of the rays are cut (z 9900, 13400, 8000; these shares were added at 11:34 UTC). Otherwise as in `link_windings.py`: 30,000 rays, up to 12 pieces of each, at random.
 - The window at z 8000 suggested the change, so its score there proves little. What counts is whether the other two windows hold, and PHerc. 800, where SOCRK and SOCRX both run and ATLAS-15k is the judge.
 
 ## Make such an input yourself

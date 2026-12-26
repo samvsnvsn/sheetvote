@@ -54,7 +54,7 @@ Here people have marked how the sheets run, so every fit can be scored on points
 
 | hidden points on the right winding, % | z 9900 | z 13400 | z 8000 | mean |
 |---|---|---|---|---|
-| no patches | 31 | 28 | running | |
+| no patches | 31 | 28 | 40 | 33 |
 | patches checked by people | 57 | 74 | 75 | 68 |
 | OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
 | **sheetvote** | **69** | **81** | 66 | **72** |
