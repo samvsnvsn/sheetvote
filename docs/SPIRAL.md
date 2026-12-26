@@ -46,6 +46,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOL**: ... with counted windings | 3,221 / 4,370 / 3,503 | 63.7<br><sub>75 / 37 / 80</sub> | 75.6<br><sub>93 / 49 / 85</sub> | 69.1<br><sub>79 / 46 / 82</sub> | 69.5 |
 | **SOCL**: ... cut where the count changes | 6,236 / 7,504 / 6,065 | 68.1<br><sub>84 / 40 / 81</sub> | not run | not run |  |
 | **SOCR**: ... and with their rims | 6,236 / 7,504 / 6,065 | 67.6<br><sub>84 / 39 / 80</sub> | not run | not run |  |
+| **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | not run | not run |  |
 | **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.8<br><sub>89 / 44 / 88</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.0 |
@@ -56,6 +57,7 @@ Differences over the windows that both have, with the 95 % interval when whole m
 
 | | points | 95 % interval | windows |
 |---|---|---|---|
+| SOCRK against V | +12.3 | +7.5 to +17.1 | 1 |
 | SOCL against V | +11.5 | +6.4 to +16.6 | 1 |
 | SOCR against V | +11.0 | +6.5 to +15.7 | 1 |
 | SOL against V | +1.2 | -2.9 to +4.4 | 3 |
@@ -66,6 +68,8 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SOL against SO | +2.0 | -2.9 to +5.3 | 3 |
 | SOCL against SOL | +4.4 | +1.9 to +7.1 | 1 |
 | SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
+| SOCRK against SOCR | +1.3 | -0.1 to +2.6 | 1 |
+| SOCRK against SOCL | +0.8 | -1.0 to +2.6 | 1 |
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 
 ### The finished surfaces, by a second judge
@@ -137,6 +141,14 @@ Added on 26 December 2026, 06:30 UTC. Known by then: A, S, SL, SO, SOL, SK and V
 - **SOCRK**: to SOCR what SK is to SL. All cut pieces stay in the fit, with their rims, and those that agree with the count are told their windings.
 - What does best in the first window of Paris 4 among SOCL, SOCR, SOCRK and SOK goes on to the other two windows, to PHerc. 800 and to PHerc. 1447. Because it was chosen by the first window, its comparison with the checked patches is also given for the other two alone.
 - **PHerc. 1447, z 13000 to 14500**: here, below the reserved third, YoussefMoNader's [public labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces) say where ink lies on a sheet that was traced by hand (w058). The input is made by the command below and nothing else, the fitter writes out the surface of every winding, an ink model reads it, and the labels say whether the known text is on it. Beside it the same with **A**.
+
+Added on 26 December 2026, 08:43 UTC. Known by then: in the first window everything above except SOK and F, in the other two S, SO, SOL and V, **A** on PHerc. 800. Not known: anything named here:
+
+- In the first window SOCRK is ahead (68.9 %; SOCL 68.1, SOCR 67.6). Unless SOK beats it, it is the one that goes on to the other windows and scrolls.
+- **CMD**: the input that `sheetvote spiral PHercParis4 --z 9900 10900` writes, version 1.3.0 as published, nothing done by hand. Its windings are counted on tracks that it draws itself; in the arms above they are counted on the team's tracks.
+- **GL**, **GCL**: does the cut help somebody else's patches too? 13,600 patches grown by OneSheet v0.20 in the first window, as many as in its own test. GL: linked by its `link_windings.py` as they are. GCL: cut where the count changes, then linked.
+- **UL**: those patches and ours together, all cut, then linked.
+- The second judge, spiralfiteval, scores the surfaces of every fit from now on. That was decided when it had judged V and SOCL in the first window.
 
 ## Make such an input yourself
 
