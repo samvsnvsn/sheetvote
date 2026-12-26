@@ -68,6 +68,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOCR**: ... and with their rims | 6,236 / 7,504 / 6,065 | 67.6<br><sub>84 / 39 / 80</sub> | not run | not run |  |
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | 81.0<br><sub>99 / 51 / 94</sub> | 66.4<br><sub>69 / 48 / 82</sub> | 72.1 |
 | **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself | 11,037 / 11,863 / 11,257 | 68.6<br><sub>83 / 39 / 83</sub> | 81.5<br><sub>99 / 50 / 96</sub> | 67.9<br><sub>73 / 48 / 83</sub> | 72.7 |
+| **SOX**: SO, windings told as in SOCRX | 8,494 / 9,674 / 8,816 | not run | not run | 71.8<br><sub>85 / 48 / 82</sub> |  |
 | **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
 | **SOK**: SO, windings told where the count agrees | 8,494 / 9,674 / 8,816 | 67.2<br><sub>82 / 39 / 80</sub> | not run | not run |  |
 | **UL**: OneSheet's and ours together, all cut and linked | 19,929 / – / – | 70.6<br><sub>88 / 40 / 84</sub> | not run | not run |  |
@@ -115,6 +116,8 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SOCRX against SO | +5.1 | +1.9 to +8.9 | 3 |
 | SOCRX against S | +8.1 | +4.7 to +12.6 | 3 |
 | UL against SOCRX | +2.0 | -0.1 to +4.2 | 1 |
+| SOX against SOCRX | +3.9 | -10.9 to +13.2 | 1 |
+| SOX against V | -2.9 | -10.2 to +1.6 | 1 |
 
 ### The finished surfaces, by a second judge
 
@@ -129,7 +132,8 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | **SOL**: ... with counted windings | 5.0 % / 89 % / 11.2 |  | 5.2 % / 86 % / 8.9 |
 | **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 | 0.7 % / 99 % / 9.3 |  |
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 3.0 % / 89 % / 10.6 | 0.0 % / 100 % / 9.3 | 2.4 % / 88 % / 8.6 |
-| **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself | 4.2 % / 88 % / 10.6 |  | 3.8 % / 86 % / 8.8 |
+| **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself | 4.2 % / 88 % / 10.6 | 0.0 % / 100 % / 9.3 | 3.8 % / 86 % / 8.8 |
+| **SOX**: SO, windings told as in SOCRX |  |  | 4.2 % / 87 % / 8.6 |
 | **SOK**: SO, windings told where the count agrees | 5.6 % / 83 % / 10.7 |  |  |
 | **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
@@ -269,6 +273,11 @@ Added on 26 December 2026, 13:15 UTC, before either of these fits. Known by then
 Added on 26 December 2026, 13:55 UTC, before any of these fits. Known by then: SOCRX at z 9900 (68.6 %) and z 8000 (67.9 %). Not known: SOCRX at z 13400, SOM, SOX, CMD, and what follows here:
 
 - **CM4**: the command itself, in all three windows: what `sheetvote spiral PHercParis4` writes in the version that is being prepared (1.4.0), links as in SOCRX, nothing done by hand. It reads none of the files that the team made for this scroll's fit except the sheet normals: the windings are counted on tracks that it draws itself. There is a reason to expect more of it than of the arms above. At z 9900 the count changes on our patches 2,690 times when it is made on the team's tracks, and 793 times when it is made on our own; by the patches people checked, about two in three of these changes are wrong in both. Fewer wrong cuts, then, but how much that helps a fit is open.
+
+Added on 26 December 2026, 15:10 UTC, before any of these fits. Known by then: SOCRX in all three windows (68.6, 81.5, 67.9 %) and SOX at z 8000 (71.8 %). Not known: SOM, CM4, and what follows here:
+
+- SOX did help on the arc at z 8000 (53 of 61 points right, 18 with SOCRX), and lost another one (0 of 14, 13 with SOCRX). As planned it goes on to the other two windows and to PHerc. 800.
+- **One window on every prize scroll that has enough ATLAS-15k patches to judge a fit.** PHerc. 800, 813, 826 and 1447 are named above. The rule for the others: the 1,500 slices below the reserved third with the most ATLAS-15k area, starting at a multiple of 500, wherever that is 10 cm² or more. That gives PHerc. 125 (z 8000), 358 (z 3500), 1203 (z 6000), 1218 (z 11000) and 1545 (z 8000), with 10 to 23 cm² each. PHerc. 191, 211, 257 and 268 have less than that. The input is what `sheetvote spiral` writes, nothing done by hand, and beside each the same fit without patches (**A**). Every window is reported, whatever comes out.
 
 ## Make such an input yourself
 
