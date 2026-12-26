@@ -68,6 +68,7 @@ def test_tracer_follows_a_free_sheet(scroll):
 
 def test_votes_cut_the_wrong_turn(scroll, tracings):
     judged = atlas.judge_all(tracings, Voters(tracings), None, np.zeros(3), [2.0], 4)
+    assert not atlas._NOW                                        # nothing holds the big arrays any longer
     before, after = [], []
     for net, (cuts, *_) in zip(tracings, judged):
         number = sheet_number(net[::STEP, ::STEP])
@@ -222,6 +223,7 @@ def test_tracks_run_along_the_sheets(tmp_path, scroll, monkeypatch):
     monkeypatch.setattr(tracks, "Volume", Volume)
     monkeypatch.setattr(tracks, "load_surface", lambda *_: scroll)
     store = tracks.tracks(Scroll("made-up", "", 0, 9.6, ""), 100, 500, str(tmp_path), jobs=2)
+    assert not tracks._NOW
     points = np.fromfile(f"{store}/coordinates.i32", "<i4").reshape(-1, 3)
     ends, family = np.fromfile(f"{store}/offsets.i64", "<i8"), np.fromfile(f"{store}/family_codes.i8", "i1")
     assert ends[-1] == len(points) and np.diff(ends).min() >= tracks.SHORTEST and points[:, 0].min() >= 100 and points[:, 0].max() < 500

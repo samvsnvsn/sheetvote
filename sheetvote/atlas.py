@@ -134,6 +134,7 @@ def judge_all(nets, voters, fields, shift, strictness, jobs):
     with forked(jobs) as pool:
         for i, *rest in pool.imap_unordered(_ask, range(len(nets)), 4):
             out[i] = rest
+    _NOW.clear()                                                 # gives the memory back: the surface of a slab can take 16 GB
     return out
 
 

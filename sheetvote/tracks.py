@@ -141,6 +141,7 @@ def tracks(scroll, low, high, folder, jobs):
     thin(np.zeros((3, 3), bool)), stretches(np.zeros((3, 3), bool), np.zeros((0, 2), "i8"), SHORTEST)   # compiled once, before the fork
     with forked(jobs) as pool:
         found = [lines for lines in pool.imap(_lines, planes, 4) if lines]
+    _NOW.clear()                                                 # as in atlas.py: whoever calls this needs the memory for the count
     axis = np.repeat([lines[0] for lines in found], [len(lines[2]) for lines in found])
     points, count = np.concatenate([lines[1] for lines in found]).astype("<i4"), np.concatenate([lines[2] for lines in found])
     ends = np.r_[0, np.cumsum(count)]
