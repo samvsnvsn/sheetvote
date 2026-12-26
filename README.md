@@ -15,7 +15,7 @@ In short:
 - **171,042 confirmed patches, 34,758 cm², in all 13 scrolls** of the 2027 ink detection prize, [ready to load](#the-data). No seeds, no hand work.
 - **3 wrong pairs in 100 instead of 23** with GrowPatch from the same starts, on four times the area, judged by sheets that people traced by hand ([how much better](#how-much-better)).
 - **Windows of two prize scrolls unrolled without any hand work**, from public data. In both, 85 % or more of the area of hidden check patches lies on one winding, without patches 32 % or less; and in one of them the known text can be read ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
-- On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 73 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
+- On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 73 to 74 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
 
 ## A window of a prize scroll, unrolled without hand work
 
@@ -69,9 +69,10 @@ Here people have marked how the sheets run, so every fit can be scored on points
 | patches checked by people | 57 | 74 | 75 | 68 |
 | OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
 | **sheetvote** | 67 | 81 | 72 | **73** |
-| **... cut where the count of the windings changes** | **69** | **82** | 68 | **73** |
+| **... cut where the count of the windings changes** | 69 | **82** | 68 | **73** |
+| **... and mended where neighbouring sheets are cut at the same place** | **69** | 81 | 71 | **74** |
 
-Over the three windows that is 5.1 points more than with the checked patches (95 % interval 1.9 to 7.8), and 4.4 with the cut (0.7 to 8.8). In the third window ours fall behind, because at one place the count of the windings is off by one.
+Over the three windows that is 5.1 points more than with the checked patches (95 % interval 1.9 to 7.8), 4.4 with the cut (0.7 to 8.8) and 5.5 with the cut mended (2.6 to 8.4). In the third window ours fall behind, because at one place the count of the windings is off by one.
 
 The patches themselves can be judged there as well, by 645 fibres that the team followed by hand. Of the pairs of places 2 to 4 mm apart on one patch, 1.5 % lie on different sheets in ours and 1.8 % in the patches that people checked; at 4 to 8 mm it is 2.1 against 3.1 % ([table](docs/SPIRAL.md#the-patches-themselves-by-645-fibres)).
 

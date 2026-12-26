@@ -119,6 +119,11 @@ Added on 26 December 2026, 21:07 UTC:
 
 - **The density map is put right from now on.** PHerc. 800 without patches, map as published and corrected: 32.0 and 33.5 % of the ATLAS-15k area on one winding (+1.5 points, -2.0 to +4.1), 22 and 26 % of ATLAS-30K, right pairs of KOLLEMA 55, 42, 73 % and 59, 45, 87 %. Sheets that touch lie 1.28 windings apart in the first fit and 1.07 in the second (median). With our patches (SOCRX): 85.4 and 85.4 % (+0.0 points, -0.3 to +0.3), 79 and 80 %, 94, 93, 92 % and 94, 93, 92 %; touching sheets 0.86 and 0.86 windings apart. So the fit with patches does not get worse, and as planned the command corrects the map from version 1.5.0 on, and the other windows of the prize scrolls run with the corrected map. PHerc. 1447, z 13000, is to be run again with it, and so are SOX and OneSheet's 20,000 patches on PHerc. 800, so that every table compares fits with the same map.
 
+Added on 26 December 2026, 21:20 UTC. Known by then: SOM in all three windows (69.4, 80.8 and 71.0 %) and everything above:
+
+- **SOM has the best mean of our inputs, 73.7 %.** Against the checked patches it is +5.5 points (+2.6 to +8.4), by arcs and fibres alone +3.3 (-0.7 to +6.9). Against SOX it is +0.4 (-0.5 to +1.6) and against SOCRX +1.1 (-3.4 to +3.8), which is within chance. So the command stays as it is and goes on writing SOCRX.
+- What SOX and SOM have in common is that they trust the count less than SOCRX does: it tells the fit how far apart sheets lie, but it no longer decides everywhere where a patch ends. SOX does not even need the cut, only the rays that come out of it. So SOX on PHerc. 800, planned above, gets a second meaning. If whole patches do better there than cut ones, with the 95 % interval above zero, the command will leave the patches whole from the next version on. If not, it keeps cutting them.
+
 ## All differences
 
 <!-- differences -->
@@ -158,9 +163,14 @@ Added on 26 December 2026, 21:07 UTC:
 | SOCRX against S | +8.1 | +4.7 to +12.6 | 3 |
 | SOCRX against SO | +5.1 | +1.9 to +8.9 | 3 |
 | SOCRX against SOCRK | +0.6 | -0.3 to +1.6 | 3 |
-| SOM against V | -3.6 | -10.5 to +2.3 | 1 |
-| SOM against SOCRX | +3.2 | -10.7 to +10.9 | 1 |
+| SOM against A | +40.8 | +36.2 to +44.3 | 3 |
+| SOM against FS | +16.0 | +11.7 to +20.3 | 1 |
+| SOM against V | +5.5 | +2.6 to +8.4 | 3 |
+| SOM against SOCRK | +1.6 | -3.0 to +4.5 | 3 |
+| SOM against SOCRX | +1.1 | -3.4 to +3.8 | 3 |
+| SOM against SOX | +0.4 | -0.5 to +1.6 | 3 |
 | SOX against A | +40.3 | +35.3 to +44.1 | 3 |
+| SOX against FS | +13.9 | +9.2 to +18.5 | 1 |
 | SOX against V | +5.1 | +1.9 to +7.8 | 3 |
 | SOX against SO | +5.8 | +2.0 to +8.4 | 3 |
 | SOX against SOCRX | +0.6 | -4.3 to +3.8 | 3 |
