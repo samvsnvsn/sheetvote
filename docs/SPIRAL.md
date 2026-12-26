@@ -258,6 +258,10 @@ Added on 26 December 2026, 13:15 UTC, before either of these fits. Known by then
 - At z 8000 one hidden arc still makes the difference to the checked patches: 18 of its 61 points are right with SOCRX, on the other six arcs 106 of 108. The number of a winding cannot change along a sheet. So where several neighbouring sheets are cut at the same height and the same angle, the count has slipped there, not the patches, and the cut takes away the very thing that would have told the fit so. By the patches that people checked, five in six of the cuts that three or more neighbouring sheets share go through a patch that was right.
 - **SOM**: the pieces of SOCRX, put together again where two or more of the ten nearest windings are cut at the same place in the same direction. **SOX**: no cut at all, the patches of SO with the windings told as in SOCRX. Both first at z 8000 only. That window suggested the change, so its score there proves little: what helps on the arc goes on to the other two windows and to PHerc. 800, and only what holds there goes into the command.
 
+Added on 26 December 2026, 13:57 UTC, before any of these fits. Known by then: SOCRX at z 9900 (68.6 %) and z 8000 (67.9 %). Not known: SOCRX at z 13400, SOM, SOX, CMD, and what follows here:
+
+- **CM4**: the command itself, in all three windows: what `sheetvote spiral PHercParis4` writes in the version that is being prepared (1.4.0), links as in SOCRX, nothing done by hand. It reads none of the files that the team made for this scroll's fit except the sheet normals: the windings are counted on tracks that it draws itself. There is a reason to expect more of it than of the arms above. At z 9900 the count changes on our patches 2,690 times when it is made on the team's tracks, and 793 times when it is made on our own; by the patches people checked, about two in three of these changes are wrong in both. Fewer wrong cuts, then, but how much that helps a fit is open.
+
 ## Make such an input yourself
 
 ```bash
