@@ -17,7 +17,8 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 | PHerc. 125 | `20250821151825` | 9.362 µm | 18,401 | 3,815 cm² | 61 % | 5.2 % (83 cm²) | 7,957 | 1,266 cm² | 26 % | 1.8 % (36 cm²) |
 | PHerc. 191 | `20250821151635` | 9.362 µm | 12,371 | 2,373 cm² | 59 % | 6.3 % (4.2 cm²) | 5,219 | 786 cm² | 25 % | 0.8 % (1.6 cm²) |
 | PHerc. 211 | `20250821151803` | 9.362 µm | 10,958 | 2,413 cm² | 62 % | 4.0 % (10 cm²) | 5,259 | 937 cm² | 29 % | 1.2 % (6.1 cm²) |
-| PHerc. 257 | `20250821151750` | 9.362 µm | 7,589 | 1,174 cm² | 53 % | 9.6 % (1.0 cm²) | 1,811 | 232 cm² | 17 % | 12.1 % (0.3 cm²) |
+| PHerc. 257 | `20250821151750` | 9.362 µm | 7,589 | 1,174 cm² | 53 % | 9.6 % (1.0 cm²) | 1,811 | 232 cm² | 17 % | not judged |
+| PHerc. 268 | `20251110183117` | 8.64 µm | 5,093 | 781 cm² | 62 % | not judged | 1,627 | 183 cm² | 25 % | not judged |
 | PHerc. 358 | `20250821151737` | 9.362 µm | 12,011 | 2,338 cm² | 58 % | 5.2 % (7.1 cm²) | 4,846 | 766 cm² | 23 % | 1.4 % (4.5 cm²) |
 | PHerc. 800 | `20250521135224` | 8.64 µm | 26,790 | 5,580 cm² | 67 % | 3.2 % (193 cm²) | 15,800 | 2,389 cm² | 32 % | 1.4 % (119 cm²) |
 | PHerc. 813 | `20250821151723` | 9.362 µm | 9,507 | 1,798 cm² | 58 % | 5.5 % (35 cm²) | 3,674 | 555 cm² | 23 % | 2.0 % (18 cm²) |
@@ -54,7 +55,7 @@ Which side a patch lies on, a tracer does not know. [Three witnesses](../sheetvo
 - The written face looks to the middle of the scroll. The middle is found from the patches themselves: it is the place that has the backs of most of them turned to the outside.
 - Patches that lie along each other face the same way.
 
-`side` in `patches.csv` is the resulting certainty, 0.5 to 1. The check: of our patches on the 37 hand-made sheets of PHerc. 139 (made without knowing them), 986 face the same way as the sheet and none the other way ([`bench/side.py`](../bench/side.py)). Before the witnesses were asked it was 542 to 444. In the prize scrolls 92 to 97 % of the area looks to the [middle lines](https://github.com/yupengtang/vesuvius-3d-ink) that yupengtang published, which are not used here (before: 46 to 60 %). Where a patch and the middle line disagree and the scan is clear about it, the scan sides with the patch in 76 to 100 % of the cases.
+`side` in `patches.csv` is the resulting certainty, 0.5 to 1. The check: of our patches on the 37 hand-made sheets of PHerc. 139 (made without knowing them), 986 face the same way as the sheet and none the other way ([`bench/side.py`](../bench/side.py)). Before the witnesses were asked it was 542 to 444. In the prize scrolls 92 to 97 % of the area (PHerc. 268: 82 %) looks to the [middle lines](https://github.com/yupengtang/vesuvius-3d-ink) that yupengtang published, which are not used here (before: 45 to 60 %). Where a patch and the middle line disagree and the scan is clear about it, the scan sides with the patch in 76 to 100 % of the cases.
 
 If you took files before 26 December, 02:35 UTC, please take the new ones. On the 25th half of the patches were laid out the other way round, and after that PHerc. 191, 257, 813 and 1218 still stood on their heads.
 
@@ -64,7 +65,7 @@ The 2027 ink detection prize reserves the third of each of the 13 scrolls with t
 
 ## How good are they
 
-*Wrong pairs*: take two spots of one patch, up to 6 mm apart; how often do they lie on two different sheets? The judge is [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k): patches of the writing side that somebody else traced on the same scans, with other tools. Where the two disagree, either can be wrong, so this counts their mistakes too. A patch that never leaves its sheet has 0 %.
+*Wrong pairs*: take two spots of one patch, up to 6 mm apart; how often do they lie on two different sheets? The judge is [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k): patches of the writing side that somebody else traced on the same scans, with other tools. Where the two disagree, either can be wrong, so this counts their mistakes too. A patch that never leaves its sheet has 0 %. *Not judged*: less than 0.5 cm² of ours lies on patches of ATLAS-15k.
 
 Scrolls with truth made by hand (fibres, unrolled sheets) are in [BENCHMARK.md](BENCHMARK.md).
 
