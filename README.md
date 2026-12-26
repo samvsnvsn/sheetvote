@@ -15,7 +15,7 @@ In short:
 - **171,042 confirmed patches, 34,758 cm², in all 13 scrolls** of the 2027 ink detection prize, [ready to load](#the-data). No seeds, no hand work.
 - **3 wrong pairs in 100 instead of 23** with GrowPatch from the same starts, on four times the area, judged by sheets that people traced by hand ([how much better](#how-much-better)).
 - **Windows of two prize scrolls unrolled without any hand work**, from public data. In both, 85 % or more of the area of hidden check patches lies on one winding, without patches 32 % or less; and in one of them the known text can be read ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
-- On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 72 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
+- On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 73 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
 
 ## A window of a prize scroll, unrolled without hand work
 
@@ -67,9 +67,9 @@ Here people have marked how the sheets run, so every fit can be scored on points
 | no patches | 31 | 28 | 40 | 33 |
 | patches checked by people | 57 | 74 | 75 | 68 |
 | OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
-| **sheetvote** | **69** | **81** | 66 | **72** |
+| **sheetvote** | **69** | **82** | 68 | **73** |
 
-In the third window one place goes wrong: the count of the windings is off by one there, and the fit believed it. A variant that finds such places is running.
+Over the three windows that is 4.4 points more than with the checked patches (95 % interval 0.7 to 8.8). In the third window ours fall behind at one place, where the count of the windings is off by one.
 
 The patches themselves can be judged there as well, by 645 fibres that the team followed by hand. Of the pairs of places 2 to 4 mm apart on one patch, 1.5 % lie on different sheets in ours and 1.8 % in the patches that people checked; at 4 to 8 mm it is 2.1 against 3.1 % ([table](docs/SPIRAL.md#the-patches-themselves-by-645-fibres)).
 
