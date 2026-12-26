@@ -171,9 +171,14 @@ Since version 0.20 OneSheet makes patches for these scrolls too: it grows them f
 | OneSheet, grown and checked | 3,294 | 202 cm² | 35 % | 0.34 cm² | 6.2 % |
 | **sheetvote, strictness 2** | 988 | 170 cm² | 31 % | 0.48 cm² | 3.9 % |
 | sheetvote, strictness 3 | 708 | 118 cm² | 25 % | 0.40 cm² | 2.9 % |
+| PHerc. 826, z 6,000 to 7,500 | | | | | |
+| OneSheet, grown | 4,000 | 237 cm² | 47 % | 0.34 cm² | 10.9 % |
+| OneSheet, grown and checked | 3,180 | 195 cm² | 40 % | 0.35 cm² | 9.7 % |
+| **sheetvote, strictness 2** | 1,440 | 252 cm² | 36 % | 0.49 cm² | 6.0 % |
+| sheetvote, strictness 3 | 1,030 | 170 cm² | 27 % | 0.40 cm² | 4.3 % |
 <!-- grown:end -->
 
-Ours are larger, and at the same rate of mistakes they cover more of the papyrus. In PHerc. 813 they cover less than OneSheet's, with about half the mistakes. The two are made for different things, though: OneSheet's patches lie three or four deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own: [SPIRAL.md](SPIRAL.md).
+Ours are larger. In PHerc. 800 they cover more of the papyrus at the same rate of mistakes, in PHerc. 125 as much as the grown ones at half the rate. In PHerc. 813 and 826 they cover less than the grown ones, at a little more than half the rate. The two are made for different things, though: OneSheet's patches lie three or four deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own: [SPIRAL.md](SPIRAL.md).
 
 ## Can one read on the patches?
 
