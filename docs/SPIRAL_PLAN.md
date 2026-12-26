@@ -127,7 +127,13 @@ Added on 26 December 2026, 21:20 UTC. Known by then: SOM in all three windows (6
 Added on 26 December 2026, 22:15 UTC. Known by then: FS at z 13400 (62.8 %).
 
 - The team's automatic strips stay behind our patches in the second window too, 17 points over both (+13.5 to +21.1). Their fit of the third window comes last in the queue, after those of the prize scrolls.
-- Tried for the count: every confirmed patch votes that all its vertices share a winding (the last table of [SPIRAL.md](SPIRAL.md)). By the fibres the count gets a little better, by the marks worse. No fit was run with it, and the command does without.
+- Tried for the count: every confirmed patch votes that all its vertices share a winding (third row of the table of the tracks in [SPIRAL.md](SPIRAL.md)). By the fibres the count gets a little better, by the marks worse. No fit was run with it, and the command does without.
+
+Added on 26 December 2026, 23:43 UTC. Known by then: PHerc. 1447 at z 11500 (89.1 %) and z 7000 (82.8 %), and everything above. No fit with another middle line has been run.
+
+- **The middle line lies beside the middle in places.** Every count and fit of a prize scroll so far took the lines that yupengtang published for all 13. In the slices they miss the innermost windings in parts of some scrolls. For seven of the 13 (125, 211, 358, 800, 813, 826, 1203) the team has drawn its own lines (`representations/umbilicus` in the open data), and in all 21 slices looked at (six scrolls), those lie in the core or at its edge. In our windows the two are 1,000 to 1,600 voxels apart in PHerc. 813, up to 1,500 in PHerc. 826 and 100 to 430 in PHerc. 125, 358, 800 and 1203; sheets lie 13 to 20 voxels apart. For the other six there are the lines that [vesuvius-auto-umbilicus](https://github.com/laoniandisko/vesuvius-auto-umbilicus) finds by itself. They lie in the core or at its edge in PHerc. 1447, 1545 and 1218, where the old ones are up to 950 voxels away (PHerc. 1545 at z 8000, PHerc. 1447 at z 8500 to 9300).
+- From now on every window is counted and fitted with the team's line, and with the automatic one where the team has none. PHerc. 1447 is counted again from z 8500 to 11500, then in the other windows where the lines differ. Its window at z 8500 is fitted with both lines, to see what the line is worth.
+- PHerc. 800 starts over with the team's line: without patches, with OneSheet's 20,000 and with ours, the last two on the same count of the windings, the one that the command makes. The numbers above stay as they are.
 
 ## All differences
 
