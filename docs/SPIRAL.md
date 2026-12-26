@@ -12,7 +12,7 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 11:34 UTC. The fits go on, and the tables grow with them.
+Written on 26 December 2026, 11:57 UTC. The fits go on, and the tables grow with them.
 
 **Over the three windows our patches make a better fit than the patches that people checked, by 3.9 points, and only just beyond chance (95 % interval +0.1 to +8.4).** Of the hidden points lie on the right winding:
 
@@ -55,6 +55,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | input | patches in the three windows | z 9900 | z 13400 | z 8000 | mean |
 |---|---|---|---|---|---|
 | **A**: no patches | none | 30.9<br><sub>33 / 16 / 44</sub> | 28.4<br><sub>29 / 26 / 31</sub> | 39.6<br><sub>53 / 29 / 36</sub> | 33.0 |
+| **F**: 136 fibres traced by hand | 52, 66, 33 fibres | 28.3<br><sub>29 / 14 / 42</sub> | not run | not run |  |
 | **V**: patches checked by people | 9,424 / 14,775 / 12,246 | 56.6<br><sub>74 / 29 / 66</sub> (2 seeds) | 73.5<br><sub>88 / 44 / 88</sub> | 74.6<br><sub>99 / 49 / 75</sub> | 68.3 |
 | **S**: ours without repeats | 1,780 / 2,044 / 1,791 | 53.4<br><sub>72 / 29 / 59</sub> (2 seeds) | 72.4<br><sub>93 / 43 / 82</sub> | 67.8<br><sub>93 / 43 / 68</sub> | 64.6 |
 | **SL**: ... with counted windings | 702 / 1,013 / 767 | 58.4<br><sub>67 / 33 / 75</sub> | not run | not run |  |
@@ -81,12 +82,14 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SO against V | -0.7 | -3.5 to +2.4 | 3 |
 | V against A | +35.3 | +29.6 to +39.8 | 3 |
 | S against A | +31.6 | +26.7 to +35.3 | 3 |
+| F against A | -2.6 | -6.9 to +1.7 | 1 |
 | SO against S | +3.0 | +0.6 to +6.0 | 3 |
 | SOL against SO | +2.0 | -2.9 to +5.3 | 3 |
 | SOCL against SOL | +5.0 | +3.0 to +7.4 | 2 |
 | SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
 | SOCRK against SOCR | +1.3 | -0.1 to +2.6 | 1 |
 | SOCRK against SOCL | +0.3 | -0.8 to +1.3 | 2 |
+| SOCRK against F | +40.5 | +35.5 to +45.1 | 1 |
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 | SOK against SOL | +3.5 | +1.4 to +5.7 | 1 |
 | S against V | -3.7 | -6.3 to -1.2 | 3 |
@@ -104,6 +107,7 @@ Differences over the windows that both have, with the 95 % interval when whole m
 
 | input | z 9900 | z 13400 | z 8000 |
 |---|---|---|---|
+| **F**: 136 fibres traced by hand | 36.7 % / 47 % / 14.3 |  |  |
 | **V**: patches checked by people | 15.4 % / 77 % / 12.3 | 2.2 % / 96 % / 9.4 | 5.3 % / 77 % / 9.7 |
 | **S**: ours without repeats |  | 5.0 % / 91 % / 9.8 |  |
 | **SO**: ours, several deep | 11.4 % / 64 % / 11.9 | 5.8 % / 68 % / 9.5 | 7.4 % / 76 % / 9.9 |
@@ -214,6 +218,10 @@ Added on 26 December 2026, 11:13 UTC, about two hours before its first score. Kn
 
 - **SOCRX**: made after we had seen where SOCRK fails, at one place in the window at z 8000. Two sheets there carry the same number. `link_windings.py` takes one piece per number from every ray, so nobody notices, and the fitter is told distances that are wrong by one. SOCRX has the patches of SOCRK, but nothing is told across a place where the count contradicts itself: outwards along a ray the number has to grow from sheet to sheet, and where the next sheet carries the same number again the ray is cut, also when only another ray within 20 voxels saw it. On average every second ray meets such a place itself; with the places that only a ray close by has seen, 64, 80 and 91 % of the rays are cut (z 9900, 13400, 8000; these shares were added at 11:34 UTC). Otherwise as in `link_windings.py`: 30,000 rays, up to 12 pieces of each, at random.
 - The window at z 8000 suggested the change, so its score there proves little. What counts is whether the other two windows hold, and PHerc. 800, where SOCRK and SOCRX both run and ATLAS-15k is the judge.
+
+Added on 26 December 2026, 11:57 UTC, before any fit of this arm. Known by then: F in the first window (28.3 %, no better than A). Not known: SOCRX anywhere, and what follows here:
+
+- **FS**: the team's automatic fibre traces. The 136 fibres of F are the ones that people drew. The [prize page](https://scrollprize.org/prizes) links to the [neural fibre tracer](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/neural_tracing/tracers/fibers), and what that makes of this scroll is published too: 229,201 [strips of sheet](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) about 1 mm wide, each laid around one fibre by a second network. All strips that cross the window go into the fit as patches, as published, the way ours do in S. The two networks learned from fibres and patches that people made on this very scroll, so this is the comparison at its strongest.
 
 ## Make such an input yourself
 
