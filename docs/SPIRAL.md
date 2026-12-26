@@ -236,12 +236,15 @@ sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447
 writes a complete dataset for villa's `fit_spiral.py` and prints the commands that come after it: pack the normals, start the fit, make the flat windings. Everything comes from public files; nobody has to look at a patch, and until the fit itself no graphics card is needed. What happens:
 
 1. **Patches**, several deep: `sheetvote atlas --overlap` for the window.
-2. **Tracks** ([tracks.py](../sheetvote/tracks.py)): the middle line of every sheet of the surface prediction, in every eighth slice and in every sixteenth plane along x and y. The store has the format of the team's tracks, so other tools take it too; `sheetvote tracks` makes it alone. For a scroll without published tracks (PHerc. 1203, 1218, 1447 and 1545 among the prize scrolls) this is what makes a count possible. They serve as well as the team's: with each of the two, lattice-unroll counted the windings of Paris 4, z 9900 to 10900, and we held the numbers against what people drew there.
+2. **Tracks** ([tracks.py](../sheetvote/tracks.py)): the middle line of every sheet of the surface prediction, in every eighth slice and in every sixteenth plane along x and y. The store has the format of the team's tracks, so other tools take it too; `sheetvote tracks` makes it alone. For a scroll without published tracks (PHerc. 1203, 1218, 1447 and 1545 among the prize scrolls) this is what makes a count possible. Near a place they serve as well as the team's, over a distance somewhat worse (see the notes above). With each of the two, lattice-unroll counted the windings of Paris 4, z 9900 to 10900, and we held the numbers against what people drew there.
 
    | tracks | arcs along a sheet | fibres up the scroll | marks that count windings |
    |---|---|---|---|
    | the team's | 98.0 % right (90 % near a track) | 69.0 % (69 %) | 88.7 % (87 %) |
    | ours | 99.2 % (96 %) | 72.5 % (70 %) | 82.8 % (95 %) |
+   | ours, and every confirmed patch votes that its vertices share a winding | 99.2 % (96 %) | 74.7 % (70 %) | 77.1 % (96 %) |
+
+   The votes help by the fibres and hurt by the marks, so the command does without them.
 
 3. **The count**: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts gives every track its winding, called by `link_windings.py` of [OneSheet](https://github.com/praysimanjuntak/onesheet).
 4. **The cut** ([spiral.py](../sheetvote/spiral.py)): where the count changes on a patch, the patch is cut.
