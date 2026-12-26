@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pytest
 
-from sheetvote import atlas, clean, cut, facing, spiral, surface, tifxyz, tracer, tracks
+from sheetvote import atlas, clean, cut, facing, links, spiral, surface, tifxyz, tracer, tracks
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -259,3 +259,36 @@ def test_patches_are_cut_where_the_count_changes(tmp_path):
     for piece in found["bad"]:
         turns = np.arctan2(piece[:, 1] - 1000, piece[:, 2] - 1000) / 2 / np.pi % 1
         assert np.ptp(np.rint((np.hypot(*(piece[:, 1:] - 1000).T) - 400) / 40 - turns)) == 0
+
+
+def test_rays_stop_where_the_count_contradicts_itself(tmp_path, monkeypatch):
+    """A spiral sheet with 40 voxels between the windings, in patches of one winding each.  In a quarter of the scroll the count has
+    lost a winding between 4 and 5.  Winding 5 has a slit there: a ray through it cannot see the mistake, the rays beside it can."""
+    (tmp_path / "linked").mkdir()
+    (tmp_path / "axis.json").write_text(json.dumps({"control_points": [dict(x=1000, y=1000, z=0)]}))
+    rows = ["patch,agree,winding,used"]
+    for winding in range(8):
+        for start in np.arange(-0.5, 0.49, 0.05):
+            z, turn = np.meshgrid(np.arange(20, 580, 12.0), start + np.arange(0, 0.08, 12 / (2 * np.pi * (400 + 40 * winding))), indexing="ij")
+            out = 400 + 40 * (winding + turn)
+            net = np.stack([z, 1000 + out * np.sin(2 * np.pi * turn), 1000 + out * np.cos(2 * np.pi * turn)], -1)
+            lost = winding >= 5 and 0 < turn.mean() < 0.25
+            if winding == 5:
+                net[(np.abs(z - 300) < 150) & (np.abs(turn - 0.12) * 2 * np.pi * out < 12)] = np.nan
+            tifxyz.write_tifxyz(tmp_path / "patches", f"{winding}_{start:.2f}", tifxyz.tifxyz_files(net, spacing=12, um=9.6))
+            rows.append(f"{winding}_{start:.2f},1.0,{winding - lost},1")
+    (tmp_path / "linked/patches.csv").write_text("\n".join(rows))
+
+    def told():
+        links.tell(tmp_path, 1, rays=8000, jobs=2)
+        steps = []
+        for ray in json.loads((tmp_path / "linked/drawn_control_points.json").read_text())["collections"].values():
+            x, y, number = np.array([(*p["p"][:2], p["wind_a"]) for p in ray["points"].values()]).T
+            steps.append((np.rint(np.diff(np.hypot(x - 1000, y - 1000)) / 40), np.diff(number)))
+        true, said = np.concatenate(steps, 1)
+        return len(steps), np.mean(np.abs(true) > 3), np.mean(true != said)
+
+    rays, far, wrong = told()
+    assert rays == 8000 and far > 0.2 and wrong < 1e-3
+    monkeypatch.setattr(links, "CLOSE", 0.0)                     # every ray for itself
+    assert told()[2] > 3 * wrong

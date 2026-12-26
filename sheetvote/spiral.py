@@ -1,7 +1,8 @@
 """A window of a scroll as a dataset for villa's spiral fitter: from public data alone, without a person and without a graphics card.
 
     surface prediction -> patches, several deep (atlas.py), and surface tracks (tracks.py) -> the windings counted (lattice-unroll)
-    -> patches cut where the count changes -> how many windings lie between them (link_windings.py of OneSheet)
+    -> patches cut where the count changes -> which of them agree with it (link_windings.py of OneSheet)
+    -> how many windings lie between those (links.py)
     + the team's sheet normals, a middle line, the reach of the papyrus
 """
 from __future__ import annotations
@@ -21,6 +22,7 @@ from scipy.spatial import cKDTree
 
 from . import tifxyz
 from .atlas import make_slab
+from .links import polar, tell
 from .parallel import forked
 from .surface import Scan
 from .tracks import tracks
@@ -45,20 +47,12 @@ def middle_line(scroll, file, out):
     out.write_text(json.dumps({"control_points": sorted(points, key=lambda p: p["z"])}))
 
 
-def angles(file, zyx):
-    """Angle of points around the middle line."""
-    line = np.array([[p[k] for k in "zyx"] for p in json.loads(file.read_text())["control_points"]])
-    y, x = (zyx[:, k] - np.interp(zyx[:, 0], line[:, 0], line[:, k]) for k in (1, 2))
-    return np.arctan2(y, x)
-
-
 def reach(scroll, middle, low, high):
     """How far the papyrus reaches from the middle line, in voxels."""
     scan = Scan(scroll.scan, scroll.scan_level, 2 ** (scroll.scan_level - scroll.level), (low, 0, 0), (high, 10 ** 6, 10 ** 6))
     part, _ = label(binary_opening(scan.data > 0, iterations=2))
     place = (np.argwhere(part == np.bincount(part.ravel())[1:].argmax() + 1) + scan.low) * scan.voxel
-    line = np.array([[p[k] for k in "zyx"] for p in json.loads(middle.read_text())["control_points"]])
-    return max(np.hypot(*(place[:, k] - np.interp(place[:, 0], line[:, 0], line[:, k]) for k in (1, 2))))
+    return polar(middle, place)[1].max()
 
 
 def copy_normals(scroll, low, high, folder):
@@ -87,7 +81,7 @@ def _cut(folder):
     hit = np.isfinite(distance)
     if hit.sum() < LEAST / 2:
         return 0
-    angle = angles(_NOW["middle"], net[ok])
+    angle, _ = polar(_NOW["middle"], net[ok])
     centre = np.arctan2(np.sin(angle).sum(), np.cos(angle).sum())
     turns = np.rint((angle - centre) / (2 * np.pi)).astype(int)  # the number steps where the angle jumps from pi to -pi
     own = np.full(ok.shape, NONE)
@@ -149,20 +143,21 @@ def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=
                     tifxyz.write_tifxyz(whole / "patches", name, tifxyz.tifxyz_files(net, spacing=tifxyz.SPACING, um=scroll.um, uuid=name))
     if not (whole / "tracks.dbm.vctracks/metadata.json").exists():      # a run that was stopped in the count goes on from here
         tracks(scroll, low, high, whole, jobs)
-    sense = {True: ["--sense", "-1"], False: ["--sense", "1"], None: []}[scroll.top_down]
-    link = lambda folder: subprocess.run(["uv", "run", "--python", "3.13", LINK, folder, *sense], check=True)
+    known = {True: ["--sense", "-1"], False: ["--sense", "1"], None: []}[scroll.top_down]
+    link = lambda folder: subprocess.run(["uv", "run", "--python", "3.13", LINK, folder, *known], check=True)
     link(whole)                                                  # counts the windings
     shutil.rmtree(whole / "linked")                              # whole patches; only those that are on one winding all over
     cut_by_count(whole, pieces, scroll.um, jobs)
-    link(pieces)
+    link(pieces)                                                 # which pieces agree with the count
+    sense = int(np.load(whole / "windings/wind.npz")["sense"])
+    tell(pieces, sense, jobs=jobs)
     copy_normals(scroll, low, high, data / "lasagna_inputs")
     shutil.copy(whole / "axis.json", data / "umbilicus.json")
     # all pieces stay in the fit; the points say how many windings lie between those that agree with the count
     for name, target in (("verified_patches", pieces / "patches"), ("drawn_control_points.json", pieces / "linked/drawn_control_points.json")):
         (data / name).symlink_to(target.resolve())
-    clockwise = int(np.load(whole / "windings/wind.npz")["sense"]) == 1
     (data / "spiral-scroll.json").write_text(json.dumps(dict(
-        schema_version=1, name=scroll.name, voxel_size_um=scroll.um, spiral_outward_sense="CW" if clockwise else "ACW", normal_zarr_group=str(scroll.fields_level),
+        schema_version=1, name=scroll.name, voxel_size_um=scroll.um, spiral_outward_sense="CW" if sense == 1 else "ACW", normal_zarr_group=str(scroll.fields_level),
         lasagna_scale=2 ** (scroll.fields_level - scroll.level), base_shape_zyx=Volume(scroll.surface, 0).shape.tolist())))
     (out / "overrides.json").write_text(json.dumps(dict(
         z_begin=low, z_end=high, dense_spacing_mode="grad_mag", model_flow_bounds_radius=max(3200, math.ceil(reach(scroll, whole / "axis.json", low, high) / 100) * 100 + 100),
