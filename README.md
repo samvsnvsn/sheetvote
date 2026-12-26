@@ -123,7 +123,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 
 `clean` writes `NAME_p00`, `NAME_p01`, ... (pieces, vertices untouched), `NAME.report.json` (area, tracings and agreement of each piece) and `NAME.cuts.json` (load it in VC3D as a point collection to see where it cut). Four traces of 2 to 3 cm² take a minute and a half on 14 cores.
 
-`atlas` needs 5 to 13 minutes and up to 60 GB of memory for a slab of 3 cm height with 27 cores, less than two hours for a whole scroll; `--rows 4` makes thinner slabs for a smaller machine. `--strictness 3` or `4` gives fewer mistakes and less area.
+`atlas` needs 5 to 13 minutes and up to 60 GB of memory for a slab of 3 cm height with 27 cores, less than two hours for a whole scroll; `--rows 4` makes thinner slabs for a smaller machine. `--strictness 3` or `4` gives fewer mistakes and less area. `--overlap` keeps every confirmed piece, also where another one lies already: that is the better input for a [spiral fit](docs/SPIRAL.md).
 
 ## How it works
 
@@ -144,6 +144,15 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 ## Two fixes for villa
 
 Two faults in the team's tools got in the way of this work: `vc_tomography` draws bands across the slice where two half-scans meet, and `vc_object_store` needs hours to take in new patches. Patches, pictures and numbers are in [villa/](villa/README.md).
+
+## Related tools
+
+Sheet switches get a lot of attention at the moment. These tools do something else about them than this one:
+
+- [OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces by the sheet normals, grows patches from surface tracks and counts windings for a spiral fit. Its `link_windings.py` takes our patches as they are.
+- [layerslip](https://github.com/cwklurks/layerslip) moves the part that slipped back onto its sheet instead of cutting it off, without a graphics card.
+- [sheet-reseat](https://github.com/hayasheesh/vesuvius-sheet-reseat) does the same for GrowPatch patches with the team's winding-surface model, on a graphics card.
+- [skipped-sheets](https://github.com/samvsnvsn/skipped-sheets), also ours, lists the sheets that a set of surfaces leaves out.
 
 ## Credits
 
