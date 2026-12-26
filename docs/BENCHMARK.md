@@ -149,6 +149,27 @@ All tracings of a scroll, every pair of spots up to 6 mm apart, judged by ATLAS-
 
 The tracings overlap about five times, so this is not the table of the finished patches: those are [chosen from the pieces](DATASET.md), the largest first, and come out a little better.
 
+## Patches for prize scrolls, next to OneSheet
+
+Since version 0.20 OneSheet makes patches for these scrolls too: it grows them from the team's surface tracks and drops those that do not agree with a count of the windings. Here are its 4,000 patches for a window of 1,500 slices, made with its own two commands and their defaults, and ours in the same slices. The judge is ATLAS-15k, for pairs of spots up to 6 mm apart. *Covered* is the share of the ATLAS-15k patches that has one of these patches on it. *Mean patch* is taken over the area: how large is the patch that a random spot lies on.
+
+<!-- grown:begin -->
+| | patches | area, every place once | covered | mean patch | wrong pairs |
+|---|---|---|---|---|---|
+| PHerc. 125, z 8,000 to 9,500 | | | | | |
+| OneSheet, grown | 4,000 | 315 cm² | 29 % | 0.39 cm² | 8.6 % |
+| OneSheet, grown and checked | 3,419 | 270 cm² | 24 % | 0.39 cm² | 5.3 % |
+| **sheetvote, strictness 2** | 2,075 | 293 cm² | 31 % | 0.42 cm² | 4.2 % |
+| sheetvote, strictness 3 | 1,335 | 178 cm² | 21 % | 0.36 cm² | 2.2 % |
+| PHerc. 800, z 11,000 to 12,500 | | | | | |
+| OneSheet, grown | 4,000 | 375 cm² | 37 % | 0.32 cm² | 3.1 % |
+| OneSheet, grown and checked | 3,419 | 329 cm² | 34 % | 0.32 cm² | 1.9 % |
+| **sheetvote, strictness 2** | 3,231 | 613 cm² | 52 % | 0.73 cm² | 3.0 % |
+| sheetvote, strictness 3 | 2,556 | 434 cm² | 43 % | 0.60 cm² | 2.0 % |
+<!-- grown:end -->
+
+At a similar rate of mistakes ours are larger and cover more of the papyrus. The two are made for different things, though: OneSheet's patches lie three or four deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own: [SPIRAL.md](SPIRAL.md).
+
 ## Can one read on the patches?
 
 PHerc. 1447 has two windings (w058 and w060) with [public hand labels of the ink](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces), 1.76 million labelled pixels on hand-made meshes, z 11,103 to 14,487, below the reserved third. The patches of our data set (strictness 2) that lie on these windings, 11 of them, cover 64 % of the labelled pixels. The same ink model, [argus-v3](https://huggingface.co/ruiconte/argus-v3), which was not trained on this scroll, read both surfaces in the same way: 17 layers one voxel apart, tiles of 256 pixels with overlap, four views, the side that faces the axis of the scroll. Every labelled pixel takes the value of the nearest spot of the surface, at most 3 voxels away. Scores on the 1.13 million pixels that lie on both, 26 % of them ink; in brackets the 95 % interval from drawing the 149 squares of 2.2 mm anew 2,000 times.
