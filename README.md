@@ -58,6 +58,10 @@ The team unrolls whole scrolls with a spiral fit. It wants patches that people h
 
 *PHerc. Paris 4, slice 10343. Blue: the windings of the fit. Dots: points on arcs that people drew along the sheets and no fit has seen, green on the right winding, orange on a wrong one. The place is picked by rule, not by us.*
 
+![The same winding laid flat in the three fits](docs/spiral_surface.jpg)
+
+*The surface at the same place: the winding through the longest of these arcs, laid flat, plain CT. Where a surface leaves its sheet it hangs in the gaps (black) or cuts through a stack of sheets. With our patches the fibres run on.*
+
 | input of the fit, z 9900 to 10900 | hidden points on the right winding |
 |---|---|
 | no patches | 31 % |

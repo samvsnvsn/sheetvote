@@ -20,6 +20,10 @@ Written on 26 December 2026, 07:20 UTC. The fits go on, and the tables grow with
 
 *Slice 10343. Blue: the windings of the fit. Dots: points on arcs that people drew along the sheets and no fit has seen, green on the right winding, orange on a wrong one. OneSheet's program picks the place by rule: where these arcs lie densest in the slice.*
 
+![The same winding laid flat in the three fits](spiral_surface.jpg)
+
+*The surface itself at that place: the winding through the middle of the longest of these arcs, laid flat, 29 x 9 mm of plain CT (also by the rule of OneSheet's program). Black are the gaps between the sheets; where many thin lines run side by side the surface cuts through a stack of sheets. 59, 56 and 66 % of the three pieces lie on papyrus. That is a hard place. Over the whole window the surfaces of V and SOCL lie on papyrus equally often (65.0 and 65.5 %); there the difference is that ours is smoother (2.8 against 3.8 voxels away from a smoothed copy of itself, both numbers by OneSheet's `surface_quality.py`).*
+
 What it took, step by step:
 
 - Our patches as they are published, every place once (S): 53 %.
