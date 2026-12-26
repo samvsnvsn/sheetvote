@@ -105,6 +105,11 @@ Added on 26 December 2026, 18:46 UTC, before any fit with the corrected map or t
 - Rule: every point gets its place between the two windings of the fit around it. A pair on one sheet is right if the fit puts both points on the same winding, a pair on touching sheets if it puts them one winding apart, both to within half a winding.
 - Known by then, right pairs on one sheet inside a crop, on one sheet over two crops, on touching sheets: PHerc. 1447, z 13000: no patches 66.9, 44.6, 90.9 %, SOCRX 96.1, 94.1, 96.8 %. PHerc. 800: OL with 4,000 patches 84.9, 81.7, 92.8 %, OL with 20,000 patches 86.4, 84.3, 92.6 %, SOCRX 94.3, 93.1, 92.1 %. All windows are to be judged this way too, whatever comes out.
 
+Added on 26 December 2026, 19:19 UTC. Known by then: SOCRW at z 8000 (66.1 %, SOCRX 67.9), CM5 at z 9900 (62.5 %, CM4 62.1), and what the third judge says about the two windows named below. Not known: SOCRV, CM6, any fit with the corrected map, and any other window of a prize scroll:
+
+- **A third judge for the prize scrolls.** [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K), the successor of ATLAS-15k, came out on 22 December with twice as many patches. We put its patches on the surfaces that the fitter writes out, with villa's rule (within 0.45 windings and 6 voxels of one winding). The same program on ATLAS-15k gives villa's own number to within 5 points. PHerc. 1447, z 13000: 42 % without patches, 94 % with SOCRX. PHerc. 800: 22 % without patches, 68 % with OneSheet's 20,000, 79 % with SOCRX. Every other window will be judged by all three wherever they have patches or pairs in it.
+- If neither of the two new rules for the rays does better than the old one, over the two windows together (65.0 % for SOCRX and CM4), the old one stays.
+
 ## All differences
 
 <!-- differences -->
