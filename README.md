@@ -52,7 +52,7 @@ The same on PHerc. 800, z 11000 to 12500, where a second tool can be put beside 
 |---|---|---|---|
 | area of ATLAS-15k patches, which no fit has read, that lies on one winding | 32 % | 75 % | **85 %** |
 
-*OneSheet v0.20 grew 20,000 patches here from the team's surface tracks and counted their windings itself. With 4,000 it is 68 %.*
+*OneSheet v0.20 grew 20,000 patches here from the team's surface tracks and counted their windings itself. With 4,000 it is 68 %. For ours the windings were counted on the same tracks. Two more judges say the same as ATLAS-15k: [docs/SPIRAL.md](docs/SPIRAL.md#the-same-fits-by-two-more-judges).*
 
 ## On Paris 4, next to patches that people checked
 
@@ -68,9 +68,10 @@ Here people have marked how the sheets run, so every fit can be scored on points
 | ... and the team's automatic fibre traces | 53 | | | |
 | patches checked by people | 57 | 74 | 75 | 68 |
 | OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
-| **sheetvote** | **69** | **82** | 68 | **73** |
+| **sheetvote** | 67 | 81 | 72 | **73** |
+| **... cut where the count of the windings changes** | **69** | **82** | 68 | **73** |
 
-Over the three windows that is 4.4 points more than with the checked patches (95 % interval 0.7 to 8.8). In the third window ours fall behind at one place, where the count of the windings is off by one.
+Over the three windows that is 5.1 points more than with the checked patches (95 % interval 1.9 to 7.8), and 4.4 with the cut (0.7 to 8.8). In the third window ours fall behind, because at one place the count of the windings is off by one.
 
 The patches themselves can be judged there as well, by 645 fibres that the team followed by hand. Of the pairs of places 2 to 4 mm apart on one patch, 1.5 % lie on different sheets in ours and 1.8 % in the patches that people checked; at 4 to 8 mm it is 2.1 against 3.1 % ([table](docs/SPIRAL.md#the-patches-themselves-by-645-fibres)).
 

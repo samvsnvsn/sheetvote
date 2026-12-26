@@ -12,28 +12,30 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 17:46 UTC. The fits go on, and the tables grow with them.
+Written on 26 December 2026, 19:13 UTC. The fits go on, and the tables grow with them.
 
-**On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 75 %.** For that number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %.
+**On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 75 %.** For that number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %. Two more judges, KOLLEMA's numbered sheets and ATLAS-30K, say the same (tables below).
 
-**Over the three windows of Paris 4 our patches make a better fit than the patches that people checked, by 4.4 points (95 % interval +0.7 to +8.8).** Of the hidden points lie on the right winding:
+**Over the three windows of Paris 4 our patches make a better fit than the patches that people checked: by 5.1 points as they are (SOX, 95 % interval +1.9 to +7.8), by 4.4 cut where the count of the windings changes (SOCRX, +0.7 to +8.8).** Of the hidden points lie on the right winding:
 
-| | z 9900 | z 13400 | z 8000 |
-|---|---|---|---|
-| with our patches (SOCRX) | **69 %** | **82 %** | 68 % |
-| with checked patches (V) | 57 % | 74 % | **75 %** |
-| without patches (A) | 31 % | 28 % | 40 % |
+| | z 9900 | z 13400 | z 8000 | mean |
+|---|---|---|---|---|
+| with our patches, whole (SOX) | 67 % | 81 % | 72 % | **73.3 %** |
+| with our patches, cut (SOCRX) | **69 %** | **82 %** | 68 % | 72.7 % |
+| with checked patches (V) | 57 % | 74 % | **75 %** | 68.3 % |
+| without patches (A) | 31 % | 28 % | 40 % | 33.0 % |
 
 What stands behind the mean:
 
-- **Two clear steps forward, one back.** The step back comes from one place. Few arcs were drawn at z 8000, seven with 169 points. On six of them 106 of 108 points are right, on the seventh only 18 of 61. There the count of the windings is wrong by one: two sheets that lie 90 voxels apart carry the same number. Checked patches carry no numbers.
+- **Two clear steps forward, one back.** The step back comes from one place. Few arcs were drawn at z 8000, seven with 169 points. With SOCRX 106 of 108 points on six of them are right, on the seventh only 18 of 61. There the count of the windings is wrong by one: two sheets that lie 90 voxels apart carry the same number. Checked patches carry no numbers. With whole patches (SOX) that arc comes right (53 of 61), and another one with 14 points goes wrong.
 - By everything else ours are ahead in that window too: 83 against 75 % of the marks that count windings, 87 against 83 % of the area of the checked patches that were held back, and the finished surfaces slip less often (3.8 against 5.3 %, second judge below).
 - The window at z 9900 picked how the patches are cut and kept (SOCRK), the one at z 8000 showed where that fails and so led to SOCRX. The window at z 13400 had no say in either. There the difference is +8.0 points (+4.0 to +12.4).
-- OneSheet's own best input reaches 74.7 over the three windows, ours 72.7: ahead in the first two, behind in the third.
+- The marks that count windings also helped us to find the rule for what is told. By the arcs and the fibres alone the lead is smaller and not certain: +3.1 points for SOX (-1.1 to +6.4), +1.3 for SOCRX (-3.8 to +7.3).
+- OneSheet's own best input reaches 74.7 over the three windows, ours 73.3: ahead in the first two, behind in the third.
 
 **Next to the team's fibres and winding model.** The prize page asks for this comparison. The winding inference is in every fit of this scroll; alone (A) it reaches 33 % over the three windows, with our patches it is 73. The 136 fibres that people followed by hand add nothing to it (F, 28 % in the first window, 31 without them). The strips that the team's networks laid along fibres by themselves, 40,541 in the first window, bring it to 53 % (FS). That is 15 points less than with our patches (95 % interval 10.9 to 19.5). On the hidden fibres alone the strips are ahead, 48 against 39 %.
 
-From version 1.4.0 on `sheetvote spiral` tells the windings in this way too, but it counts them on tracks of its own. In the first window what the command writes (CM4) reaches 62 %: 5.5 points more than the checked patches (95 % interval 1.3 to 9.4), and 6.5 less than SOCRX, which counts on the team's tracks (2.6 to 10.8). A better rule for what is told is on trial (SOCRW and CM5 in [the plan](SPIRAL_PLAN.md)). OneSheet's patches and ours together (UL) reach 70.6 % in the first window, 2.0 points more than ours alone, which is within chance.
+From version 1.4.0 on `sheetvote spiral` tells the windings in this way too, but it counts them on tracks of its own. In the first window what the command writes (CM4) reaches 62 %: 5.5 points more than the checked patches (95 % interval 1.3 to 9.4), and 6.5 less than SOCRX, which counts on the team's tracks (2.6 to 10.8). A stricter rule for what is told did not help: 0.4 points more there (CM5), 1.7 less at z 8000 (SOCRW). A milder one is on trial (SOCRV and CM6 in [the plan](SPIRAL_PLAN.md)). OneSheet's patches and ours together (UL) reach 70.6 % in the first window, 2.0 points more than ours alone, which is within chance.
 
 ![The fit without patches, with checked patches and with ours, in one slice](spiral_fit.png)
 
@@ -72,10 +74,12 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | 81.0<br><sub>99 / 51 / 94</sub> | 66.4<br><sub>69 / 48 / 82</sub> | 72.1 |
 | **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself | 11,037 / 11,863 / 11,257 | 68.6<br><sub>83 / 39 / 83</sub> | 81.5<br><sub>99 / 50 / 96</sub> | 67.9<br><sub>73 / 48 / 83</sub> | 72.7 |
 | **SOM**: SOCRX, but put together again where neighbouring sheets are cut at the same place | 10,133 / 11,524 / 10,606 | not run | not run | 71.0<br><sub>83 / 48 / 82</sub> |  |
-| **SOX**: SO, windings told as in SOCRX | 8,494 / 9,674 / 8,816 | not run | not run | 71.8<br><sub>85 / 48 / 82</sub> |  |
+| **SOX**: SO, windings told as in SOCRX | 8,494 / 9,674 / 8,816 | 67.2<br><sub>83 / 39 / 80</sub> | 80.9<br><sub>98 / 50 / 95</sub> | 71.8<br><sub>85 / 48 / 82</sub> | 73.3 |
 | **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
 | **SOK**: SO, windings told where the count agrees | 8,494 / 9,674 / 8,816 | 67.2<br><sub>82 / 39 / 80</sub> | not run | not run |  |
-| **CM4**: what `sheetvote spiral` writes, version 1.4.0 | 9,249 / – / – | 62.1<br><sub>76 / 37 / 72</sub> | not run | not run |  |
+| **SOCRW**: SOCRX, but nothing is told across a place where number and distance disagree | 11,037 / 11,863 / 11,257 | not run | not run | 66.1<br><sub>70 / 47 / 81</sub> |  |
+| **CM4**: what `sheetvote spiral` writes, version 1.4.0 | 9,249 / 10,804 / – | 62.1<br><sub>76 / 37 / 72</sub> | not run | not run |  |
+| **CM5**: CM4, windings told as in SOCRW | 9,249 / – / – | 62.5<br><sub>75 / 35 / 77</sub> | not run | not run |  |
 | **UL**: OneSheet's and ours together, all cut and linked | 19,929 / – / – | 70.6<br><sub>88 / 40 / 84</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.8<br><sub>89 / 44 / 88</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.0 |
@@ -86,12 +90,17 @@ The main differences, over the windows that both have, with the 95 % interval wh
 
 | | points | 95 % interval | windows |
 |---|---|---|---|
+| SOX against V | +5.1 | +1.9 to +7.8 | 3 |
 | SOCRX against V | +4.4 | +0.7 to +8.8 | 3 |
+| SOX against SOCRX | +0.6 | -4.3 to +3.8 | 3 |
 | SOCRX against A | +39.7 | +35.7 to +44.1 | 3 |
 | SOCRX against FS | +15.3 | +10.9 to +19.5 | 1 |
 | SOCRX against F | +40.3 | +35.3 to +44.9 | 1 |
 | CM4 against V | +5.5 | +1.3 to +9.4 | 1 |
+| CM5 against V | +5.9 | +1.5 to +10.8 | 1 |
 | CM4 against SOCRX | -6.5 | -10.8 to -2.6 | 1 |
+| SOCRW against SOCRX | -1.7 | -3.2 to -0.4 | 1 |
+| CM5 against CM4 | +0.4 | -2.3 to +3.7 | 1 |
 | V against A | +35.3 | +29.6 to +39.8 | 3 |
 | FS against A | +22.4 | +15.5 to +29.2 | 1 |
 | S against V | -3.7 | -6.3 to -1.2 | 3 |
@@ -114,11 +123,17 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 | 0.7 % / 99 % / 9.3 |  |
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 3.0 % / 89 % / 10.6 | 0.0 % / 100 % / 9.3 | 2.4 % / 88 % / 8.6 |
 | **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself | 4.2 % / 88 % / 10.6 | 0.0 % / 100 % / 9.3 | 3.8 % / 86 % / 8.8 |
-| **SOX**: SO, windings told as in SOCRX |  |  | 4.2 % / 87 % / 8.6 |
+| **SOM**: SOCRX, but put together again where neighbouring sheets are cut at the same place |  |  | 3.9 % / 87 % / 8.8 |
+| **SOX**: SO, windings told as in SOCRX | 5.0 % / 85 % / 10.8 | 0.0 % / 100 % / 9.4 | 4.2 % / 87 % / 8.6 |
 | **SOK**: SO, windings told where the count agrees | 5.6 % / 83 % / 10.7 |  |  |
+| **CM4**: what `sheetvote spiral` writes, version 1.4.0 | 6.3 % / 81 % / 8.8 |  |  |
+| **CM5**: CM4, windings told as in SOCRW | 5.7 % / 86 % / 10.5 |  |  |
 | **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 8.2 % / 84 % / 10.9 | 0.0 % / 100 % / 9.2 | 2.9 % / 95 % / 8.8 |
+| *published by Andreas Hadjinicolaou: [VOLUTA](https://github.com/AndreasHad04/voluta-paris4), the whole scroll, no fit* | 7.4 % / 84 % / 9.4 | 0.8 % / 98 % / 7.1 | 0.8 % / 98 % / 8.7 |
+
+VOLUTA leaves more of the papyrus out: 16, 20, 5 % of the points on hidden fibres lie on none of its windings (z 9900, 13400, 8000), against 5, 6, 5 % with SOCRX.
 
 ### Prize scrolls
 
@@ -136,6 +151,15 @@ Other inputs in these windows:
 | PHerc. 1447, z 13000 | **SOCR**: ours, cut where the count changes, only the pieces that agree with the count | 7,337 | 88.2 % |
 | PHerc. 800, z 11000 | **OL**: OneSheet's command with 4,000 patches grown instead of 20,000 | 3,419 | 68.4 % |
 | PHerc. 800, z 11000 | **SOCRK**: ours, all cut pieces kept, windings told where the count agrees | 19,137 | 85.2 % |
+
+### The same fits by two more judges
+
+[KOLLEMA](https://github.com/AndreasHad04/kollema) (Andreas Hadjinicolaou) numbers the sheets in crops of 40 papyri and publishes pairs of points. Two points on one sheet must lie on one winding of the fit, two points on sheets that touch must lie one winding apart. Cells: right pairs on one sheet inside a crop / on one sheet over two crops / on sheets that touch, in %. [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) is the successor of ATLAS-15k; its share of area on one winding, in %, is measured on the written surfaces, with villa's rule. No fit has read either of them.
+
+| window | KOLLEMA: no patches | OneSheet's | **ours** | ATLAS-30K: no patches | OneSheet's | **ours** |
+|---|---|---|---|---|---|---|
+| PHerc. 1447, z 13000 | 67 / 45 / 91 |  | **96 / 94 / 97** | 42 |  | **94** |
+| PHerc. 800, z 11000 | 55 / 42 / 73 | 86 / 84 / 93 | **94 / 93 / 92** | 22 | 68 | **79** |
 <!-- /results -->
 
 ### The patches themselves, by 645 fibres
@@ -168,7 +192,7 @@ Of all labelled pixels 71 % lie on some winding of the fit with our patches, 48 
 Notes:
 
 - OneSheet was the first to show that patches nobody has checked can beat checked ones: by 6.7 points over the three windows (4.4 to 8.9), with patches grown from the team's surface tracks and the same count of the windings. New here are patches that need nothing but the surface prediction, and the cut.
-- In the three windows of Paris 4 the windings are counted on the team's surface tracks. `sheetvote spiral` counts on tracks of its own. By the marks of people that count is as good near a place (table at the end of this page) and somewhat worse over a distance: of the pairs that the fit of z 9900 is told, 97, 89, 76, 79 and 100 % are right when the two sheets are 1, 2 to 3, 4 to 7, 8 to 15 and more windings apart, against 97, 92, 90, 93 and 100 % with the team's tracks. That costs 6.5 points in the first window (CM4 in the table).
+- In the three windows of Paris 4 and in PHerc. 800 the windings are counted on the team's surface tracks. `sheetvote spiral` counts on tracks of its own, as in PHerc. 1447, which has no others. By the marks of people that count is as good near a place (table at the end of this page) and somewhat worse over a distance: of the pairs that the fit of z 9900 is told, 97, 89, 76, 79 and 100 % are right when the two sheets are 1, 2 to 3, 4 to 7, 8 to 15 and more windings apart, against 97, 92, 90, 93 and 100 % with the team's tracks. That costs 6.5 points in the first window (CM4 in the table).
 - The numbers in italics are OneSheet's own, from its documentation. Our run of the checked patches and of the fit without patches comes out within 2.4 points of them.
 - A different seed moves the main score of a window by about one point.
 - PHerc. 332 is no such success. The team already has a good fit there, made from tens of thousands of small patches. With our 2,941 added, 55.4 % of the hidden fibre points lie within a quarter winding, without them 55.2 %.
