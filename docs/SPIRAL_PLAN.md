@@ -110,6 +110,11 @@ Added on 26 December 2026, 19:19 UTC. Known by then: SOCRW at z 8000 (66.1 %, SO
 - **A third judge for the prize scrolls.** [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K), the successor of ATLAS-15k, came out on 22 December with twice as many patches. We put its patches on the surfaces that the fitter writes out, with villa's rule (within 0.45 windings and 6 voxels of one winding). The same program on ATLAS-15k gives villa's own number to within 5 points. PHerc. 1447, z 13000: 42 % without patches, 94 % with SOCRX. PHerc. 800: 22 % without patches, 68 % with OneSheet's 20,000, 79 % with SOCRX. Every other window will be judged by all three wherever they have patches or pairs in it.
 - If neither of the two new rules for the rays does better than the old one, over the two windows together (65.0 % for SOCRX and CM4), the old one stays.
 
+Added on 26 December 2026, 19:46 UTC:
+
+- **The old rule stays.** Over the two windows together the strict rule (SOCRW, CM5) reaches 64.3 %, the milder one (SOCRV, CM6) 65.0 and the old one (SOCRX, CM4) 65.0. By arcs and fibres alone: 1.8 points less than the old rule in both windows for the strict one, 0.1 more and 0.6 less for the milder one. The marks had promised much more. They judge what is told, and there both new rules are right: at z 9900 with the count of the command, 98.5 and 91.8 % of the marked pairs that are still told are right, against 89.4 %. But the rays reach over 5 and 25 windings instead of 38 (median), and the fit seems to need the far ones.
+- So the other windows of the prize scrolls run as version 1.4.0 writes them, with the density map as it is or corrected, whichever the test on PHerc. 800 decides.
+
 ## All differences
 
 <!-- differences -->
@@ -160,6 +165,9 @@ Added on 26 December 2026, 19:19 UTC. Known by then: SOCRW at z 8000 (66.1 %, SO
 | SOCRW against A | +26.6 | +18.7 to +37.9 | 1 |
 | SOCRW against V | -8.5 | -18.1 to +1.8 | 1 |
 | SOCRW against SOCRX | -1.7 | -3.2 to -0.4 | 1 |
+| SOCRV against V | -6.5 | -13.4 to +2.0 | 1 |
+| SOCRV against SOCRX | +0.3 | -10.7 to +5.5 | 1 |
+| SOCRV against SOCRW | +2.0 | -8.8 to +7.5 | 1 |
 | CM4 against A | +31.2 | +25.1 to +36.8 | 1 |
 | CM4 against FS | +8.7 | +2.1 to +14.9 | 1 |
 | CM4 against V | +5.5 | +1.3 to +9.4 | 1 |
@@ -168,6 +176,9 @@ Added on 26 December 2026, 19:19 UTC. Known by then: SOCRW at z 8000 (66.1 %, SO
 | CM5 against V | +5.9 | +1.5 to +10.8 | 1 |
 | CM5 against SOCRX | -6.1 | -9.9 to -2.5 | 1 |
 | CM5 against CM4 | +0.4 | -2.3 to +3.7 | 1 |
+| CM6 against V | +5.3 | +1.1 to +9.4 | 1 |
+| CM6 against CM4 | -0.2 | -1.7 to +1.4 | 1 |
+| CM6 against CM5 | -0.6 | -3.4 to +1.9 | 1 |
 | UL against V | +14.0 | +9.0 to +19.4 | 1 |
 | UL against SOCL | +2.5 | +0.0 to +5.3 | 1 |
 | UL against SOCRK | +1.8 | -0.5 to +4.2 | 1 |
