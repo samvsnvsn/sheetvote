@@ -61,6 +61,8 @@ Here people have marked how the sheets run, so every fit can be scored on points
 
 In the third window one place goes wrong: the count of the windings is off by one there, and the fit believed it. A variant that finds such places is running.
 
+The patches themselves can be judged there as well, by 645 fibres that the team followed by hand. Of the pairs of places 2 to 4 mm apart on one patch, 1.5 % lie on different sheets in ours and 1.8 % in the patches that people checked; at 4 to 8 mm it is 2.1 against 3.1 % ([table](docs/SPIRAL.md#the-patches-themselves-by-645-fibres)).
+
 The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here; for scrolls without any, `sheetvote spiral` draws its own. Fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
 
 ## What a slip does to the text

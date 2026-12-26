@@ -137,6 +137,18 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 | **SOCR**: ... and with their rims | 7,337 | 88.2 % |
 <!-- /results -->
 
+### The patches themselves, by 645 fibres
+
+A papyrus fibre never changes its sheet, and the team followed [645 of them](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/eval_fibers/) by hand through this scroll. Where two places of a patch lie on one fibre they must lie on one sheet of the patch too; if they do not, the patch has changed its sheet in between ([how it is counted](BENCHMARK.md)). All three windows together, with the 95 % interval when the patches are drawn again:
+
+| patches | area | wrong pairs, 2 to 4 mm apart | 4 to 8 mm | 8 to 15 mm |
+|---|---|---|---|---|
+| checked by people (V) | 9,350 cm² | 1.8 % (1.5 to 2.0) | 3.1 % (2.4 to 3.8) | 5.8 % (2.9 to 10.0) |
+| ours, several deep (SO) | 7,660 cm² | 1.7 % (1.5 to 1.9) | 2.7 % (2.2 to 3.3) | 6.0 % (3.6 to 8.7) |
+| ours, cut where the count changes (SOCRK) | 7,392 cm² | 1.5 % (1.2 to 1.7) | 2.1 % (1.7 to 2.6) | 3.5 % (1.9 to 5.2) |
+
+So patches that nobody has looked at change the sheet no more often than patches that people have checked.
+
 ### Can one read on it?
 
 In the same window of PHerc. 1447 lie two sheets with known text, w058 and w060. Both were traced by hand, and YoussefMoNader has published [the surfaces and the labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). The input of the fit is what `sheetvote spiral PHerc1447 --z 13000 14500` wrote, nothing else. The fitter writes every winding as a surface, and argus-v3 reads it. A labelled pixel is on a winding if that runs within 3 voxels (26 µm) of the sheet there.
@@ -221,7 +233,11 @@ Added on 26 December 2026, 11:13 UTC, about two hours before its first score. Kn
 
 Added on 26 December 2026, 11:57 UTC, before any fit of this arm. Known by then: F in the first window (28.3 %, no better than A). Not known: SOCRX anywhere, and what follows here:
 
-- **FS**: the team's automatic fibre traces. The 136 fibres of F are the ones that people drew. The [prize page](https://scrollprize.org/prizes) links to the [neural fibre tracer](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/neural_tracing/tracers/fibers), and what that makes of this scroll is published too: 229,201 [strips of sheet](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) about 1 mm wide, each laid around one fibre by a second network. All strips that cross the window go into the fit as patches, as published, the way ours do in S. The two networks learned from fibres and patches that people made on this very scroll, so this is the comparison at its strongest.
+- **FS**: the team's automatic fibre traces. The 136 fibres of F are the ones that people drew. The [prize page](https://scrollprize.org/prizes) links to the [neural fibre tracer](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/neural_tracing/tracers/fibers), and what that makes of this scroll is published too: 229,201 [strips of sheet](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) about 1 mm wide, each laid around one fibre by a second network. All strips that cross the window go into the fit as patches, as published (cut off 200 slices outside the window), the way ours do in S. The two networks learned from fibres and patches that people made on this very scroll, so this is the comparison at its strongest.
+
+Added on 26 December 2026, 12:18 UTC, before any of these fits. The scores are the same as at 11:57:
+
+- **PHerc. 1447, z 2500 to 16000**: the scroll below its reserved third, in nine windows of 1,500 slices, every one fitted from the input that the command below writes and nothing else. No fit knows of its neighbours, so there is a new judge besides ATLAS-15k: do the surfaces of two windows meet at the slice where the windows meet, and with the same difference of the winding numbers all around? The windings are told as in SOCRX. If that does not hold in the first two windows of Paris 4, as in SOCRK. All windings are to be published as tifxyz.
 
 ## Make such an input yourself
 
