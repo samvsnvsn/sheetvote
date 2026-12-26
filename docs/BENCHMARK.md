@@ -44,6 +44,10 @@ Mean patch = mean over the area, so it answers "how big is the patch I am standi
 
 Time per start: GrowPatch 19.5 s (6 threads), our tracer 3 to 4 s of one core. The votes need about five tracings on every place, so 15 to 20 core seconds for each place in the end.
 
+![The same places in the CT slice](sections.png)
+
+*Four of the starts in the CT slice, picked because they show the effect clearly. GrowPatch crosses from sheet to sheet without leaving the papyrus, which is why such a mesh looks fine.*
+
 ## Same starts, another scroll: PHerc. 332
 
 237 random starts, z 3072 to 6144, judged by the 303 fibres. "2 to 4 mm" = the two spots are that far apart along the sheet.
@@ -100,6 +104,10 @@ At the same rate of mistakes a sheetvote patch is about 20 times as large as tho
 One thing speaks for us here: our evidence tables were learned on PHerc. 139, OneSheet was tuned on Paris 4 only.
 
 To repeat it: `sheetvote clean PHerc0139 wraps/w* --out cleaned`, then [`bench/onesheet_judge.py`](../bench/onesheet_judge.py) puts the pieces into the layout that `wraps_check.py` reads.
+
+![sheetvote and OneSheet on the same traces of two scrolls](onesheet.png)
+
+*Both tests side by side: this one and the next.*
 
 ## 4,793 unverified traces of Paris 4, next to OneSheet
 

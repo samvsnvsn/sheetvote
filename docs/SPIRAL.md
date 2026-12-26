@@ -130,6 +130,21 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 | **SOCR**: ... and with their rims | 7,337 | 88.2 % |
 <!-- /results -->
 
+### Can one read on it?
+
+In the same window of PHerc. 1447 lie two sheets with known text, w058 and w060. Both were traced by hand, and YoussefMoNader has published [the surfaces and the labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). The input of the fit is what `sheetvote spiral PHerc1447 --z 13000 14500` wrote, nothing else. The fitter writes every winding as a surface, and argus-v3 reads it. A labelled pixel is on a winding if that runs within 3 voxels (26 µm) of the sheet there.
+
+![Known text on a mesh traced by hand, on the fit with our patches, and on the fit without patches](fit_text.jpg)
+
+| | w058 | w060 |
+|---|---|---|
+| labelled pixels on the best winding, with our patches (next winding) | **65 %** (0.2 %) | **89 %** |
+| ... without patches (next windings) | 7 % (6, 5, 4 %) | 10 % (6, 6, 6 %) |
+| the ink model on that winding, average precision / AUC | 0.73 / 0.86 | 0.70 / 0.82 |
+| ... on the mesh traced by hand, same pixels | 0.74 / 0.86 | 0.69 / 0.80 |
+
+Of all labelled pixels 71 % lie on some winding of the fit with our patches, 48 % on some winding of the fit without; but there the text is spread over a dozen of them.
+
 Notes:
 
 - OneSheet was the first to show that patches nobody has checked can beat checked ones: by 6.7 points over the three windows (4.4 to 8.9), with patches grown from the team's surface tracks and the same count of the windings. New here are patches that need nothing but the surface prediction, and the cut.

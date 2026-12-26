@@ -10,19 +10,64 @@ sheetvote traces every place about five times from random starts. The tracings v
 
 *PHerc. 139. Each row is one start. The colour shows on which sheet every spot really lies, judged by [an independent unrolling](https://github.com/AndreasHad04/pherc139-unrolled) that sheetvote never sees. White lines are the cuts: after them blue and orange are separate patches, each on one sheet. Four of 295 starts, picked because they show the effect clearly; the table below counts all of them.*
 
+In short:
+
+- **171,042 confirmed patches, 34,758 cm², in all 13 scrolls** of the 2027 ink detection prize, [ready to load](#the-data). No seeds, no hand work.
+- **3 wrong pairs in 100 instead of 23** with GrowPatch from the same starts, on four times the area, judged by sheets that people traced by hand ([how much better](#how-much-better)).
+- **A window of a prize scroll unrolled without any hand work**, from public data, and the known text can be read on it ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
+- On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 72 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
+
+## A window of a prize scroll, unrolled without hand work
+
+The team unrolls whole scrolls with a spiral fit. It wants patches that people have checked, and only Paris 4 has many of those. This command makes the whole input for villa's `fit_spiral.py` from public files, and nobody looks at a patch. It prints the two villa commands that do the fit:
+
+```bash
+sheetvote spiral PHerc1447 --z 13000 14500 --out spiral/PHerc1447
+```
+
+![Known text on a mesh traced by hand, on the fit with our patches, and on the fit without patches](docs/fit_text.jpg)
+
+*PHerc. 1447, where [the text is known](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). Left: what an ink model ([argus-v3](https://huggingface.co/ruiconte/argus-v3)) sees on each surface. Right: the public hand labels, wherever the surface runs within 26 µm of the sheet they were drawn on. Top: that sheet, traced by hand. Middle: the winding of the fit that runs there. Bottom: the same fit without patches.*
+
+| PHerc. 1447, z 13000 to 14500 | no patches | **with sheetvote** |
+|---|---|---|
+| area of ATLAS-15k patches, which no fit has read, that lies on one winding | 25 % | **88 %** |
+| labelled text on a single winding, two places | 7 % and 10 % | **65 % and 89 %** |
+| the ink model finds the text there (average precision) | text in shreds | **0.73 and 0.70** |
+| ... on the mesh traced by hand, same pixels | | 0.74 and 0.69 |
+
+![The windings of both fits in one slice](docs/fit_1447.jpg)
+
+*The middle slice of the window, where the most ATLAS-15k patches cross it. Blue: the windings of the fit. Dots: those patches, green on the winding of their patch, orange on another one.*
+
+![One winding of both fits laid flat](docs/fit_1447_flat.jpg)
+
+*The winding through the largest of these patches, laid flat, 5.2 x 1.2 cm of plain CT. Without patches it runs through many sheets; with ours the fibres run on.*
+
+## On Paris 4, next to patches that people checked
+
+Here people have marked how the sheets run, so every fit can be scored on points that it has never seen:
+
+![Three fits of the same slice: without patches, with patches checked by people, with ours](docs/spiral_fit.png)
+
+*Slice 10343. Dots: points on arcs that people drew along the sheets, green on the right winding, orange on a wrong one.*
+
+| hidden points on the right winding, % | z 9900 | z 13400 | z 8000 | mean |
+|---|---|---|---|---|
+| no patches | 31 | 28 | running | |
+| patches checked by people | 57 | 74 | 75 | 68 |
+| OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
+| **sheetvote** | **69** | **81** | 66 | **72** |
+
+In the third window one place goes wrong: the count of the windings is off by one there, and the fit believed it. A variant that finds such places is running.
+
+The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here; for scrolls without any, `sheetvote spiral` draws its own. Fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
+
 ## What a slip does to the text
 
 ![Sheet w046 as published, the same sheet cut by sheetvote, and sheet w045 at the same place](docs/text.png)
 
 *Two published sheets of PHerc. 139, read by the team's ink model (public data). In the middle of w046 the mesh lies on the next sheet: the lines of writing stop at the dashed line, and pieces of another text stand there. sheetvote cuts this piece out (orange; grey: other small pieces) without looking at the ink. Right: the published sheet w045 is on the right sheet here, and the lines go on. The unrolled scroll agrees: turn 42 around the piece, 43 inside it, 42 on w045.*
-
-## What you can do with it
-
-- **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
-- **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
-- **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
-- **Feed a spiral fit**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any prize scroll: patches several deep, surface tracks, counted windings, normals ([docs/SPIRAL.md](docs/SPIRAL.md)).
-- **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
 
 ## How much better
 
@@ -40,38 +85,17 @@ Same random starts, same surface prediction, everything counted. *Wrong pairs*: 
 
 The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets.
 
-[OneSheet](https://github.com/praysimanjuntak/onesheet) is the other tool that cuts traces where they change the sheet. On its own published test (the 37 sheets) and on Paris 4, the scroll it was tuned on, sheetvote keeps 28 % and 47 % more area at the same rate of mistakes:
-
-![sheetvote and OneSheet on the same traces of two scrolls](docs/onesheet.png)
+[OneSheet](https://github.com/praysimanjuntak/onesheet) is the other tool that cuts traces where they change the sheet. On its own published test (the 37 sheets) and on Paris 4, the scroll it was tuned on, sheetvote keeps 28 % and 47 % more area at the same rate of mistakes ([chart](docs/BENCHMARK.md#the-37-published-sheets-of-pherc-139-next-to-onesheet)).
 
 Other scrolls, larger distances, a control, and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
-![The same places in the CT slice](docs/sections.png)
+## What you can do with it
 
-*The same four starts in the CT slice. GrowPatch crosses from sheet to sheet without leaving the papyrus, which is why such a mesh looks fine.*
-
-## In a spiral fit
-
-The team unrolls whole scrolls with a spiral fit. It wants patches that people have checked, and only Paris 4 has many of those. `sheetvote spiral` makes the whole input from public data, and nobody looks at a patch. On Paris 4 one can see what that is worth, because people have marked there how the sheets run:
-
-![Three fits of the same slice: without patches, with patches checked by people, with ours](docs/spiral_fit.png)
-
-*PHerc. Paris 4, slice 10343. Blue: the windings of the fit. Dots: points on arcs that people drew along the sheets and no fit has seen, green on the right winding, orange on a wrong one. The place is picked by rule, not by us.*
-
-![The same winding laid flat in the three fits](docs/spiral_surface.jpg)
-
-*The surface at the same place: the winding through the longest of these arcs, laid flat, plain CT. Where a surface leaves its sheet it hangs in the gaps (black) or cuts through a stack of sheets. With our patches the fibres run on.*
-
-| hidden points on the right winding, % | z 9900 | z 13400 | z 8000 | mean |
-|---|---|---|---|---|
-| no patches | 31 | 28 | running | |
-| patches checked by people | 57 | 74 | 75 | 68 |
-| OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
-| **sheetvote** | **69** | **81** | 66 | **72** |
-
-In the third window one place goes wrong: the count of the windings is off by one there, and the fit believed it. A variant that finds such places is running.
-
-The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here; for scrolls without any, `sheetvote spiral` draws its own. Fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
+- **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
+- **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
+- **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
+- **Feed a spiral fit**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any prize scroll: patches several deep, surface tracks, counted windings, normals ([docs/SPIRAL.md](docs/SPIRAL.md)).
+- **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as above.
 
 ## The data
 
@@ -173,7 +197,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 
 ## Two fixes for villa
 
-Two faults in the team's tools got in the way of this work: `vc_tomography` draws bands across the slice where two half-scans meet, and `vc_object_store` needs hours to take in new patches. Patches, pictures and numbers are in [villa/](villa/README.md).
+Two faults in the team's tools got in the way of this work: `vc_tomography` draws bands across the slice where two half-scans meet, and `vc_object_store` needs hours to take in new patches. We sent both to villa ([#3157](https://github.com/ScrollPrize/villa/pull/3157), [#3158](https://github.com/ScrollPrize/villa/pull/3158)); pictures and numbers are also in [villa/](villa/README.md).
 
 ## Related tools
 

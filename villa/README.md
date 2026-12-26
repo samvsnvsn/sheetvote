@@ -1,6 +1,6 @@
 # Two fixes for villa
 
-Two faults in the team's tools that got in the way while this data was made. Both patches start from [villa](https://github.com/ScrollPrize/villa) `main` at 54e1f07 and carry a test that fails without them. They will be offered as pull requests. Until then:
+Two faults in the team's tools that got in the way while this data was made. Both patches start from [villa](https://github.com/ScrollPrize/villa) `main` at 54e1f07 and carry a test that fails without them. Both are pull requests in villa now: [#3157](https://github.com/ScrollPrize/villa/pull/3157) and [#3158](https://github.com/ScrollPrize/villa/pull/3158). To have them before they are merged:
 
 ```bash
 git clone https://github.com/ScrollPrize/villa && cd villa
