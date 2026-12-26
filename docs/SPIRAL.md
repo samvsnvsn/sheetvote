@@ -66,9 +66,10 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOCL**: ... cut where the count changes | 6,236 / 7,504 / 6,065 | 68.1<br><sub>84 / 40 / 81</sub> | 81.3<br><sub>98 / 50 / 95</sub> | not run |  |
 | **SOCR**: ... and with their rims | 6,236 / 7,504 / 6,065 | 67.6<br><sub>84 / 39 / 80</sub> | not run | not run |  |
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | 81.0<br><sub>99 / 51 / 94</sub> | 66.4<br><sub>69 / 48 / 82</sub> | 72.1 |
+| **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself | 11,037 / 11,863 / 11,257 | not run | not run | 67.9<br><sub>73 / 48 / 83</sub> |  |
 | **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
 | **SOK**: SO, windings told where the count agrees | 8,494 / 9,674 / 8,816 | 67.2<br><sub>82 / 39 / 80</sub> | not run | not run |  |
-| **UL**: OneSheet's and ours together, all cut and linked | 19,929 / ? / ? | 70.6<br><sub>88 / 40 / 84</sub> | not run | not run |  |
+| **UL**: OneSheet's and ours together, all cut and linked | 19,929 / – / – | 70.6<br><sub>88 / 40 / 84</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.8<br><sub>89 / 44 / 88</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.0 |
 | *published by OneSheet: OneSheet's grown patches* | | 56.8<br><sub>72 / 25 / 74</sub> | 70.5<br><sub>94 / 44 / 73</sub> | 70.2<br><sub>96 / 41 / 73</sub> | 65.8 |
@@ -120,6 +121,7 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | **SOL**: ... with counted windings | 5.0 % / 89 % / 11.2 |  | 5.2 % / 86 % / 8.9 |
 | **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 | 0.7 % / 99 % / 9.3 |  |
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 3.0 % / 89 % / 10.6 | 0.0 % / 100 % / 9.3 | 2.4 % / 88 % / 8.6 |
+| **SOCRX**: SOCRK, but nothing is told across a place where the count contradicts itself |  |  | 3.8 % / 86 % / 8.8 |
 | **SOK**: SO, windings told where the count agrees | 5.6 % / 83 % / 10.7 |  |  |
 | **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
@@ -250,6 +252,11 @@ Added on 26 December 2026, 12:18 UTC, before any of these fits. The scores are t
 Added on 26 December 2026, 12:30 UTC. Known by then: SOCRK on PHerc. 800 (85.2 %; OL 68.4, A 32.0), UL in the first window of Paris 4 (70.6 %):
 
 - **OL with 20,000 patches** on PHerc. 800. We had OneSheet grow 4,000 for the 1,500 slices. Its own tests used 13,600 to 25,900 for 1,000 slices, so part of its distance to ours may only be the number. The 4,000 stay in, 16,000 are added by the same command, and the windings are linked again.
+
+Added on 26 December 2026, 13:15 UTC, before either of these fits. Known by then: SOCRX at z 8000 (67.9 %, SOCRK 66.4). Not known: SOCRX anywhere else, and what follows here:
+
+- At z 8000 one hidden arc still makes the difference to the checked patches: 18 of its 61 points are right with SOCRX, on the other six arcs 106 of 108. The number of a winding cannot change along a sheet. So where several neighbouring sheets are cut at the same height and the same angle, the count has slipped there, not the patches, and the cut takes away the very thing that would have told the fit so. By the patches that people checked, five in six of the cuts that three or more neighbouring sheets share go through a patch that was right.
+- **SOM**: the pieces of SOCRX, put together again where two or more of the ten nearest windings are cut at the same place in the same direction. **SOX**: no cut at all, the patches of SO with the windings told as in SOCRX. Both first at z 8000 only. That window suggested the change, so its score there proves little: what helps on the arc goes on to the other two windows and to PHerc. 800, and only what holds there goes into the command.
 
 ## Make such an input yourself
 
