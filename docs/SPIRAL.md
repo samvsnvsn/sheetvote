@@ -41,3 +41,7 @@ Added on 26 December 2026, 04:44 UTC. Known by then: S and V in all three window
 Added on 26 December 2026, 04:56 UTC, with the same scores known:
 
 - **SOCR**: the patches and links of SOCL, but the fitter keeps their rims. By default it cuts one vertex off every edge, which is wise for a trace that runs on until it fails, and takes a third of the area of small patches. The rims of ours were confirmed by the vote like everything else. villa has a setting for this in the `meta.json` of a patch: `"spiral_patch_erode_cells": 0`.
+
+Added on 26 December 2026, 05:24 UTC, before any fit of this scroll. Known by then, besides the scores above: **A** on PHerc. 800 (32.0 %):
+
+- **PHerc. 1447, z 5500 to 7000**: a scroll of the prize without anything ready made. The team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/) have surface tracks for nine of the 13 prize scrolls, and none for PHerc. 1203, 1218, 1447 and 1545. Without tracks there is no count of the windings. So here the tracks are drawn by us too, from the published surface prediction: the middle line of every sheet in every eighth slice, and in every sixteenth plane along x and y. The window is the 1,500 slices below the reserved third with the most ATLAS-15k area: 363 patches, 61 cm². Fits: **A**, and **SOCL** or **SOCR**, whichever does better in the first window of Paris 4.
