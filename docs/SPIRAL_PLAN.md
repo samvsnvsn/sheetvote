@@ -94,6 +94,11 @@ Added on 26 December 2026, 17:24 to 17:30 UTC, before any of these fits. Known b
 - First z 8000 (SOCRW, SOCRV) and z 9900 (CM5, CM6), where the old rule fell short. The rule with the higher mean over these two goes to z 13400 and to PHerc. 800, which have no say in the choice, and then to the other prize scrolls.
 - The marks that count windings picked this rule and its 0.6, and they are one of the three kinds of points in the score. So the differences of these arms will also be given without the marks, by arcs and fibres alone.
 
+Added on 26 December 2026, 18:36 UTC, before any of these fits. Known by then: SOX at z 9900 (67.2 %) and z 13400 (80.9 %) and everything above. Not known: the four arms with the new rules, and what follows here:
+
+- The fits of the prize scrolls also read the team's density map, which says how many windings one crosses per voxel. [sheetstack](https://github.com/brilliantnodes/sheetstack) (Brilliant Nodes, published on 26 December) found that this map shows 1.1 to 1.6 windings for each one there is, and gives a formula that puts it right. We held both against our own patches, on half a million steps from one winding to the next in each of two scrolls. PHerc. 1447, z 13000: the map shows 1.22 windings for one, with the formula 1.02. PHerc. 800, z 11000: 1.38, with the formula 1.15. The median gives 1.15 and 0.98, 1.28 and 1.08. So we can confirm it. A fit that believes the map packs the windings too tightly wherever no patch tells it otherwise.
+- **PHerc. 800 again with the corrected map**, once with the patches of SOCRX and once without patches (A), everything else as before. If the fit with patches does not get worse, the same goes for PHerc. 1447, z 13000, and the command corrects the map from version 1.5.0 on. Paris 4 is not touched by this: its fits read the winding inference and not this map.
+
 ## All differences
 
 <!-- differences -->
