@@ -33,7 +33,7 @@ What stands behind the mean:
 
 **Next to the team's fibres and winding model.** The prize page asks for this comparison. The winding inference is in every fit of this scroll; alone (A) it reaches 33 % over the three windows, with our patches it is 73. The 136 fibres that people followed by hand add nothing to it (F, 28 % in the first window, 31 without them). The strips that the team's networks laid along fibres by themselves, 40,541 in the first window, bring it to 53 % (FS). That is 15 points less than with our patches (95 % interval 10.9 to 19.5). On the hidden fibres alone the strips are ahead, 48 against 39 %.
 
-From version 1.4.0 on `sheetvote spiral` tells the windings in this way too, but it counts them on tracks of its own. In the first window what the command writes (CM4) reaches 62 %: 5.5 points more than the checked patches (95 % interval 1.3 to 9.4), and 6.5 less than SOCRX, which counts on the team's tracks (2.6 to 10.8). A better rule for what is told is on trial (SOCRW and CM5 in the plan). OneSheet's patches and ours together (UL) reach 70.6 % in the first window, 2.0 points more than ours alone, which is within chance.
+From version 1.4.0 on `sheetvote spiral` tells the windings in this way too, but it counts them on tracks of its own. In the first window what the command writes (CM4) reaches 62 %: 5.5 points more than the checked patches (95 % interval 1.3 to 9.4), and 6.5 less than SOCRX, which counts on the team's tracks (2.6 to 10.8). A better rule for what is told is on trial (SOCRW and CM5 in [the plan](SPIRAL_PLAN.md)). OneSheet's patches and ours together (UL) reach 70.6 % in the first window, 2.0 points more than ours alone, which is within chance.
 
 ![The fit without patches, with checked patches and with ours, in one slice](spiral_fit.png)
 
@@ -82,60 +82,23 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | *published by OneSheet: OneSheet's grown patches* | | 56.8<br><sub>72 / 25 / 74</sub> | 70.5<br><sub>94 / 44 / 73</sub> | 70.2<br><sub>96 / 41 / 73</sub> | 65.8 |
 | *published by OneSheet: ... checked and with counted windings* | | 65.6<br><sub>81 / 36 / 80</sub> | 80.4<br><sub>94 / 53 / 94</sub> | 78.0<br><sub>99 / 47 / 88</sub> | 74.7 |
 
-Differences over the windows that both have, with the 95 % interval when whole marks are drawn again (computed with OneSheet's own `fit_pooled.py`):
+The main differences, over the windows that both have, with the 95 % interval when whole marks are drawn again (computed with OneSheet's own `fit_pooled.py`; [all of them](SPIRAL_PLAN.md#all-differences)):
 
 | | points | 95 % interval | windows |
 |---|---|---|---|
-| CM4 against V | +5.5 | +1.3 to +9.4 | 1 |
 | SOCRX against V | +4.4 | +0.7 to +8.8 | 3 |
-| SOCRK against V | +3.9 | +0.1 to +8.4 | 3 |
-| SOCRX against SOCRK | +0.6 | -0.3 to +1.6 | 3 |
-| SOCL against V | +9.6 | +6.4 to +12.9 | 2 |
-| SOCR against V | +11.0 | +6.5 to +15.7 | 1 |
-| SOL against V | +1.2 | -2.9 to +4.4 | 3 |
-| SO against V | -0.7 | -3.5 to +2.4 | 3 |
-| V against A | +35.3 | +29.6 to +39.8 | 3 |
-| S against A | +31.6 | +26.7 to +35.3 | 3 |
-| F against A | -2.6 | -6.9 to +1.7 | 1 |
-| FS against A | +22.4 | +15.5 to +29.2 | 1 |
-| S against FS | +0.1 | -5.9 to +6.3 | 1 |
-| SO against FS | +6.1 | +0.5 to +11.9 | 1 |
-| SOCRX against FS | +15.3 | +10.9 to +19.5 | 1 |
-| V against FS | +3.3 | -2.5 to +9.2 | 1 |
-| SO against S | +3.0 | +0.6 to +6.0 | 3 |
-| SOL against SO | +2.0 | -2.9 to +5.3 | 3 |
-| SOCL against SOL | +5.0 | +3.0 to +7.4 | 2 |
-| SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
-| SOCRK against SOCR | +1.3 | -0.1 to +2.6 | 1 |
-| SOCRK against SOCL | +0.3 | -0.8 to +1.3 | 2 |
-| UL against SOCL | +2.5 | +0.0 to +5.3 | 1 |
-| SOCRK against F | +40.5 | +35.5 to +45.1 | 1 |
-| SK against SL | +4.2 | +1.1 to +7.5 | 1 |
-| SOK against SOL | +3.5 | +1.4 to +5.7 | 1 |
-| S against V | -3.7 | -6.3 to -1.2 | 3 |
-| A against V | -35.3 | -39.7 to -29.5 | 3 |
-| SOCRK against SOK | +1.7 | +0.2 to +3.3 | 1 |
-| SOCL against SO | +9.7 | +6.2 to +13.0 | 2 |
-| SOCL against S | +11.8 | +8.8 to +14.8 | 2 |
-| SOCRK against SO | +4.6 | +1.3 to +8.6 | 3 |
-| SOCRK against A | +39.1 | +35.1 to +43.4 | 3 |
-| SO against A | +34.6 | +30.1 to +38.3 | 3 |
-| UL against SOCRK | +1.8 | -0.5 to +4.2 | 1 |
-| UL against V | +14.0 | +9.0 to +19.4 | 1 |
 | SOCRX against A | +39.7 | +35.7 to +44.1 | 3 |
+| SOCRX against FS | +15.3 | +10.9 to +19.5 | 1 |
 | SOCRX against F | +40.3 | +35.3 to +44.9 | 1 |
-| SOCRX against SO | +5.1 | +1.9 to +8.9 | 3 |
-| SOCRX against S | +8.1 | +4.7 to +12.6 | 3 |
-| UL against SOCRX | +2.0 | -0.1 to +4.2 | 1 |
-| SOX against SOCRX | +3.9 | -10.9 to +13.2 | 1 |
-| SOX against V | -2.9 | -10.2 to +1.6 | 1 |
-| SOX against SO | -0.9 | -10.3 to +3.3 | 1 |
-| SOM against SOCRX | +3.2 | -10.7 to +10.9 | 1 |
-| SOM against V | -3.6 | -10.5 to +2.3 | 1 |
+| CM4 against V | +5.5 | +1.3 to +9.4 | 1 |
 | CM4 against SOCRX | -6.5 | -10.8 to -2.6 | 1 |
-| CM4 against A | +31.2 | +25.1 to +36.8 | 1 |
-| CM4 against S | +8.6 | +4.1 to +13.1 | 1 |
-| CM4 against FS | +8.7 | +2.1 to +14.9 | 1 |
+| V against A | +35.3 | +29.6 to +39.8 | 3 |
+| FS against A | +22.4 | +15.5 to +29.2 | 1 |
+| S against V | -3.7 | -6.3 to -1.2 | 3 |
+| SO against S | +3.0 | +0.6 to +6.0 | 3 |
+| SOCL against SOL | +5.0 | +3.0 to +7.4 | 2 |
+| UL against V | +14.0 | +9.0 to +19.4 | 1 |
+| UL against SOCRX | +2.0 | -0.1 to +4.2 | 1 |
 
 ### The finished surfaces, by a second judge
 
@@ -210,97 +173,7 @@ Notes:
 
 ## The plan
 
-Written on 26 December 2026, 00:28 UTC, before any fit with our patches.
-
-- **S**: the patches of `sheetvote atlas PHercParis4` with its default settings, all of them.
-- **SL**: the same patches with counted windings. OneSheet's `link_windings.py` holds every patch against [lattice-unroll](https://github.com/mrwatts88/lattice-unroll)'s count of the windings, leaves out those that do not agree with it, and tells the fitter how many windings lie between the others. Used with its defaults.
-- **V**: the patches that people checked, run here again as a control. It should come out near the published 55.5, 73.8 and 74.8 %.
-- Seed 1 in all three windows first, seeds 2 and 3 as far as the time allows.
-- "Better than checked patches" is claimed only if the 95 % interval of the difference (all windows, whole marks drawn again) lies above zero; "as good as" only if its lower end is above -3 points. Everything is reported, whatever comes out.
-
-Added on 26 December 2026, 01:30 UTC, still before the first score of a fit with our patches:
-
-- **SO** and **SOL**: like S and SL, but with every confirmed piece of every tracing instead of a set without repeats, so the patches lie several deep. OneSheet found that small patches which lie on one another hold each other in a fit. Our data set has no such overlaps, because it was made for reading.
-
-Added on 26 December 2026, 02:41 UTC. The first scores of S and V were known by then, none of a fit with counted windings or with overlapping patches:
-
-- **SK** and **SOK**: all patches of S and SO stay in the fit, also those that do not agree with the count, and only the others are told their windings. `link_windings.py` leaves out more than half of our patches. But on this scroll only 1.4 % of the pairs of places 2 to 4 mm apart in our patches lie on two sheets ([benchmark](BENCHMARK.md)), so where a patch and the count disagree, it should mostly be the count that is wrong.
-- The same question on a scroll of the prize, where nobody has drawn anything: **PHerc. 800, z 11000 to 12500**, fitted with nothing but sheet normals and sheet density, with the team's surface tracks, with patches grown from those tracks by OneSheet v0.20 (4,000 of them, with and without counted windings), and with ours. The judge is ATLAS-15k: 856 patches, 109 cm² in the window, which no fit reads. The score is the share of their area that lies on one winding of the fit.
-
-Added on 26 December 2026, 03:56 UTC. Known by then: S and V in all three windows, SO in the first one. Not known: any fit with counted windings or with fibres, and any of PHerc. 800:
-
-- **F**: no patches, but the 136 hand-traced fibres that the team offers as input for this scroll (`scrollprize/datasets/spiral/PHercParis4/fibers`; 52, 66 and 33 of them cross the three windows, none has the name of a hidden one). The team asks for a comparison with its fibre traces and its winding inference. The winding inference is in every fit; **A**, the fit with nothing else, is the base line.
-- **VSO**: the checked patches and ours (SO) together, to see whether ours still add something where people have already been.
-
-Added on 26 December 2026, 04:44 UTC. Known by then: S and V in all three windows, SO in two, SL and SOL in the first. Not known: anything about this arm, and any fit of PHerc. 800:
-
-- **SOCL**: `link_windings.py` drops a patch as a whole when less than 95 % of it agrees on one winding, and that takes 55 to 62 % of the patches of SO away. Here a patch is cut where the count changes instead: every vertex takes the number of the nearest surface track (at most 4 voxels away), a vertex without one that of its nearest neighbour on the patch (at most 6 steps), the majority of 5 x 5 vertices decides, and pieces of 60 vertices or more stay. In the first window that keeps 96 % of the vertices. The pieces then go through `link_windings.py` as before.
-
-Added on 26 December 2026, 04:56 UTC, with the same scores known:
-
-- **SOCR**: the patches and links of SOCL, but the fitter keeps their rims. By default it cuts one vertex off every edge, which is wise for a trace that runs on until it fails, and takes a third of the area of small patches. The rims of ours were confirmed by the vote like everything else. villa has a setting for this in the `meta.json` of a patch: `"spiral_patch_erode_cells": 0`.
-
-Added on 26 December 2026, 05:24 UTC, before any fit of this scroll. Known by then, besides the scores above: **A** on PHerc. 800 (32.0 %):
-
-- **PHerc. 1447, z 5500 to 7000**: a scroll of the prize without anything ready made. The team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/) have surface tracks for nine of the 13 prize scrolls, and none for PHerc. 1203, 1218, 1447 and 1545. Without tracks there is no count of the windings. So here the tracks are drawn by us too, from the published surface prediction: the middle line of every sheet in every eighth slice, and in every sixteenth plane along x and y. The window is the 1,500 slices below the reserved third with the most ATLAS-15k area: 363 patches, 61 cm². Fits: **A**, and **SOCL** or **SOCR**, whichever does better in the first window of Paris 4.
-
-Added on 26 December 2026, 06:30 UTC. Known by then: A, S, SL, SO, SOL, SK and V in the first window (SK, 62.7 %, does better than SL, 58.4 %), S, SO and V in the other two, **A** on PHerc. 800. Not known: SOCL, SOCR, SOK, and what follows here:
-
-- **SOCRK**: to SOCR what SK is to SL. All cut pieces stay in the fit, with their rims, and those that agree with the count are told their windings.
-- What does best in the first window of Paris 4 among SOCL, SOCR, SOCRK and SOK goes on to the other two windows, to PHerc. 800 and to PHerc. 1447. Because it was chosen by the first window, its comparison with the checked patches is also given for the other two alone.
-- **PHerc. 1447, z 13000 to 14500**: here, below the reserved third, YoussefMoNader's [public labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces) say where ink lies on a sheet that was traced by hand (w058). The input is made by the command below and nothing else, the fitter writes out the surface of every winding, an ink model reads it, and the labels say whether the known text is on it. Beside it the same with **A**.
-
-Added on 26 December 2026, 08:43 UTC. Known by then: in the first window everything above except SOK and F, in the other two S, SO, SOL and V, **A** on PHerc. 800. Not known: anything named here:
-
-- In the first window SOCRK is ahead (68.9 %; SOCL 68.1, SOCR 67.6). Unless SOK beats it, it is the one that goes on to the other windows and scrolls.
-- **CMD**: the input that `sheetvote spiral PHercParis4 --z 9900 10900` writes, version 1.3.0 as published, nothing done by hand. Its windings are counted on tracks that it draws itself; in the arms above they are counted on the team's tracks.
-- **GL**, **GCL**: does the cut help somebody else's patches too? 13,600 patches grown by OneSheet v0.20 in the first window, as many as in its own test. GL: linked by its `link_windings.py` as they are. GCL: cut where the count changes, then linked.
-- **UL**: those patches and ours together, all cut, then linked.
-- The second judge, spiralfiteval, scores the surfaces of every fit from now on. That was decided when it had judged V and SOCL in the first window.
-
-Added on 26 December 2026, 09:54 UTC. Known by then, besides the scores above: SOK in the first window (67.2 %, so SOCRK goes on), SOCL at z 13400 (81.3 %), and on PHerc. 800 **OL**, OneSheet's patches (68.4 %). Not known: our patches on any prize scroll, and any fit of the two scrolls named here:
-
-- **PHerc. 813 and PHerc. 826, z 6000 to 7500**, as far as the time allows: **A**, **OL** and **SOCRK** as on PHerc. 800, judged by the ATLAS-15k patches there.
-
-Added on 26 December 2026, 11:13 UTC, about two hours before its first score. Known by then: SOCRK in all three windows (68.9, 81.0, 66.4 %), A in two; on PHerc. 1447, z 13000 to 14500, both fits (88.2 % with our patches, 25.3 % without); on PHerc. 800 A and OL:
-
-- **SOCRX**: made after we had seen where SOCRK fails, at one place in the window at z 8000. Two sheets there carry the same number. `link_windings.py` takes one piece per number from every ray, so nobody notices, and the fitter is told distances that are wrong by one. SOCRX has the patches of SOCRK, but nothing is told across a place where the count contradicts itself: outwards along a ray the number has to grow from sheet to sheet, and where the next sheet carries the same number again the ray is cut, also when only another ray within 20 voxels saw it. On average every second ray meets such a place itself; with the places that only a ray close by has seen, 64, 80 and 91 % of the rays are cut (z 9900, 13400, 8000; these shares were added at 11:34 UTC). Otherwise as in `link_windings.py`: 30,000 rays, up to 12 pieces of each, at random.
-- The window at z 8000 suggested the change, so its score there proves little. What counts is whether the other two windows hold, and PHerc. 800, where SOCRK and SOCRX both run and ATLAS-15k is the judge.
-
-Added on 26 December 2026, 11:57 UTC, before any fit of this arm. Known by then: F in the first window (28.3 %, no better than A). Not known: SOCRX anywhere, and what follows here:
-
-- **FS**: the team's automatic fibre traces. The 136 fibres of F are the ones that people drew. The [prize page](https://scrollprize.org/prizes) links to the [neural fibre tracer](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/neural_tracing/tracers/fibers), and what that makes of this scroll is published too: 229,201 [strips of sheet](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) about 1 mm wide, each laid around one fibre by a second network. All strips that cross the window go into the fit as patches, as published (cut off 200 slices outside the window), the way ours do in S. The two networks learned from fibres and patches that people made on this very scroll, so this is the comparison at its strongest.
-
-Added on 26 December 2026, 12:18 UTC, before any of these fits. The scores are the same as at 11:57:
-
-- **PHerc. 1447, z 2500 to 16000**: the scroll below its reserved third, in nine windows of 1,500 slices, every one fitted from the input that the command below writes and nothing else. No fit knows of its neighbours, so there is a new judge besides ATLAS-15k: do the surfaces of two windows meet at the slice where the windows meet, and with the same difference of the winding numbers all around? The windings are told as in SOCRX. If that does not hold in the first two windows of Paris 4, as in SOCRK. All windings are to be published as tifxyz.
-
-Added on 26 December 2026, 12:30 UTC. Known by then: SOCRK on PHerc. 800 (85.2 %; OL 68.4, A 32.0), UL in the first window of Paris 4 (70.6 %):
-
-- **OL with 20,000 patches** on PHerc. 800. We had OneSheet grow 4,000 for the 1,500 slices. Its own tests used 13,600 to 25,900 for 1,000 slices, so part of its distance to ours may only be the number. The 4,000 stay in, 16,000 are added by the same command, and the windings are linked again.
-
-Added on 26 December 2026, 13:15 UTC, before either of these fits. Known by then: SOCRX at z 8000 (67.9 %, SOCRK 66.4). Not known: SOCRX anywhere else, and what follows here:
-
-- At z 8000 one hidden arc still makes the difference to the checked patches: 18 of its 61 points are right with SOCRX, on the other six arcs 106 of 108. The number of a winding cannot change along a sheet. So where several neighbouring sheets are cut at the same height and the same angle, the count has slipped there, not the patches, and the cut takes away the very thing that would have told the fit so. By the patches that people checked, five in six of the cuts that three or more neighbouring sheets share go through a patch that was right.
-- **SOM**: the pieces of SOCRX, put together again where two or more of the ten nearest windings are cut at the same place in the same direction. **SOX**: no cut at all, the patches of SO with the windings told as in SOCRX. Both first at z 8000 only. That window suggested the change, so its score there proves little: what helps on the arc goes on to the other two windows and to PHerc. 800, and only what holds there goes into the command.
-
-Added on 26 December 2026, 13:55 UTC, before any of these fits. Known by then: SOCRX at z 9900 (68.6 %) and z 8000 (67.9 %). Not known: SOCRX at z 13400, SOM, SOX, CMD, and what follows here:
-
-- **CM4**: the command itself, in all three windows: what `sheetvote spiral PHercParis4` writes in the version that is being prepared (1.4.0), links as in SOCRX, nothing done by hand. It reads none of the files that the team made for this scroll's fit except the sheet normals: the windings are counted on tracks that it draws itself. There is a reason to expect more of it than of the arms above. At z 9900 the count changes on our patches 2,690 times when it is made on the team's tracks, and 793 times when it is made on our own; by the patches people checked, about two in three of these changes are wrong in both. Fewer wrong cuts, then, but how much that helps a fit is open.
-
-Added on 26 December 2026, 15:10 UTC, before any of these fits. Known by then: SOCRX in all three windows (68.6, 81.5, 67.9 %) and SOX at z 8000 (71.8 %). Not known: SOM, CM4, and what follows here:
-
-- SOX did help on the arc at z 8000 (53 of 61 points right, 18 with SOCRX), and lost another one (0 of 14, 13 with SOCRX). As planned it goes on to the other two windows and to PHerc. 800.
-- **One window on every prize scroll that has enough ATLAS-15k patches to judge a fit.** PHerc. 800, 813, 826 and 1447 are named above. The rule for the others: the 1,500 slices below the reserved third with the most ATLAS-15k area, starting at a multiple of 500, wherever that is 10 cm² or more. That gives PHerc. 125 (z 8000), 358 (z 3500), 1203 (z 6000), 1218 (z 11000) and 1545 (z 8000), with 10 to 23 cm² each. PHerc. 191, 211, 257 and 268 have less than that. The input is what `sheetvote spiral` writes, nothing done by hand, and beside each the same fit without patches (**A**). Every window is reported, whatever comes out.
-
-Added on 26 December 2026, 17:24 to 17:30 UTC, before any of these fits. Known by then: SOM at z 8000 (71.0 %), CM4 at z 9900 (62.1 %) and everything above. Not known: SOX, SOM and CM4 in the other windows, and what follows here:
-
-- SOM did help on the arc at z 8000 too (47 of 61), and lost the same other one as SOX (0 of 14). It goes on to the other two windows as planned, after the fits named below.
-- CM4 is 6.5 points behind SOCRX in the first window. The marks of people say why: of the distances that its rays tell over 4 to 7 windings, one in five is wrong. So we looked for a sign that gives such a place away, and found it on the ray itself: the number says one winding, the distance says two, or the other way round. A repeated number is only one case of that. When the ray also stops where number and distance differ by more than 0.6 windings, 99.6 % of the marked pairs that are still told are right, against 95 % with the rule of SOCRX (z 8000, 13400 and 9900, the last with both counts; seven in ten of the pairs stay). The patches that people checked say the same in another way. Two of them lie equally many windings apart on every ray that crosses both, whatever the count thinks; the share of pairs where it does not agree with itself falls from 0.4 to 0.15 % at z 9900 and from 1.65 to 1.56 % at z 8000.
-- **SOCRW**: the patches of SOCRX, told with this rule. How far apart windings lie is measured twice, by the twelve steps around on the same ray and by the 40 closest steps of all rays, and both must say that the number is off: where the sheets have really come apart, all rays see the gap. **CM5**: the command itself with this rule, as it is to be in version 1.5.0, at z 9900.
-- This rule cuts often. The rays of SOCRX reach over 70 windings (median, z 8000), those of SOCRW over 9. So there is a milder one beside it, which stops a ray only where a number repeats or where at least one more winding would fit in: **SOCRV** and **CM6**. By the marks it is nearly as good (99.3 % at z 8000, 92 % with the count of the command), by the checked patches it changes little (0.4 and 1.5 %).
-- First z 8000 (SOCRW, SOCRV) and z 9900 (CM5, CM6), where the old rule fell short. The rule with the higher mean over these two goes to z 13400 and to PHerc. 800, which have no say in the choice, and then to the other prize scrolls.
-- The marks that count windings picked this rule and its 0.6, and they are one of the three kinds of points in the score. So the differences of these arms will also be given without the marks, by arcs and fibres alone.
+What would be fitted, and what a result must look like to count, was written down before the first fit with our patches, and was public before their scores. Every addition since then carries its time and says which scores were known. [The plan, with all inputs and all differences](SPIRAL_PLAN.md)
 
 ## Make such an input yourself
 
