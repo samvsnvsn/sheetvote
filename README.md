@@ -65,7 +65,7 @@ Here people have marked how the sheets run, so every fit can be scored on points
 | hidden points on the right winding, % | z 9900 | z 13400 | z 8000 | mean |
 |---|---|---|---|---|
 | the team's winding inference alone, no patches | 31 | 28 | 40 | 33 |
-| ... and the team's automatic fibre traces | 53 | | | |
+| ... and the team's automatic fibre traces | 53 | 63 | | |
 | patches checked by people | 57 | 74 | 75 | 68 |
 | OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
 | **sheetvote** | 67 | 81 | 72 | **73** |

@@ -124,6 +124,11 @@ Added on 26 December 2026, 21:20 UTC. Known by then: SOM in all three windows (6
 - **SOM has the best mean of our inputs, 73.7 %.** Against the checked patches it is +5.5 points (+2.6 to +8.4), by arcs and fibres alone +3.3 (-0.7 to +6.9). Against SOX it is +0.4 (-0.5 to +1.6) and against SOCRX +1.1 (-3.4 to +3.8), which is within chance. So the command stays as it is and goes on writing SOCRX.
 - What SOX and SOM have in common is that they trust the count less than SOCRX does: it tells the fit how far apart sheets lie, but it no longer decides everywhere where a patch ends. SOX does not even need the cut, only the rays that come out of it. So SOX on PHerc. 800, planned above, gets a second meaning. If whole patches do better there than cut ones, with the 95 % interval above zero, the command will leave the patches whole from the next version on. If not, it keeps cutting them.
 
+Added on 26 December 2026, 22:15 UTC. Known by then: FS at z 13400 (62.8 %).
+
+- The team's automatic strips stay behind our patches in the second window too, 17 points over both (+13.5 to +21.1). Their fit of the third window comes last in the queue, after those of the prize scrolls.
+- Tried for the count: every confirmed patch votes that all its vertices share a winding (the last table of [SPIRAL.md](SPIRAL.md)). By the fibres the count gets a little better, by the marks worse. No fit was run with it, and the command does without.
+
 ## All differences
 
 <!-- differences -->
@@ -131,14 +136,14 @@ Added on 26 December 2026, 21:20 UTC. Known by then: SOM in all three windows (6
 |---|---|---|---|
 | A against V | -35.3 | -39.7 to -29.5 | 3 |
 | F against A | -2.6 | -6.9 to +1.7 | 1 |
-| FS against A | +22.4 | +15.5 to +29.2 | 1 |
+| FS against A | +28.4 | +21.7 to +33.9 | 2 |
 | V against A | +35.3 | +29.6 to +39.8 | 3 |
-| V against FS | +3.3 | -2.5 to +9.2 | 1 |
+| V against FS | +7.0 | +2.6 to +12.0 | 2 |
 | S against A | +31.6 | +26.7 to +35.3 | 3 |
-| S against FS | +0.1 | -5.9 to +6.3 | 1 |
+| S against FS | +4.8 | -0.1 to +10.0 | 2 |
 | S against V | -3.7 | -6.3 to -1.2 | 3 |
 | SO against A | +34.6 | +30.1 to +38.3 | 3 |
-| SO against FS | +6.1 | +0.5 to +11.9 | 1 |
+| SO against FS | +6.9 | +2.1 to +12.2 | 2 |
 | SO against V | -0.7 | -3.5 to +2.4 | 3 |
 | SO against S | +3.0 | +0.6 to +6.0 | 3 |
 | SOL against V | +1.2 | -2.9 to +4.4 | 3 |
@@ -158,19 +163,19 @@ Added on 26 December 2026, 21:20 UTC. Known by then: SOM in all three windows (6
 | SOCRK against SOK | +1.7 | +0.2 to +3.3 | 1 |
 | SOCRX against A | +39.7 | +35.7 to +44.1 | 3 |
 | SOCRX against F | +40.3 | +35.3 to +44.9 | 1 |
-| SOCRX against FS | +15.3 | +10.9 to +19.5 | 1 |
+| SOCRX against FS | +17.0 | +13.5 to +21.1 | 2 |
 | SOCRX against V | +4.4 | +0.7 to +8.8 | 3 |
 | SOCRX against S | +8.1 | +4.7 to +12.6 | 3 |
 | SOCRX against SO | +5.1 | +1.9 to +8.9 | 3 |
 | SOCRX against SOCRK | +0.6 | -0.3 to +1.6 | 3 |
 | SOM against A | +40.8 | +36.2 to +44.3 | 3 |
-| SOM against FS | +16.0 | +11.7 to +20.3 | 1 |
+| SOM against FS | +17.0 | +13.6 to +21.1 | 2 |
 | SOM against V | +5.5 | +2.6 to +8.4 | 3 |
 | SOM against SOCRK | +1.6 | -3.0 to +4.5 | 3 |
 | SOM against SOCRX | +1.1 | -3.4 to +3.8 | 3 |
 | SOM against SOX | +0.4 | -0.5 to +1.6 | 3 |
 | SOX against A | +40.3 | +35.3 to +44.1 | 3 |
-| SOX against FS | +13.9 | +9.2 to +18.5 | 1 |
+| SOX against FS | +16.0 | +12.5 to +20.3 | 2 |
 | SOX against V | +5.1 | +1.9 to +7.8 | 3 |
 | SOX against SO | +5.8 | +2.0 to +8.4 | 3 |
 | SOX against SOCRX | +0.6 | -4.3 to +3.8 | 3 |
