@@ -131,7 +131,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 3. **Second witness** ([fields.py](sheetvote/fields.py)). A mesh that crosses to the next sheet runs at an angle to the sheets for a while. The team's Lasagna fields know the direction of the sheets; the two detectors of [OneSheet](https://github.com/praysimanjuntak/onesheet) measure how far the mesh climbed. Where a scan has no such fields, the votes decide alone.
 4. **Cut** ([cut.py](sheetvote/cut.py)). Votes and climbs become one number per pair of spots: how much more likely than not are they on one sheet. Groups join by the *sum* of the evidence between them, so a single lucky link cannot tie two sheets together.
 5. **Choose** ([atlas.py](sheetvote/atlas.py)). The biggest confirmed piece first, others only where nothing lies yet.
-6. **Turn** ([facing.py](sheetvote/facing.py)). Every patch is laid out with the written side the same way as in the published sheets, so a render is neither mirrored nor back to front. The scan, the shape of the scroll and the patches around decide.
+6. **Turn** ([facing.py](sheetvote/facing.py)). Every patch is laid out with the written side the same way as in the published sheets, so a render is not mirrored, not back to front and not upside down. The scan, the shape of the scroll and the patches around decide.
 
 ## What it cannot do
 

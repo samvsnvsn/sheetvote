@@ -43,17 +43,19 @@ Patches come largest first. A place of a sheet is given once; neighbours may ove
 
 ## Which way a patch faces
 
-Every patch is laid out like the sheets the team publishes: rows run up the scroll, and the normal (rows × columns, in z, y, x) points into the papyrus, away from the writing. So the layers of a render come in the usual order, and text is not mirrored.
+Every patch is laid out like the sheets the team publishes: the first row is the top of the scroll, and the normal (rows × columns, in z, y, x) points into the papyrus, away from the writing. So the layers of a render come in the usual order, and text is upright and not mirrored.
 
-A tracer does not know which side it is on, so [three witnesses](../sheetvote/facing.py) decide afterwards:
+Which end of a scan is the top stands in the team's catalogue. For PHerc. 125 and PHerc. 1203 it does not say; there the rows run with rising z, and text may stand on its head.
+
+Which side a patch lies on, a tracer does not know. [Three witnesses](../sheetvote/facing.py) decide it afterwards:
 
 - The surface prediction follows the written face. Behind it the scan is bright (papyrus), in front of it darker (the gap to the next sheet).
 - The written face looks to the middle of the scroll. The middle is found from the patches themselves: it is the place that has the backs of most of them turned to the outside.
 - Patches that lie along each other face the same way.
 
-`side` in `patches.csv` is the resulting certainty, 0.5 to 1. The check: of our patches on the 37 hand-made sheets of PHerc. 139 (made without knowing them), 986 face the same way as the sheet and none the other way ([`bench/side.py`](../bench/side.py)). Before the witnesses were asked it was 542 to 444. In the prize scrolls 92 to 97 % of the area looks to the [middle lines](https://github.com/yupengtang/vesuvius-3d-ink) that yupengtang published, which are not used here (before: 46 to 60 %).
+`side` in `patches.csv` is the resulting certainty, 0.5 to 1. The check: of our patches on the 37 hand-made sheets of PHerc. 139 (made without knowing them), 986 face the same way as the sheet and none the other way ([`bench/side.py`](../bench/side.py)). Before the witnesses were asked it was 542 to 444. In the prize scrolls 92 to 97 % of the area looks to the [middle lines](https://github.com/yupengtang/vesuvius-3d-ink) that yupengtang published, which are not used here (before: 46 to 60 %). Where a patch and the middle line disagree and the scan is clear about it, the scan sides with the patch in 76 to 100 % of the cases.
 
-The files of 25 December did not have this: half of the patches in them are laid out the other way round. If you took them, take the new ones.
+If you took files before 26 December, 02:35 UTC, please take the new ones. On the 25th half of the patches were laid out the other way round, and after that PHerc. 191, 257, 813 and 1218 still stood on their heads.
 
 ## Which slices are reserved
 

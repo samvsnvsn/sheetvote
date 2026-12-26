@@ -121,8 +121,10 @@ def facing(nets, scan: Volume | None = None):
     return value
 
 
-def turned(patches, scan: Volume | None = None):
+def turned(patches, scan: Volume | None = None, top_down=None):
     """[(net, votes, agreement, ...)] -> the same, each laid out like the published sheets, with the logarithm of the odds that
-    this is right as the last entry.  Rows run up the scroll already, so turning a patch around means its columns."""
+    this is right as the last entry.  The first row is the top of the scroll (``top_down`` as in scrolls.py); the tracer leaves
+    the rows with rising z."""
     value = facing([patch[0] for patch in patches], scan)
-    return [(*(grid[:, ::-1] for grid in patch[:3]), *patch[3:], -v) if v < 0 else (*patch, v) for patch, v in zip(patches, value.tolist())]
+    down = -1 if top_down is False else 1                        # both ways at once = half a turn, the side stays
+    return [(*(grid[::down, ::-down if v < 0 else down] for grid in patch[:3]), *patch[3:], abs(v)) for patch, v in zip(patches, value.tolist())]

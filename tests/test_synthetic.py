@@ -205,5 +205,6 @@ def test_every_patch_shows_the_written_side(scanned):
             patches.append((net, *(np.zeros(net.shape[:2]),) * 2, 1.0))
     outward = lambda net: (np.cross(np.gradient(net, axis=0), np.gradient(net, axis=1)) * (net - [0, 256, 256]))[..., 1:].sum() > 0
     assert 10 < sum(outward(p[0]) for p in patches) < len(patches) - 10
-    for net, _, _, _, odds in facing.turned(patches, Scan() if scanned else None):
-        assert outward(net) and odds > 2
+    for top_down in (None, True, False):                         # False: the last slice is the top of the scroll, and the first row too
+        for net, _, _, _, odds in facing.turned(patches, Scan() if scanned else None, top_down):
+            assert outward(net) and odds > 2 and (net[-1, 0, 0] > net[0, 0, 0]) == (top_down is not False)

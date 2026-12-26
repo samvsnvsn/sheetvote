@@ -3,6 +3,7 @@
   "volume": "20260319104112",
   "level": 2,
   "um": 9.604,
+  "top_down": true,
   "surface": "PHerc0009B/representations/predictions/surfaces/20260319104112-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "scan": "PHerc0009B/volumes/20260319104112-2.401um-0.3m-77keV-masked.zarr",
   "scan_level": 5
@@ -25,6 +26,7 @@
   "volume": "20250728140407",
   "level": 0,
   "um": 9.362,
+  "top_down": true,
   "surface": "PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0139/representations/predictions/lasagna/20260102150214-lasagna-20260419180421-L2/PHerc0139-20260102150214-lasagna-20260724_nx.ome.zarr",
@@ -60,6 +62,7 @@
   "volume": "20250521115057",
   "level": 0,
   "um": 8.64,
+  "top_down": true,
   "surface": "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr",
   "scan_level": 4
@@ -68,6 +71,7 @@
   "volume": "20250521125822",
   "level": 0,
   "um": 8.64,
+  "top_down": true,
   "surface": "PHerc0175B/representations/predictions/surfaces/20250521125822-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0175B/volumes/20250521125822-8.640um-1.2m-116keV-masked.zarr",
   "scan_level": 4
@@ -76,6 +80,7 @@
   "volume": "20250821151635",
   "level": 0,
   "um": 9.362,
+  "top_down": false,
   "surface": "PHerc0191/representations/predictions/surfaces/20250821151635-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0191/representations/predictions/lasagna/20250821151635-lasagna-20260419180421/PHerc0191_nx.ome.zarr",
@@ -90,6 +95,7 @@
   "volume": "20250821151803",
   "level": 0,
   "um": 9.362,
+  "top_down": true,
   "surface": "PHerc0211/representations/predictions/surfaces/20250821151803-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0211/representations/predictions/lasagna/20250821151803-lasagna-20260419180421/PHerc0211_nx.ome.zarr",
@@ -104,6 +110,7 @@
   "volume": "20250821151750",
   "level": 0,
   "um": 9.362,
+  "top_down": false,
   "surface": "PHerc0257/representations/predictions/surfaces/20250821151750-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0257/representations/predictions/lasagna/20250821151750-lasagna-20260419180421/PHerc0257_nx.ome.zarr",
@@ -118,6 +125,7 @@
   "volume": "20251110183117",
   "level": 0,
   "um": 8.64,
+  "top_down": false,
   "surface": "PHerc0268/representations/predictions/surfaces/20251110183117-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0268/representations/predictions/lasagna/20251110183117-lasagna-20260419180421/PHerc0268_nx.ome.zarr",
@@ -132,6 +140,7 @@
   "volume": "20250521133212",
   "level": 0,
   "um": 8.64,
+  "top_down": true,
   "surface": "PHerc0306B/representations/predictions/surfaces/20250521133212-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0306B/volumes/20250521133212-8.640um-1.2m-116keV-masked.zarr",
   "scan_level": 4
@@ -154,6 +163,7 @@
   "volume": "20250521140437",
   "level": 0,
   "um": 8.64,
+  "top_down": false,
   "surface": "PHerc0343/representations/predictions/surfaces/20250521140437-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0343/representations/predictions/lasagna/20250521140437-lasagna-20260419180421/PHerc0343_nx.ome.zarr",
@@ -168,6 +178,7 @@
   "volume": "20260304131111",
   "level": 2,
   "um": 8.86,
+  "top_down": true,
   "surface": "PHerc0343P/representations/predictions/surfaces/20260304131111-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "scan": "PHerc0343P/volumes/20260304131111-2.215um-0.4m-111keV-masked.zarr",
   "scan_level": 5
@@ -176,6 +187,7 @@
   "volume": "20250821151737",
   "level": 0,
   "um": 9.362,
+  "top_down": true,
   "surface": "PHerc0358/representations/predictions/surfaces/20250821151737-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0358/representations/predictions/lasagna/20250821151737-lasagna-20260419180421/PHerc0358_nx.ome.zarr",
@@ -190,6 +202,7 @@
   "volume": "20250521140913",
   "level": 0,
   "um": 8.64,
+  "top_down": true,
   "surface": "PHerc0483A/representations/predictions/surfaces/20250521140913-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0483A/volumes/20250521140913-8.640um-1.2m-116keV-masked.zarr",
   "scan_level": 4
@@ -198,6 +211,7 @@
   "volume": "20251124083638",
   "level": 0,
   "um": 8.64,
+  "top_down": false,
   "surface": "PHerc0483B/representations/predictions/surfaces/20251124083638-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0483B/volumes/20251124083638-8.640um-1.2m-116keV-masked.zarr",
   "scan_level": 4
@@ -222,6 +236,7 @@
   "volume": "20250526151718",
   "level": 2,
   "um": 8.86,
+  "top_down": true,
   "surface": "PHerc0500P2/representations/predictions/surfaces/20250526151718-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "scan": "PHerc0500P2/volumes/20250526151718-2.215um-0.4m-111keV-masked.zarr",
   "scan_level": 5
@@ -230,6 +245,7 @@
   "volume": "20250521135224",
   "level": 0,
   "um": 8.64,
+  "top_down": false,
   "surface": "PHerc0800/representations/predictions/surfaces/20250521135224-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0800/representations/predictions/lasagna/20250521135224-lasagna-20260419180421/PHerc0800_nx.ome.zarr",
@@ -244,6 +260,7 @@
   "volume": "20250821151723",
   "level": 0,
   "um": 9.362,
+  "top_down": false,
   "surface": "PHerc0813/representations/predictions/surfaces/20250821151723-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0813/representations/predictions/lasagna/20250821151723-lasagna-20260419180421/PHerc0813_nx.ome.zarr",
@@ -258,6 +275,7 @@
   "volume": "20260309142202",
   "level": 2,
   "um": 9.596,
+  "top_down": true,
   "surface": "PHerc0814/representations/predictions/surfaces/20260309142202-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "fields": [
    "PHerc0814/representations/predictions/lasagna/20260309142202-lasagna-20260419180421-L2/PHerc0814-20260309142202-lasagna-20260724_nx.ome.zarr",
@@ -272,6 +290,7 @@
   "volume": "20250821151701",
   "level": 0,
   "um": 9.362,
+  "top_down": true,
   "surface": "PHerc0826/representations/predictions/surfaces/20250821151701-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc0826/representations/predictions/lasagna/20250821151701-lasagna-20260419180421/PHerc0826_nx.ome.zarr",
@@ -286,6 +305,7 @@
   "volume": "20250821151531",
   "level": 0,
   "um": 9.366,
+  "top_down": true,
   "surface": "PHerc0841/representations/predictions/surfaces/20250821151531-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr",
   "scan_level": 4
@@ -302,6 +322,7 @@
   "volume": "20250804142305",
   "level": 0,
   "um": 9.362,
+  "top_down": false,
   "surface": "PHerc0846B/representations/predictions/surfaces/20250804142305-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "scan": "PHerc0846B/volumes/20250804142305-9.362um-1.2m-113keV-masked.zarr",
   "scan_level": 4
@@ -324,6 +345,7 @@
   "volume": "20250521120456",
   "level": 0,
   "um": 8.64,
+  "top_down": false,
   "surface": "PHerc1218/representations/predictions/surfaces/20250521120456-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc1218/representations/predictions/lasagna/20250521120456-lasagna-20260419180421/PHerc1218_nx.ome.zarr",
@@ -338,6 +360,7 @@
   "volume": "20260309130042",
   "level": 2,
   "um": 9.596,
+  "top_down": true,
   "surface": "PHerc1299/representations/predictions/surfaces/20260309130042-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "fields": [
    "PHerc1299/representations/predictions/lasagna/20260309130042-lasagna-20260419180421-L2/PHerc1299-20260309130042-lasagna-20260724_nx.ome.zarr",
@@ -352,6 +375,7 @@
   "volume": "20250521151220",
   "level": 0,
   "um": 8.64,
+  "top_down": true,
   "surface": "PHerc1447/representations/predictions/surfaces/20250521151220-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc1447/representations/predictions/lasagna/20250521151220-lasagna-20260419180421/PHerc1447_nx.ome.zarr",
@@ -380,6 +404,7 @@
   "volume": "20250821151648",
   "level": 0,
   "um": 9.362,
+  "top_down": true,
   "surface": "PHerc1545/representations/predictions/surfaces/20250821151648-surface-20260413222639-surface-m7-L0-th0.2.zarr",
   "fields": [
    "PHerc1545/representations/predictions/lasagna/20250821151648-lasagna-20260419180421/PHerc1545_nx.ome.zarr",
@@ -402,6 +427,7 @@
   "volume": "20260323091048",
   "level": 2,
   "um": 9.596,
+  "top_down": false,
   "surface": "PHercMANB/representations/predictions/surfaces/20260323091048-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "fields": [
    "PHercMANB/representations/predictions/lasagna/20260323091048-lasagna-20260419180421-L2/PHercMANB-20260323091048-las-sd2-cd59c370_nx.ome.zarr",
@@ -424,6 +450,7 @@
   "volume": "20260411134726",
   "level": 2,
   "um": 9.6,
+  "top_down": false,
   "surface": "PHercParis4/representations/predictions/surfaces/20260411134726-surface-20260413222639-surface-m7-L2-th0.2.zarr",
   "fields": [
    "PHercParis4/representations/predictions/lasagna/20260411134726-lasagna-20260419180421-L2/PHercParis4-20260411134726-las-sd2-5b17ff6c_nx.ome.zarr",
