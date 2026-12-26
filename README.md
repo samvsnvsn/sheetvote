@@ -36,6 +36,8 @@ sheetvote spiral PHerc1447 --z 13000 14500 --out spiral/PHerc1447
 | the ink model finds the text there (average precision) | text in shreds | **0.73 and 0.70** |
 | ... on the mesh traced by hand, same pixels | | 0.74 and 0.69 |
 
+*On one winding: within 0.45 windings and 6 voxels (52 µm) of it, villa's own measure. [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) are patches that somebody else traced on the same scan.*
+
 ![The windings of both fits in one slice](docs/fit_1447.jpg)
 
 *The middle slice of the window, where the most ATLAS-15k patches cross it. Blue: the windings of the fit. Dots: those patches, green on the winding of their patch, orange on another one.*

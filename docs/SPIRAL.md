@@ -127,7 +127,7 @@ Differences over the windows that both have, with the 95 % interval when whole m
 
 ### PHerc. 800, z 11000 to 12500
 
-Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit.
+Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit, by villa's own measure: within 0.45 windings and 6 voxels (52 µm) of it.
 
 | input | patches | on one winding |
 |---|---|---|
@@ -137,7 +137,7 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 
 ### PHerc. 1447, z 13000 to 14500
 
-Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit.
+Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit, by villa's own measure: within 0.45 windings and 6 voxels (52 µm) of it.
 
 | input | patches | on one winding |
 |---|---|---|
