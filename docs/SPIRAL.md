@@ -288,7 +288,7 @@ writes a complete dataset for villa's `fit_spiral.py` and prints the two command
 
 3. **The count**: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts gives every track its winding, called by `link_windings.py` of [OneSheet](https://github.com/praysimanjuntak/onesheet).
 4. **The cut** ([spiral.py](../sheetvote/spiral.py)): where the count changes on a patch, the patch is cut.
-5. **The links**: `link_windings.py` once more, on the pieces. It leaves out those that do not agree with the count and tells the fitter how many windings lie between the others.
+5. **The links**: `link_windings.py` once more, on the pieces. It finds those that agree with the count and tells the fitter how many windings lie between them. The other pieces stay in the fit without a winding.
 6. The team's sheet normals for the window, the middle line that [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) published for the 13 prize scrolls (your own with `--middle`), and settings that suit the window.
 
 It needs [uv](https://docs.astral.sh/uv), a scroll with a masked scan and sheet normals in the same voxels, and memory for the count: about 20 GB for 1,500 slices. A window of 400 slices of PHerc. 358 took 16 minutes on 12 cores, 1,500 slices of PHerc. 1447 took 77, of which 50 are the count. The files of the [data set](DATASET.md) go into a fit without any of this, since every patch is a tifxyz folder: unzip them into `verified_patches/`.

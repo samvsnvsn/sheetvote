@@ -147,7 +147,8 @@ def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=
                 if np.nanmax(z) >= low and np.nanmin(z) < high:
                     name = f"{Path(file).stem}_{k:05d}"
                     tifxyz.write_tifxyz(whole / "patches", name, tifxyz.tifxyz_files(net, spacing=tifxyz.SPACING, um=scroll.um, uuid=name))
-    tracks(scroll, low, high, whole, jobs)
+    if not (whole / "tracks.dbm.vctracks/metadata.json").exists():      # a run that was stopped in the count goes on from here
+        tracks(scroll, low, high, whole, jobs)
     sense = {True: ["--sense", "-1"], False: ["--sense", "1"], None: []}[scroll.top_down]
     link = lambda folder: subprocess.run(["uv", "run", "--python", "3.13", LINK, folder, *sense], check=True)
     link(whole)                                                  # counts the windings
@@ -156,8 +157,9 @@ def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=
     link(pieces)
     copy_normals(scroll, low, high, data / "lasagna_inputs")
     shutil.copy(whole / "axis.json", data / "umbilicus.json")
-    for name, target in (("verified_patches", "patches"), ("drawn_control_points.json", "drawn_control_points.json")):
-        (data / name).symlink_to((pieces / "linked" / target).resolve())
+    # all pieces stay in the fit; the points say how many windings lie between those that agree with the count
+    for name, target in (("verified_patches", pieces / "patches"), ("drawn_control_points.json", pieces / "linked/drawn_control_points.json")):
+        (data / name).symlink_to(target.resolve())
     clockwise = int(np.load(whole / "windings/wind.npz")["sense"]) == 1
     (data / "spiral-scroll.json").write_text(json.dumps(dict(
         schema_version=1, name=scroll.name, voxel_size_um=scroll.um, spiral_outward_sense="CW" if clockwise else "ACW", normal_zarr_group=str(scroll.fields_level),
