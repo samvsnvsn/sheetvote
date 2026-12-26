@@ -103,7 +103,7 @@ for f in x.tif y.tif z.tif meta.json; do
   curl -sfL --create-dirs -o trace/$f https://huggingface.co/buckets/scrollprize/datasets/resolve/spiral/PHercParis4/unverified_patches/$T/$f
 done
 sheetvote clean PHercParis4 trace --level 2 --out cleaned
-# trace: 0.86 cm2, 0.70 cm2 confirmed in 3 pieces
+# trace: 0.86 cm2, 0.67 cm2 confirmed in 2 pieces      (0.66 to 0.70 with other --jobs)
 ```
 
 `--level 2`: this trace is in the voxels of level 2 of the scan. Traces in full-scan voxels need no `--level`.
