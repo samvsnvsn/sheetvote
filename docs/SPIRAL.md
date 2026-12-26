@@ -163,6 +163,10 @@ Added on 26 December 2026, 08:43 UTC. Known by then: in the first window everyth
 - **UL**: those patches and ours together, all cut, then linked.
 - The second judge, spiralfiteval, scores the surfaces of every fit from now on. That was decided when it had judged V and SOCL in the first window.
 
+Added on 26 December 2026, 09:54 UTC. Known by then, besides the scores above: SOK in the first window (67.2 %, so SOCRK goes on), SOCL at z 13400 (81.3 %), and on PHerc. 800 **OL**, OneSheet's patches (68.4 %). Not known: our patches on any prize scroll, and any fit of the two scrolls named here:
+
+- **PHerc. 813 and PHerc. 826, z 6000 to 7500**, as far as the time allows: **A**, **OL** and **SOCRK** as on PHerc. 800, judged by the ATLAS-15k patches there.
+
 ## Make such an input yourself
 
 ```bash
