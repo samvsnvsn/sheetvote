@@ -21,6 +21,7 @@ sheetvote traces every place about five times from random starts. The tracings v
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
 - **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
 - **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
+- **Feed a spiral fit**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any prize scroll: patches several deep, surface tracks, counted windings, normals ([docs/SPIRAL.md](docs/SPIRAL.md)).
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
 
 ## How much better
@@ -118,6 +119,9 @@ sheetvote export atlas/PHerc1447/*_s2.npz --out PHerc1447.zip --least 1
 # your own scan: any surface prediction as Zarr, with or without sheet normals
 sheetvote atlas MyScroll --surface https://.../surface.zarr/0 --um 9.4 --out atlas/MyScroll
 
+# input for a spiral fit, here a scroll that has no published surface tracks
+sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447
+
 # measure
 sheetvote judge atlas/PHercParis4/*_s2.npz --fibres eval_fibers
 
@@ -140,7 +144,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 ## What it cannot do
 
 - It works on the surface prediction. Where two sheets are glued together in the prediction over centimetres, all tracings make the same mistake and agree on it.
-- It gives patches, not a scroll. It does not say which turn a patch belongs to; the patches are meant as input for fitting and for people.
+- It gives patches, not a scroll. `sheetvote spiral` numbers the windings of a window, but these numbers hold between neighbours, not from the middle of the scroll outwards.
 - Confirmed means *several tracings agree*, not *a human has checked*. The error that is left is in the tables.
 - It cuts good papyrus too: with GrowPatch traces of PHerc. 332 nearly half of the area does not pass.
 

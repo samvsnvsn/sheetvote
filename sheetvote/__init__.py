@@ -1,3 +1,3 @@
 """Papyrus sheets by vote: trace many times, keep what the tracings agree on."""
 
-__version__ = "1.2.1"
+__version__ = "1.3.0"

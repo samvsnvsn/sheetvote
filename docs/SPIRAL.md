@@ -45,3 +45,28 @@ Added on 26 December 2026, 04:56 UTC, with the same scores known:
 Added on 26 December 2026, 05:24 UTC, before any fit of this scroll. Known by then, besides the scores above: **A** on PHerc. 800 (32.0 %):
 
 - **PHerc. 1447, z 5500 to 7000**: a scroll of the prize without anything ready made. The team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/) have surface tracks for nine of the 13 prize scrolls, and none for PHerc. 1203, 1218, 1447 and 1545. Without tracks there is no count of the windings. So here the tracks are drawn by us too, from the published surface prediction: the middle line of every sheet in every eighth slice, and in every sixteenth plane along x and y. The window is the 1,500 slices below the reserved third with the most ATLAS-15k area: 363 patches, 61 cm². Fits: **A**, and **SOCL** or **SOCR**, whichever does better in the first window of Paris 4.
+
+## Make such an input yourself
+
+```bash
+sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447
+```
+
+writes a complete dataset for villa's `fit_spiral.py` and prints the two commands that pack the normals and start the fit. Everything comes from public files; nobody has to look at a patch, and until the fit itself no graphics card is needed. What happens:
+
+1. **Patches**, several deep: `sheetvote atlas --overlap` for the window.
+2. **Tracks** ([tracks.py](../sheetvote/tracks.py)): the middle line of every sheet of the surface prediction, in every eighth slice and in every sixteenth plane along x and y. The store has the format of the team's tracks, so other tools take it too; `sheetvote tracks` makes it alone. For a scroll without published tracks (PHerc. 1203, 1218, 1447 and 1545 among the prize scrolls) this is what makes a count possible. They serve as well as the team's: with each of the two, lattice-unroll counted the windings of Paris 4, z 9900 to 10900, and we held the numbers against what people drew there.
+
+   | tracks | arcs along a sheet | fibres up the scroll | marks that count windings |
+   |---|---|---|---|
+   | the team's | 98.0 % right (90 % near a track) | 69.0 % (69 %) | 88.7 % (87 %) |
+   | ours | 99.2 % (96 %) | 72.5 % (70 %) | 82.8 % (95 %) |
+
+3. **The count**: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts gives every track its winding, called by `link_windings.py` of [OneSheet](https://github.com/praysimanjuntak/onesheet).
+4. **The cut** ([spiral.py](../sheetvote/spiral.py)): where the count changes on a patch, the patch is cut.
+5. **The links**: `link_windings.py` once more, on the pieces. It leaves out those that do not agree with the count and tells the fitter how many windings lie between the others.
+6. The team's sheet normals for the window, the middle line that [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) published for the 13 prize scrolls (your own with `--middle`), and settings that suit the window.
+
+It needs [uv](https://docs.astral.sh/uv), a scroll with a masked scan and sheet normals in the same voxels, and memory for the count: about 20 GB for 1,500 slices. A window of 400 slices of PHerc. 358 took 16 minutes on 12 cores. The files of the [data set](DATASET.md) go into a fit without any of this, since every patch is a tifxyz folder: unzip them into `verified_patches/`.
+
+The winding numbers hold between neighbours, not from the middle of the scroll outwards. We held those of our cut patches on Paris 4 (z 9900 to 10900) against what people drew there: 99 % of the points on their arcs along a sheet and 93 % of their marks that count windings lie on a patch with the right number, as far as they lie on one at all (79 and 74 %). But two counts of the same slices of PHerc. 800, one on the team's tracks and one on ours, drift apart by up to seven windings from one side of the scroll to the other.

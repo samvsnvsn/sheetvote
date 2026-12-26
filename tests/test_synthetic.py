@@ -2,10 +2,12 @@
 
 A tracer that walks through the glued spot may come out on the wrong sheet.  Votes must find exactly those places.
 """
+import json
+
 import numpy as np
 import pytest
 
-from sheetvote import atlas, clean, cut, facing, surface, tifxyz, tracer
+from sheetvote import atlas, clean, cut, facing, spiral, surface, tifxyz, tracer, tracks
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -208,3 +210,52 @@ def test_every_patch_shows_the_written_side(scanned):
     for top_down in (None, True, False):                         # False: the last slice is the top of the scroll, and the first row too
         for net, _, _, _, odds in facing.turned(patches, Scan() if scanned else None, top_down):
             assert outward(net) and odds > 2 and (net[-1, 0, 0] > net[0, 0, 0]) == (top_down is not False)
+
+
+def test_tracks_run_along_the_sheets(tmp_path, scroll, monkeypatch):
+    class Volume:
+        chunk = 64
+
+        def __init__(self, *_):
+            self.stored = list
+
+    monkeypatch.setattr(tracks, "Volume", Volume)
+    monkeypatch.setattr(tracks, "load_surface", lambda *_: scroll)
+    store = tracks.tracks(Scroll("made-up", "", 0, 9.6, ""), 100, 500, str(tmp_path), jobs=2)
+    points = np.fromfile(f"{store}/coordinates.i32", "<i4").reshape(-1, 3)
+    ends, family = np.fromfile(f"{store}/offsets.i64", "<i8"), np.fromfile(f"{store}/family_codes.i8", "i1")
+    assert ends[-1] == len(points) and np.diff(ends).min() >= tracks.SHORTEST and points[:, 0].min() >= 100 and points[:, 0].max() < 500
+    number = sheet_number(points.astype(float))
+    across = np.repeat([np.ptp(points[a:b, 1]) > 0 for a, b in zip(ends, ends[1:])], np.diff(ends))   # planes along y run along these sheets
+    free = across & (np.abs(points[:, [0, 2]] - 320).max(1) > 110)   # away from the glued spot
+    assert np.mean(np.abs(number - np.rint(number))[free] * SPACING < 3) > 0.99
+    for lines in (0, 1):                                         # within slices, and upright
+        on = np.repeat(family == lines, np.diff(ends))
+        assert set(np.rint(number[on & free]).astype(int)) >= set(range(11))
+    whole = [np.ptp(points[a:b, 2]) for a, b, f in zip(ends, ends[1:], family) if f == 0]
+    assert np.median(whole) > 500                                # a line runs through the whole slice
+
+
+def test_patches_are_cut_where_the_count_changes(tmp_path):
+    """A spiral sheet with 40 voxels between the windings.  One patch stays on its winding, across the place where the angle
+    starts again; the other one climbs to the next winding half way."""
+    place = lambda z, turn, winding: np.stack([z, 1000 + (400 + 40 * (winding + turn)) * np.sin(2 * np.pi * turn), 1000 + (400 + 40 * (winding + turn)) * np.cos(2 * np.pi * turn)], -1)
+    z, turn, winding = np.meshgrid(np.arange(0, 600, 8.0), np.arange(-0.5, 0.5, 0.001), np.arange(8), indexing="ij")
+    (tmp_path / "whole/windings").mkdir(parents=True)
+    np.savez(tmp_path / "whole/windings/band_0_600.npz", zyx=place(z, turn, winding).reshape(-1, 3))
+    np.savez(tmp_path / "whole/windings/wind.npz", wind=winding.ravel().astype(int), sense=1)
+    (tmp_path / "whole/axis.json").write_text(json.dumps({"control_points": [dict(x=1000, y=1000, z=0)]}))
+    z, turn = np.meshgrid(np.arange(20, 580, 20.0), 0.45 + np.arange(40) * 0.006, indexing="ij")
+    good, bad = place(z, turn, 3.0), place(z, turn, 3 + (turn > 0.56))
+    for name, net in (("good", good), ("bad", bad)):
+        tifxyz.write_tifxyz(tmp_path / "whole/patches", name, tifxyz.tifxyz_files(net, spacing=20, um=9.6))
+    spiral.cut_by_count(tmp_path / "whole", tmp_path / "pieces", 9.6, 2)
+    found = {}
+    for folder in (tmp_path / "pieces/patches").iterdir():
+        net, _ = tifxyz.read_tifxyz(folder)
+        found.setdefault(folder.name[:-3], []).append(net[np.isfinite(net[..., 0])])
+    assert len(found["good"]) == 1 and len(found["good"][0]) == good[..., 0].size
+    assert len(found["bad"]) == 2
+    for piece in found["bad"]:
+        turns = np.arctan2(piece[:, 1] - 1000, piece[:, 2] - 1000) / 2 / np.pi % 1
+        assert np.ptp(np.rint((np.hypot(*(piece[:, 1:] - 1000).T) - 400) / 40 - turns)) == 0

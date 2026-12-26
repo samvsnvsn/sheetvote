@@ -1,4 +1,4 @@
-"""sheetvote atlas | clean | export | judge | scrolls"""
+"""sheetvote atlas | clean | export | judge | tracks | spiral | scrolls"""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +28,11 @@ def _source(parser):
     parser.add_argument("--fields", nargs=3, metavar=("NX", "NY", "GRAD_MAG"), help="sheet normals for --surface; without them only the votes decide")
     parser.add_argument("--tracings", type=float, default=5, help="tracings wanted on every place (5)")
     parser.add_argument("--jobs", type=int, default=usable_cores())
+
+
+def _window(parser):
+    parser.add_argument("--z", nargs=2, type=int, required=True, metavar=("LOW", "HIGH"), help="slices of the window, for example 5500 7000")
+    parser.add_argument("--out", required=True)
 
 
 def main(argv=None):
@@ -63,6 +68,16 @@ def main(argv=None):
     p.add_argument("--um", type=float, default=9.6, help="for folders: voxel size at that level (9.6)")
     p.add_argument("--jobs", type=int, default=usable_cores())
 
+    p = commands.add_parser("tracks", help="surface tracks of a window of a scroll, for a winding count or a spiral fit")
+    _source(p)
+    _window(p)
+
+    p = commands.add_parser("spiral", help="a window of a scroll as a dataset for villa's spiral fitter: patches with counted windings, sheet normals, middle line")
+    _source(p)
+    _window(p)
+    p.add_argument("--middle", help="middle line of the scroll (umbilicus.json in voxels of the scan), if none is published")
+    p.add_argument("--rows", type=int, default=16, help="height of the parts that are traced at once, in chunks; less needs less memory")
+
     commands.add_parser("scrolls", help="scrolls with public surface predictions")
     args = parser.parse_args(argv)
     os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -91,6 +106,12 @@ def main(argv=None):
         if not (args.fibres or args.sheets):
             parser.error("judge needs --fibres or --sheets")
         report(args.patches, args.fibres, args.sheets, args.level, args.um, args.jobs)
+    elif args.command == "tracks":
+        from .tracks import tracks
+        print(tracks(_scroll(args), *args.z, args.out, args.jobs))
+    elif args.command == "spiral":
+        from .spiral import dataset
+        dataset(_scroll(args), *args.z, args.out, middle=args.middle, rows=args.rows, tracings=args.tracings, jobs=args.jobs)
 
 
 def export(files, out, least=0.0):

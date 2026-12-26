@@ -166,9 +166,14 @@ Since version 0.20 OneSheet makes patches for these scrolls too: it grows them f
 | OneSheet, grown and checked | 3,419 | 329 cm² | 34 % | 0.32 cm² | 1.9 % |
 | **sheetvote, strictness 2** | 3,231 | 613 cm² | 52 % | 0.73 cm² | 3.0 % |
 | sheetvote, strictness 3 | 2,556 | 434 cm² | 43 % | 0.60 cm² | 2.0 % |
+| PHerc. 813, z 6,000 to 7,500 | | | | | |
+| OneSheet, grown | 4,000 | 237 cm² | 39 % | 0.35 cm² | 7.4 % |
+| OneSheet, grown and checked | 3,294 | 202 cm² | 35 % | 0.34 cm² | 6.2 % |
+| **sheetvote, strictness 2** | 988 | 170 cm² | 31 % | 0.48 cm² | 3.9 % |
+| sheetvote, strictness 3 | 708 | 118 cm² | 25 % | 0.40 cm² | 2.9 % |
 <!-- grown:end -->
 
-At a similar rate of mistakes ours are larger and cover more of the papyrus. The two are made for different things, though: OneSheet's patches lie three or four deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own: [SPIRAL.md](SPIRAL.md).
+Ours are larger, and at the same rate of mistakes they cover more of the papyrus. In PHerc. 813 they cover less than OneSheet's, with about half the mistakes. The two are made for different things, though: OneSheet's patches lie three or four deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own: [SPIRAL.md](SPIRAL.md).
 
 ## Can one read on the patches?
 
