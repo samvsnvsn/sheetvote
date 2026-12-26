@@ -19,7 +19,7 @@ In short:
 
 ## A window of a prize scroll, unrolled without hand work
 
-The team unrolls whole scrolls with a spiral fit. It wants patches that people have checked, and only Paris 4 has many of those. This command makes the whole input for villa's `fit_spiral.py` from public files, and nobody looks at a patch. It prints the two villa commands that do the fit:
+The team unrolls whole scrolls with a spiral fit. It wants patches that people have checked, and only Paris 4 has many of those. This command makes the whole input for villa's `fit_spiral.py` from public files, and nobody looks at a patch. It prints the two villa commands that do the fit, and the one that turns the result into flat windings:
 
 ```bash
 sheetvote spiral PHerc1447 --z 13000 14500 --out spiral/PHerc1447
@@ -108,7 +108,7 @@ Other scrolls, larger distances, a control, and what the judges themselves get w
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
 - **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
 - **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
-- **Feed a spiral fit**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any prize scroll: patches several deep, surface tracks, counted windings, normals ([docs/SPIRAL.md](docs/SPIRAL.md)).
+- **Unroll a window**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any prize scroll: patches several deep, surface tracks, counted windings, normals. After the fit `sheetvote windings` makes one flat surface of every winding, ready for an ink model ([docs/SPIRAL.md](docs/SPIRAL.md)).
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as above.
 
 ## The data
@@ -183,6 +183,9 @@ sheetvote atlas MyScroll --surface https://.../surface.zarr/0 --um 9.4 --out atl
 # input for a spiral fit, here a scroll that has no published surface tracks
 sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447
 
+# and after the fit: one flat surface for every winding, for an ink model
+sheetvote windings PHerc1447 spiral/PHerc1447/fit/meshes/fitted --spiral spiral/PHerc1447 --out spiral/PHerc1447/windings
+
 # measure
 sheetvote judge atlas/PHercParis4/*_s2.npz --fibres eval_fibers
 
@@ -226,8 +229,9 @@ Sheet switches get a lot of attention at the moment. These tools do something el
 
 - Surface predictions, scans, Lasagna fields, spiral datasets, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0). The scans: G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker, W. B. Seales, *Vesuvius Challenge - CT Scans of Herculaneum Papyri*, Vesuvius Challenge.
 - The count of the windings: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (MIT); the links between patches: `link_windings.py` of OneSheet; middle lines of the prize scrolls: [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) (MIT). `sheetvote spiral` fetches these at fixed versions.
+- The formula that puts the density map right: [sheetstack](https://github.com/brilliantnodes/sheetstack) by Brilliant Nodes (Apache 2.0).
 - Slip detectors: [OneSheet](https://github.com/praysimanjuntak/onesheet) by Pray Apostel, MIT; two functions are included unchanged with their licence.
-- The independent judges: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) by AndreasHad04 (CC BY-NC 4.0) and [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) by Qualzz20 (MIT).
+- The independent judges: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) (CC BY-NC 4.0) and [KOLLEMA](https://github.com/AndreasHad04/kollema) (MIT) by AndreasHad04, [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) and [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) by Qualzz20 (MIT).
 - Ink model and labels of the reading test: [argus-v3](https://huggingface.co/ruiconte/argus-v3) by ruiconte (MIT) and [the labels of PHerc. 1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces) by YoussefMoNader (CC BY-NC 4.0).
 - GrowPatch / VC3D and vc_tomography: [ScrollPrize/villa](https://github.com/ScrollPrize/villa).
 

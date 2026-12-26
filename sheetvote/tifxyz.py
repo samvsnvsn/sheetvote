@@ -13,13 +13,18 @@ from scipy.ndimage import map_coordinates
 SPACING = 20                                                     # voxels between the vertices of a saved patch
 
 
-def resample(net, step):
-    """A net on another spacing: ``step`` = new spacing / old spacing.  Quads with a missing corner stay missing."""
+def sample(net, rows, columns):
+    """The net at these rows and columns, which need not be whole numbers.  Quads with a missing corner stay missing."""
     ok = np.isfinite(net[..., 0])
-    u = np.meshgrid(np.arange(0, net.shape[0] - 1 + 1e-6, step), np.arange(0, net.shape[1] - 1 + 1e-6, step), indexing="ij")
-    whole = map_coordinates(ok.astype("f4"), u, order=1) > 0.99
+    u = np.meshgrid(rows, columns, indexing="ij")
+    there = map_coordinates(ok.astype("f8"), u, order=1)[..., None]
     out = np.stack([map_coordinates(np.where(ok, net[..., k], 0), u, order=1) for k in range(3)], -1)
-    return np.where(whole[..., None], out, np.nan)
+    return np.where(there > 0.99, out / np.maximum(there, 0.99), np.nan)      # a missing corner of hardly any weight must not pull towards 0
+
+
+def resample(net, step):
+    """A net on another spacing: ``step`` = new spacing / old spacing."""
+    return sample(net, *(np.arange(0, n - 1 + 1e-6, step) for n in net.shape[:2]))
 
 
 def read_tifxyz(folder):

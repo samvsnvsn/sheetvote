@@ -12,7 +12,7 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 19:46 UTC. The fits go on, and the tables grow with them.
+Written on 26 December 2026, 21:12 UTC. The fits go on, and the tables grow with them.
 
 **On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 75 %.** For that number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %. Two more judges, KOLLEMA's numbered sheets and ATLAS-30K, say the same (tables below).
 
@@ -135,6 +135,7 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **SOCRV**: SOCRX, but nothing is told across a place with room for one more winding |  |  | 4.1 % / 87 % / 8.7 |
 | **CM4**: what `sheetvote spiral` writes, version 1.4.0 | 6.3 % / 81 % / 8.8 |  |  |
 | **CM5**: CM4, windings told as in SOCRW | 5.7 % / 86 % / 10.5 |  |  |
+| **CM6**: CM4, windings told as in SOCRV | 3.8 % / 82 % / 8.8 |  |  |
 | **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 8.2 % / 84 % / 10.9 | 0.0 % / 100 % / 9.2 | 2.9 % / 95 % / 8.8 |
@@ -150,6 +151,8 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 |---|---|---|---|---|---|
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  | **88.5 %** | 8,186 |
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 32.0 % | 74.8 % | **85.4 %** | 19,137 |
+
+Ours is ahead of OneSheet's in PHerc. 800 by 10.6 points (95 % interval 8.0 to 13.8). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
 
 Other inputs in these windows:
 
@@ -167,6 +170,17 @@ Other inputs in these windows:
 |---|---|---|---|---|---|---|
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  | **96 / 94 / 97** | 42 |  | **94** |
 | PHerc. 800, z 11000 | 55 / 42 / 73 | 86 / 84 / 93 | **94 / 93 / 92** | 22 | 68 | **79** |
+
+### The density map, as it is and put right
+
+The fitter learns from the team's Lasagna map how close the sheets lie. That map shows more windings than there are: [sheetstack](https://github.com/brilliantnodes/sheetstack) by Brilliant Nodes measured 1.09 to 1.62 for each real one in 17 scrolls and published a formula that puts it right. We tried it before using it. *Windings between sheets that touch*: median over KOLLEMA's pairs, 1.0 would be right.
+
+| window | input | map | ATLAS-15k | ATLAS-30K | KOLLEMA | windings between sheets that touch |
+|---|---|---|---|---|---|---|
+| PHerc. 800, z 11000 | no patches | as published | 32.0 % | 22 % | 55 / 42 / 73 | 1.28 |
+| PHerc. 800, z 11000 | no patches | put right | 33.5 % | 26 % | 59 / 45 / 87 | 1.07 |
+| PHerc. 800, z 11000 | ours | as published | 85.4 % | 79 % | 94 / 93 / 92 | 0.86 |
+| PHerc. 800, z 11000 | ours | put right | 85.4 % | 80 % | 94 / 93 / 92 | 0.86 |
 <!-- /results -->
 
 ### The patches themselves, by 645 fibres
@@ -214,7 +228,7 @@ What would be fitted, and what a result must look like to count, was written dow
 sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447
 ```
 
-writes a complete dataset for villa's `fit_spiral.py` and prints the two commands that pack the normals and start the fit. Everything comes from public files; nobody has to look at a patch, and until the fit itself no graphics card is needed. What happens:
+writes a complete dataset for villa's `fit_spiral.py` and prints the commands that come after it: pack the normals, start the fit, make the flat windings. Everything comes from public files; nobody has to look at a patch, and until the fit itself no graphics card is needed. What happens:
 
 1. **Patches**, several deep: `sheetvote atlas --overlap` for the window.
 2. **Tracks** ([tracks.py](../sheetvote/tracks.py)): the middle line of every sheet of the surface prediction, in every eighth slice and in every sixteenth plane along x and y. The store has the format of the team's tracks, so other tools take it too; `sheetvote tracks` makes it alone. For a scroll without published tracks (PHerc. 1203, 1218, 1447 and 1545 among the prize scrolls) this is what makes a count possible. They serve as well as the team's: with each of the two, lattice-unroll counted the windings of Paris 4, z 9900 to 10900, and we held the numbers against what people drew there.
@@ -227,7 +241,15 @@ writes a complete dataset for villa's `fit_spiral.py` and prints the two command
 3. **The count**: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts gives every track its winding, called by `link_windings.py` of [OneSheet](https://github.com/praysimanjuntak/onesheet).
 4. **The cut** ([spiral.py](../sheetvote/spiral.py)): where the count changes on a patch, the patch is cut.
 5. **The links** ([links.py](../sheetvote/links.py)): `link_windings.py` once more, on the pieces, finds those that agree with the count. Then 30,000 rays go outwards from the middle line, and the fitter is told how many windings lie between the pieces that a ray meets, but not across a place where the count contradicts itself, which is where the next sheet outwards carries the same number again. The pieces that do not agree with the count stay in the fit without a winding.
-6. The team's sheet normals for the window, the middle line that [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) published for the 13 prize scrolls (your own with `--middle`), and settings that suit the window.
+6. The team's sheet normals for the window and their density map. That map says how many windings one crosses on the way outwards, and it shows 1.1 to 1.6 for each one there is; it is put right with the formula that [sheetstack](https://github.com/brilliantnodes/sheetstack) found ([what this changes](#the-density-map-as-it-is-and-put-right)). Then the middle line that [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) published for the 13 prize scrolls (your own with `--middle`), and settings that suit the window.
+
+After the fit
+
+```bash
+sheetvote windings PHerc1447 spiral/PHerc1447/fit/meshes/fitted --spiral spiral/PHerc1447 --out spiral/PHerc1447/windings
+```
+
+makes one flat surface of every winding ([windings.py](../sheetvote/windings.py)), a tifxyz folder that an ink model can read. It takes a minute and no graphics card. The fitter spaces its vertices evenly in its round model; in the pressed scroll they lie 25 to 30 voxels apart, unevenly, so letters come out narrow. Here they are 20 apart everywhere. The windings of the fitter also run on where the papyrus has ended; these stop with the masked scan. The first row is the top of the scroll and the normal points away from the writing, as in the published sheets. `support.tif` marks where a patch lies on the winding: there the sheet is confirmed, elsewhere the surface is the fitter's guess. `windings.csv` lists area and support. `--add` shifts the numbers, so that windows on top of each other can share them ([bench/join_windows.py](../bench/join_windows.py)).
 
 It needs [uv](https://docs.astral.sh/uv), a scroll with a masked scan and sheet normals in the same voxels, and memory for the count: 8 GB for 400 slices of PHerc. 358, 25 to 30 GB for 1,500 of PHerc. 1447. If it stops half way, start the same command again: it goes on from what is there. A window of 400 slices of PHerc. 358 took 16 minutes on 12 cores, 1,500 slices of PHerc. 1447 took 77, of which 50 are the count. The files of the [data set](DATASET.md) go into a fit without any of this, since every patch is a tifxyz folder: unzip them into `verified_patches/`.
 

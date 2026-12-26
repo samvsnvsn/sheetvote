@@ -115,6 +115,10 @@ Added on 26 December 2026, 19:46 UTC:
 - **The old rule stays.** Over the two windows together the strict rule (SOCRW, CM5) reaches 64.3 %, the milder one (SOCRV, CM6) 65.0 and the old one (SOCRX, CM4) 65.0. By arcs and fibres alone: 1.8 points less than the old rule in both windows for the strict one, 0.1 more and 0.6 less for the milder one. The marks had promised much more. They judge what is told, and there both new rules are right: at z 9900 with the count of the command, 98.5 and 91.8 % of the marked pairs that are still told are right, against 89.4 %. But the rays reach over 5 and 25 windings instead of 38 (median), and the fit seems to need the far ones.
 - So the other windows of the prize scrolls run as version 1.4.0 writes them, with the density map as it is or corrected, whichever the test on PHerc. 800 decides.
 
+Added on 26 December 2026, 21:07 UTC:
+
+- **The density map is put right from now on.** PHerc. 800 without patches, map as published and corrected: 32.0 and 33.5 % of the ATLAS-15k area on one winding (+1.5 points, -2.0 to +4.1), 22 and 26 % of ATLAS-30K, right pairs of KOLLEMA 55, 42, 73 % and 59, 45, 87 %. Sheets that touch lie 1.28 windings apart in the first fit and 1.07 in the second (median). With our patches (SOCRX): 85.4 and 85.4 % (+0.0 points, -0.3 to +0.3), 79 and 80 %, 94, 93, 92 % and 94, 93, 92 %; touching sheets 0.86 and 0.86 windings apart. So the fit with patches does not get worse, and as planned the command corrects the map from version 1.5.0 on, and the other windows of the prize scrolls run with the corrected map. PHerc. 1447, z 13000, is to be run again with it, and so are SOX and OneSheet's 20,000 patches on PHerc. 800, so that every table compares fits with the same map.
+
 ## All differences
 
 <!-- differences -->

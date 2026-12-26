@@ -60,7 +60,8 @@ class Volume:
         self.shape = np.array(meta["shape"])
         self.chunk = int(chunks[0])
         self.separator = meta.get("dimension_separator", ".")
-        self._decode = get_codec(meta["compressor"]).decode if meta["compressor"] else bytes
+        codec = get_codec(meta["compressor"]) if meta["compressor"] else None
+        self._decode, self.encode = (codec.decode, codec.encode) if codec else (bytes, bytes)
 
     def _get(self, name: str) -> bytes | None:
         if not self.local:

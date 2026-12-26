@@ -55,8 +55,17 @@ def reach(scroll, middle, low, high):
     return polar(middle, place)[1].max()
 
 
+def real_density(um):
+    """What to read for each value of the team's density map.  It shows 1.1 to 1.6 windings for each one there is, too many above all
+    where the sheets lie close together.  sheetstack of Brilliant Nodes (Apache 2.0) found that, and this formula is theirs."""
+    shown = np.arange(256) / 1000                                # windings a voxel
+    real = np.rint(1000 * shown / (1.08 ** 4 + (94 / um * shown) ** 4) ** 0.25)
+    return np.where(shown > 0, np.maximum(real, 1), 0).astype("u1")      # 0 says that nothing is known
+
+
 def copy_normals(scroll, low, high, folder):
-    """The part of the team's Lasagna fields that belongs to the window, under the names the fitter looks for."""
+    """The part of the team's Lasagna fields that belongs to the window, under the names the fitter looks for; the density put right."""
+    real = real_density(scroll.um)
     for root, name in zip(scroll.fields, ("nx", "ny", "grad_mag")):
         volume = Volume(root, scroll.fields_level)
         step = volume.chunk << scroll.fields_level - scroll.level
@@ -65,7 +74,10 @@ def copy_normals(scroll, low, high, folder):
 
         def copy(key):
             (target / key).parent.mkdir(parents=True, exist_ok=True)
-            (target / key).write_bytes(volume._get(key))
+            data = volume._get(key)
+            if name == "grad_mag" and key != ".zarray":
+                data = volume.encode(real[np.frombuffer(volume._decode(data), "u1")])
+            (target / key).write_bytes(data)
 
         with ThreadPoolExecutor(32) as pool:
             list(pool.map(copy, [".zarray"] + [volume.separator.join(map(str, k)) for k in chunks.tolist()]))
@@ -167,4 +179,6 @@ def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=
     here = os.path.abspath(out)
     say(f"""Ready. In villa/spiral-fitting:
   python pack_resident_pools.py {here}/dataset/lasagna_inputs --what normals,grad_mag --normal-group {scroll.fields_level}
-  FIT_SPIRAL_CONFIG_OVERRIDES="$(cat {here}/overrides.json)" python fit_spiral.py --dataset {here}/dataset""")
+  FIT_SPIRAL_CONFIG_OVERRIDES="$(cat {here}/overrides.json)" FIT_SPIRAL_RUN_DIR={here}/fit python fit_spiral.py --dataset {here}/dataset
+And after the fit, one flat surface for every winding:
+  sheetvote windings {scroll.name} {here}/fit/meshes/fitted --spiral {here} --out {here}/windings""")

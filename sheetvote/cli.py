@@ -1,4 +1,4 @@
-"""sheetvote atlas | clean | export | judge | tracks | spiral | scrolls"""
+"""sheetvote atlas | clean | export | judge | tracks | spiral | windings | scrolls"""
 from __future__ import annotations
 
 import argparse
@@ -78,6 +78,13 @@ def main(argv=None):
     p.add_argument("--middle", help="middle line of the scroll (umbilicus.json in voxels of the scan), if none is published")
     p.add_argument("--rows", type=int, default=16, help="height of the parts that are traced at once, in chunks; less needs less memory")
 
+    p = commands.add_parser("windings", help="a finished spiral fit as one flat surface a winding: vertices evenly spread, cut to the papyrus, marked where a patch lies on it")
+    p.add_argument("scroll", help="name in scrolls.json")
+    p.add_argument("fit", help="folder with wNNN_spliced, which villa's fit_spiral.py writes at the end (RUN/meshes/fitted)")
+    p.add_argument("--spiral", required=True, help="the folder that `sheetvote spiral` made for this window")
+    p.add_argument("--out", required=True)
+    p.add_argument("--add", type=int, default=0, help="add this to the winding numbers, so that they fit those of another window (bench/join_windows.py)")
+
     commands.add_parser("scrolls", help="scrolls with public surface predictions")
     args = parser.parse_args(argv)
     os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -112,6 +119,9 @@ def main(argv=None):
     elif args.command == "spiral":
         from .spiral import dataset
         dataset(_scroll(args), *args.z, args.out, middle=args.middle, rows=args.rows, tracings=args.tracings, jobs=args.jobs)
+    elif args.command == "windings":
+        from .windings import windings
+        windings(scrolls.find(args.scroll), args.fit, args.spiral, args.out, add=args.add)
 
 
 def export(files, out, least=0.0):

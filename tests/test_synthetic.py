@@ -6,8 +6,10 @@ import json
 
 import numpy as np
 import pytest
+import tifffile
+from numcodecs import get_codec
 
-from sheetvote import atlas, clean, cut, facing, links, spiral, surface, tifxyz, tracer, tracks
+from sheetvote import atlas, clean, cut, facing, links, spiral, surface, tifxyz, tracer, tracks, volume, windings
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -127,6 +129,15 @@ def test_files_round_trip(tmp_path, tracings):
     tifxyz.write_tifxyz(tmp_path, "patch", tifxyz.tifxyz_files(net, spacing=20, um=9.6, votes=votes))
     back, head = tifxyz.read_tifxyz(tmp_path / "patch")
     assert np.nanmax(np.abs(back - net)) < 1e-3 and head["scale"] == [0.05, 0.05]
+
+
+def test_a_hole_does_not_pull_at_its_neighbours():
+    row, column = np.meshgrid(np.arange(8.0), np.arange(8.0), indexing="ij")
+    net = np.stack([row, column, 0 * row], -1) * 20 + 10000
+    net[4, 4] = np.nan
+    got = tifxyz.sample(net, [3.005, 3.5], [3.995, 2.5])
+    assert np.isnan(got[1, 0]).all() and np.isfinite(got[:, 1]).all()
+    assert np.abs(got[0] - 10000 - 20 * np.array([[3.005, 3.995, 0], [3.005, 2.5, 0]])).max() < 0.2
 
 
 @pytest.mark.parametrize("band", [3072, 250])                    # the trace in one go, and in three bands of slices
@@ -253,6 +264,25 @@ def test_tracks_run_along_the_sheets(tmp_path, scroll, monkeypatch):
     assert np.median(whole) > 500                                # a line runs through the whole slice
 
 
+def test_only_the_density_is_put_right(tmp_path):
+    values, zlib = np.random.default_rng(0).integers(0, 256, (3, 2, 64, 64, 64), "u1"), get_codec({"id": "zlib"})
+    for name, chunks in zip(("nx", "ny", "density"), values):
+        for k, chunk in enumerate(chunks):
+            (tmp_path / name / "2" / str(k) / "0").mkdir(parents=True)
+            (tmp_path / name / "2" / str(k) / "0" / "0").write_bytes(zlib.encode(chunk.tobytes()))
+        head = {"shape": [128, 64, 64], "chunks": [64] * 3, "dtype": "|u1", "compressor": {"id": "zlib"}, "dimension_separator": "/"}
+        (tmp_path / name / "2" / ".zarray").write_text(json.dumps(head))
+    made_up = Scroll("made-up", "", 0, 8.64, "", fields=tuple(str(tmp_path / n) for n in ("nx", "ny", "density")), fields_level=2)
+    spiral.copy_normals(made_up, 0, 512, tmp_path / "copy")
+    copies = [volume.Volume(str(tmp_path / "copy" / f"las_008_{n}.ome.zarr"), 2) for n in ("nx", "ny", "grad_mag")]
+    copied = np.array([[v.read((k, 0, 0)) for k in (0, 1)] for v in copies])
+    assert (copied[:2] == values[:2]).all()
+    shown, real = values[2].ravel(), copied[2].ravel()
+    assert (real[shown == 0] == 0).all() and (real[shown > 0] > 0).all()     # 0 = nothing known
+    assert (real[shown == 100] == 78).all()                      # 0.1 windings a voxel shown, 0.0776 there
+    assert (np.diff(real[np.argsort(shown, kind="stable")].astype(int)) >= 0).all() and (real[shown > 9] < shown[shown > 9]).all()
+
+
 def test_patches_are_cut_where_the_count_changes(tmp_path):
     """A spiral sheet with 40 voxels between the windings.  One patch stays on its winding, across the place where the angle
     starts again; the other one climbs to the next winding half way."""
@@ -309,3 +339,42 @@ def test_rays_stop_where_the_count_contradicts_itself(tmp_path, monkeypatch):
     assert rays == 8000 and far > 0.2 and wrong < 1e-3
     monkeypatch.setattr(links, "CLOSE", 0.0)                     # every ray for itself
     assert told()[2] > 3 * wrong
+
+
+@pytest.mark.parametrize("top_down", [True, False])
+def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypatch, top_down):
+    """Two windings as the fitter writes them: vertices 24 and 28 voxels apart, on into the empty scan above slice 640."""
+    place = lambda z, turn, winding: np.stack([z, 1000 + (500 + 40 * (winding + turn)) * np.sin(2 * np.pi * turn), 1000 + (500 + 40 * (winding + turn)) * np.cos(2 * np.pi * turn)], -1)
+    for winding in (10, 11):
+        z, turn = np.meshgrid(np.arange(103, 1300, 24.0), np.arange(0.95, 0, -28 / (2 * np.pi * (500 + 40 * winding))), indexing="ij")   # from the outside to the inside
+        tifxyz.write_tifxyz(tmp_path / "fit", f"w{winding:03d}_spliced", tifxyz.tifxyz_files(place(z, turn, winding), spacing=20, um=10))
+    z, turn = np.meshgrid(np.arange(100, 400, 20.0), np.arange(0.2, 0.5, 0.003), indexing="ij")
+    tifxyz.write_tifxyz(tmp_path / "made/dataset/verified_patches", "patch", tifxyz.tifxyz_files(place(z, turn, 10), spacing=20, um=10))
+    (tmp_path / "made/dataset/umbilicus.json").write_text(json.dumps({"control_points": [dict(x=1000, y=1000, z=0)]}))
+
+    class Volume:
+        chunk, shape = 40, np.array([80, 160, 160])
+
+        def __init__(self, *_):
+            pass
+
+        def read(self, k):
+            return np.full((40, 40, 40), 100 * (k[0] == 0), "u1")
+
+    monkeypatch.setattr(surface, "Volume", Volume)               # voxels of 16: slices 0 to 639 hold papyrus
+    windings.windings(Scroll("made-up", "", 0, 10.0, "", scan="scan", scan_level=4, top_down=top_down), tmp_path / "fit", tmp_path / "made", tmp_path / "out", add=5, name="x")
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["windings.csv", "x_w015", "x_w016"]
+    for winding in (10, 11):
+        net, meta = tifxyz.read_tifxyz(tmp_path / f"out/x_w{winding + 5:03d}")
+        assert meta["winding"] == winding + 5 and meta["winding_in_the_fit"] == winding
+        assert 600 < np.nanmax(net[..., 0]) < 640 and np.nanmin(net[..., 0]) < 104
+        for axis in (0, 1):
+            assert abs(np.nanmedian(np.linalg.norm(np.diff(net, axis=axis), axis=-1)) - 20) < 0.2
+        turn = np.arctan2(net[..., 1] - 1000, net[..., 2] - 1000) / 2 / np.pi % 1
+        assert np.nanmax(np.abs(np.hypot(net[..., 1] - 1000, net[..., 2] - 1000) - 500 - 40 * (winding + turn))) < 0.5      # still on its sheet
+        outward = (np.cross(np.gradient(net, axis=0), np.gradient(net, axis=1)) * (net - [0, 1000, 1000]))[..., 1:].sum(-1)
+        assert np.nanmin(outward) > 0 and (net[-1, 5, 0] > net[0, 5, 0]) == top_down
+        support = tifffile.imread(tmp_path / f"out/x_w{winding + 5:03d}/support.tif").astype(bool)
+        inside = (net[..., 0] < 390) & (turn > 0.21) & (turn < 0.49)
+        assert support.shape == net.shape[:2] and not support[(net[..., 0] > 410) | (turn < 0.19) | (turn > 0.51)].any()
+        assert support[inside].all() if winding == 10 else not support.any()
