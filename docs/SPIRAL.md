@@ -12,14 +12,24 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 09:01 UTC. The fits go on, and the tables grow with them. The first window of Paris 4 has every kind of input by now, the second our cut patches; the third is running.
+Written on 26 December 2026, 11:13 UTC. The fits go on, and the tables grow with them.
 
-**In both windows our patches make a better fit than the patches that people checked.** Of the hidden points lie on the right winding:
+**Over the three windows our patches make a better fit than the patches that people checked, by 3.9 points, and only just beyond chance (95 % interval +0.1 to +8.4).** Of the hidden points lie on the right winding:
 
-- z 9900 to 10900: 68 % with ours, 57 % with checked patches, 31 % without patches.
-- z 13400 to 14400: 81 % with ours, 74 % with checked patches.
+| | z 9900 | z 13400 | z 8000 |
+|---|---|---|---|
+| with our patches (SOCRK) | **69 %** | **81 %** | 66 % |
+| with checked patches (V) | 57 % | 74 % | **75 %** |
+| without patches (A) | 31 % | 28 % | running |
 
-Together that is a gain of 9.6 points over the checked patches (95 % interval +6.4 to +12.9). By the rule of the plan below this becomes a general claim only when all three windows are in. The best that OneSheet has published for the same two windows is 66 and 80 %; with one seed of ours in each window that is no difference to lean on.
+What stands behind the mean:
+
+- **Two clear steps forward, one back.** The step back comes from one place. Few arcs were drawn at z 8000, seven with 169 points. On six of them 102 of 108 points are right, on the seventh only 15 of 61. There the count of the windings is wrong by one: two sheets that lie 90 voxels apart carry the same number, and the fitter was told so. Checked patches carry no such numbers.
+- By everything else ours are ahead in that window too: 82 against 75 % of the marks that count windings, 87 against 83 % of the area of the checked patches that were held back, and the finished surfaces slip half as often (2.4 against 5.3 %, second judge below).
+- SOCRK was picked by the first window. In the other two alone the difference is -0.4 points (-5.4 to +5.8), so this is not settled.
+- OneSheet's own best input reaches 74.7 over the three windows, ours 72.1: ahead in the first two, behind in the third.
+
+The next variant (SOCRX, see the plan) goes after that one place.
 
 ![The fit without patches, with checked patches and with ours, in one slice](spiral_fit.png)
 
@@ -35,7 +45,7 @@ What it took, step by step:
 - All confirmed pieces, several deep (SO): 59 %.
 - The windings counted, patches that do not agree with the count left out (SOL): 64 %. In the window at z 8000 this costs more than it brings, because it leaves holes.
 - The patches cut where the count changes instead of left out (SOCL): 68 %. `sheetvote spiral` does this too, and it lets the pieces keep their rims (SOCR), which changes nothing measurable here.
-- All cut pieces stay in the fit, and only those that agree with the count are told their winding (SOCRK): 69 %. That is the best of the four variants with counted windings, so by the plan it goes on to the other windows and scrolls.
+- All cut pieces stay in the fit, and only those that agree with the count are told their winding (SOCRK): 69 %. That was the best of the four variants with counted windings, so by the plan it went on to the other windows and scrolls.
 
 <!-- results -->
 ### PHerc. Paris 4
@@ -44,7 +54,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 
 | input | patches in the three windows | z 9900 | z 13400 | z 8000 | mean |
 |---|---|---|---|---|---|
-| **A**: no patches | none | 30.9<br><sub>33 / 16 / 44</sub> | not run | not run |  |
+| **A**: no patches | none | 30.9<br><sub>33 / 16 / 44</sub> | 28.4<br><sub>29 / 26 / 31</sub> | 39.6<br><sub>53 / 29 / 36</sub> | 33.0 |
 | **V**: patches checked by people | 9,424 / 14,775 / 12,246 | 56.6<br><sub>74 / 29 / 66</sub> (2 seeds) | 73.5<br><sub>88 / 44 / 88</sub> | 74.6<br><sub>99 / 49 / 75</sub> | 68.3 |
 | **S**: ours without repeats | 1,780 / 2,044 / 1,791 | 53.4<br><sub>72 / 29 / 59</sub> (2 seeds) | 72.4<br><sub>93 / 43 / 82</sub> | 67.8<br><sub>93 / 43 / 68</sub> | 64.6 |
 | **SL**: ... with counted windings | 702 / 1,013 / 767 | 58.4<br><sub>67 / 33 / 75</sub> | not run | not run |  |
@@ -52,7 +62,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOL**: ... with counted windings | 3,221 / 4,370 / 3,503 | 63.7<br><sub>75 / 37 / 80</sub> | 75.6<br><sub>93 / 49 / 85</sub> | 69.1<br><sub>79 / 46 / 82</sub> | 69.5 |
 | **SOCL**: ... cut where the count changes | 6,236 / 7,504 / 6,065 | 68.1<br><sub>84 / 40 / 81</sub> | 81.3<br><sub>98 / 50 / 95</sub> | not run |  |
 | **SOCR**: ... and with their rims | 6,236 / 7,504 / 6,065 | 67.6<br><sub>84 / 39 / 80</sub> | not run | not run |  |
-| **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | not run | not run |  |
+| **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | 81.0<br><sub>99 / 51 / 94</sub> | 66.4<br><sub>69 / 48 / 82</sub> | 72.1 |
 | **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
 | **SOK**: SO, windings told where the count agrees | 8,494 / 9,674 / 8,816 | 67.2<br><sub>82 / 39 / 80</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
@@ -64,24 +74,26 @@ Differences over the windows that both have, with the 95 % interval when whole m
 
 | | points | 95 % interval | windows |
 |---|---|---|---|
-| SOCRK against V | +12.3 | +7.5 to +17.1 | 1 |
+| SOCRK against V | +3.9 | +0.1 to +8.4 | 3 |
 | SOCL against V | +9.6 | +6.4 to +12.9 | 2 |
 | SOCR against V | +11.0 | +6.5 to +15.7 | 1 |
 | SOL against V | +1.2 | -2.9 to +4.4 | 3 |
 | SO against V | -0.7 | -3.5 to +2.4 | 3 |
-| V against A | +25.7 | +19.9 to +31.5 | 1 |
-| S against A | +22.5 | +17.7 to +27.3 | 1 |
 | SO against S | +3.0 | +0.6 to +6.0 | 3 |
 | SOL against SO | +2.0 | -2.9 to +5.3 | 3 |
 | SOCL against SOL | +5.0 | +3.0 to +7.4 | 2 |
 | SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
 | SOCRK against SOCR | +1.3 | -0.1 to +2.6 | 1 |
-| SOCRK against SOCL | +0.8 | -1.0 to +2.6 | 1 |
+| SOCRK against SOCL | +0.3 | -0.8 to +1.3 | 2 |
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 | SOK against SOL | +3.5 | +1.4 to +5.7 | 1 |
+| S against V | -3.7 | -6.3 to -1.2 | 3 |
+| A against V | -35.4 | -40.4 to -29.4 | 2 |
 | SOCRK against SOK | +1.7 | +0.2 to +3.3 | 1 |
 | SOCL against SO | +9.7 | +6.2 to +13.0 | 2 |
 | SOCL against S | +11.8 | +8.8 to +14.8 | 2 |
+| SOCRK against SO | +4.6 | +1.3 to +8.6 | 3 |
+| SOCRK against A | +45.3 | +40.6 to +49.4 | 2 |
 
 ### The finished surfaces, by a second judge
 
@@ -89,9 +101,13 @@ Differences over the windows that both have, with the 95 % interval when whole m
 
 | input | z 9900 | z 13400 | z 8000 |
 |---|---|---|---|
-| **V**: patches checked by people | 15.4 % / 77 % / 12.3 |  |  |
-| **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 |  |  |
-| **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 3.0 % / 89 % / 10.6 |  |  |
+| **V**: patches checked by people | 15.4 % / 77 % / 12.3 | 2.2 % / 96 % / 9.4 | 5.3 % / 77 % / 9.7 |
+| **S**: ours without repeats |  | 5.0 % / 91 % / 9.8 |  |
+| **SO**: ours, several deep | 11.4 % / 64 % / 11.9 | 5.8 % / 68 % / 9.5 | 7.4 % / 76 % / 9.9 |
+| **SOL**: ... with counted windings | 5.0 % / 89 % / 11.2 |  | 5.2 % / 86 % / 8.9 |
+| **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 | 0.7 % / 99 % / 9.3 |  |
+| **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 3.0 % / 89 % / 10.6 | 0.0 % / 100 % / 9.3 | 2.4 % / 88 % / 8.6 |
+| **SOK**: SO, windings told where the count agrees | 5.6 % / 83 % / 10.7 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 8.2 % / 84 % / 10.9 | 0.0 % / 100 % / 9.2 | 2.9 % / 95 % / 8.8 |
 
@@ -103,6 +119,15 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 |---|---|---|
 | **A**: no patches, only sheet normals and sheet density | none | 32.0 % |
 | **OL**: ... with counted windings | 3,419 | 68.4 % |
+
+### PHerc. 1447, z 13000 to 14500
+
+Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit.
+
+| input | patches | on one winding |
+|---|---|---|
+| **A**: no patches, only sheet normals and sheet density | none | 25.3 % |
+| **SOCR**: ... and with their rims | 7,337 | 88.2 % |
 <!-- /results -->
 
 Notes:
@@ -166,6 +191,11 @@ Added on 26 December 2026, 08:43 UTC. Known by then: in the first window everyth
 Added on 26 December 2026, 09:54 UTC. Known by then, besides the scores above: SOK in the first window (67.2 %, so SOCRK goes on), SOCL at z 13400 (81.3 %), and on PHerc. 800 **OL**, OneSheet's patches (68.4 %). Not known: our patches on any prize scroll, and any fit of the two scrolls named here:
 
 - **PHerc. 813 and PHerc. 826, z 6000 to 7500**, as far as the time allows: **A**, **OL** and **SOCRK** as on PHerc. 800, judged by the ATLAS-15k patches there.
+
+Added on 26 December 2026, 11:13 UTC, about two hours before its first score. Known by then: SOCRK in all three windows (68.9, 81.0, 66.4 %), A in two; on PHerc. 1447, z 13000 to 14500, both fits (88.2 % with our patches, 25.3 % without); on PHerc. 800 A and OL:
+
+- **SOCRX**: made after we had seen where SOCRK fails, at one place in the window at z 8000. Two sheets there carry the same number. `link_windings.py` takes one piece per number from every ray, so nobody notices, and the fitter is told distances that are wrong by one. SOCRX has the patches of SOCRK, but nothing is told across a place where the count contradicts itself: outwards along a ray the number has to grow from sheet to sheet, and where the next sheet carries the same number again the ray is cut, also when only another ray within 20 voxels saw it. On average every second ray meets such a place. Otherwise as in `link_windings.py`: 30,000 rays, up to 12 pieces of each, at random.
+- The window at z 8000 suggested the change, so its score there proves little. What counts is whether the other two windows hold, and PHerc. 800, where SOCRK and SOCRX both run and ATLAS-15k is the judge.
 
 ## Make such an input yourself
 

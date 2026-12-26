@@ -62,14 +62,16 @@ The team unrolls whole scrolls with a spiral fit. It wants patches that people h
 
 *The surface at the same place: the winding through the longest of these arcs, laid flat, plain CT. Where a surface leaves its sheet it hangs in the gaps (black) or cuts through a stack of sheets. With our patches the fibres run on.*
 
-| input of the fit, z 9900 to 10900 | hidden points on the right winding |
-|---|---|
-| no patches | 31 % |
-| patches checked by people | 57 % |
-| OneSheet v0.20, as published | 66 % |
-| **sheetvote** | **68 %** |
+| hidden points on the right winding, % | z 9900 | z 13400 | z 8000 | mean |
+|---|---|---|---|---|
+| no patches | 31 | 28 | running | |
+| patches checked by people | 57 | 74 | 75 | 68 |
+| OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
+| **sheetvote** | **69** | **81** | 66 | **72** |
 
-The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here; for scrolls without any, `sheetvote spiral` draws its own. Two more windows of Paris 4 and fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
+In the third window one place goes wrong: the count of the windings is off by one there, and the fit believed it. A variant that finds such places is running.
+
+The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here; for scrolls without any, `sheetvote spiral` draws its own. Fits of prize scrolls are running. The plan, written before the first fit, and every number so far: [docs/SPIRAL.md](docs/SPIRAL.md).
 
 ## The data
 
