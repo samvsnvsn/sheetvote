@@ -12,7 +12,9 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 11:57 UTC. The fits go on, and the tables grow with them.
+Written on 26 December 2026, 12:28 UTC. The fits go on, and the tables grow with them.
+
+**On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 68 %.** The last number comes from 4,000 grown patches for 1,500 slices; OneSheet's own tests used at least 13,600 for 1,000 slices, so more of them may do better. That fit is on its way.
 
 **Over the three windows our patches make a better fit than the patches that people checked, by 3.9 points, and only just beyond chance (95 % interval +0.1 to +8.4).** Of the hidden points lie on the right winding:
 
@@ -29,7 +31,7 @@ What stands behind the mean:
 - SOCRK was picked by the first window. In the other two alone the difference is -0.4 points (-5.4 to +5.8), so this is not settled.
 - OneSheet's own best input reaches 74.7 over the three windows, ours 72.1: ahead in the first two, behind in the third.
 
-The next variant (SOCRX, see the plan) goes after that one place.
+The next variant (SOCRX, see the plan) goes after that one place. OneSheet's patches and ours together (UL) reach 70.6 % in the first window, 1.8 points more than ours alone, which is within chance.
 
 ![The fit without patches, with checked patches and with ours, in one slice](spiral_fit.png)
 
@@ -66,6 +68,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 11,037 / 11,863 / 11,257 | 68.9<br><sub>84 / 39 / 83</sub> | 81.0<br><sub>99 / 51 / 94</sub> | 66.4<br><sub>69 / 48 / 82</sub> | 72.1 |
 | **SK**: S, windings told where the count agrees | 1,780 / 2,044 / 1,791 | 62.7<br><sub>75 / 36 / 78</sub> | not run | not run |  |
 | **SOK**: SO, windings told where the count agrees | 8,494 / 9,674 / 8,816 | 67.2<br><sub>82 / 39 / 80</sub> | not run | not run |  |
+| **UL**: OneSheet's and ours together, all cut and linked | 19,929 / ? / ? | 70.6<br><sub>88 / 40 / 84</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.8<br><sub>89 / 44 / 88</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.0 |
 | *published by OneSheet: OneSheet's grown patches* | | 56.8<br><sub>72 / 25 / 74</sub> | 70.5<br><sub>94 / 44 / 73</sub> | 70.2<br><sub>96 / 41 / 73</sub> | 65.8 |
@@ -89,6 +92,7 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SOCR against SOCL | -0.5 | -2.2 to +1.1 | 1 |
 | SOCRK against SOCR | +1.3 | -0.1 to +2.6 | 1 |
 | SOCRK against SOCL | +0.3 | -0.8 to +1.3 | 2 |
+| UL against SOCL | +2.5 | +0.0 to +5.3 | 1 |
 | SOCRK against F | +40.5 | +35.5 to +45.1 | 1 |
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 | SOK against SOL | +3.5 | +1.4 to +5.7 | 1 |
@@ -100,6 +104,8 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | SOCRK against SO | +4.6 | +1.3 to +8.6 | 3 |
 | SOCRK against A | +39.1 | +35.1 to +43.4 | 3 |
 | SO against A | +34.6 | +30.1 to +38.3 | 3 |
+| UL against SOCRK | +1.8 | -0.5 to +4.2 | 1 |
+| UL against V | +14.0 | +9.0 to +19.4 | 1 |
 
 ### The finished surfaces, by a second judge
 
@@ -115,6 +121,7 @@ Differences over the windows that both have, with the 95 % interval when whole m
 | **SOCL**: ... cut where the count changes | 4.2 % / 89 % / 10.8 | 0.7 % / 99 % / 9.3 |  |
 | **SOCRK**: SOCR, but all pieces stay, windings told where the count agrees | 3.0 % / 89 % / 10.6 | 0.0 % / 100 % / 9.3 | 2.4 % / 88 % / 8.6 |
 | **SOK**: SO, windings told where the count agrees | 5.6 % / 83 % / 10.7 |  |  |
+| **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 8.2 % / 84 % / 10.9 | 0.0 % / 100 % / 9.2 | 2.9 % / 95 % / 8.8 |
 
@@ -125,7 +132,8 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 | input | patches | on one winding |
 |---|---|---|
 | **A**: no patches, only sheet normals and sheet density | none | 32.0 % |
-| **OL**: ... with counted windings | 3,419 | 68.4 % |
+| **OL**: patches grown by OneSheet v0.20 from the team's tracks, with counted windings | 3,419 | 68.4 % |
+| **SOCRK**: ours, cut where the count changes, all pieces kept | 19,137 | 85.2 % |
 
 ### PHerc. 1447, z 13000 to 14500
 
@@ -134,7 +142,7 @@ Share of the area of the ATLAS-15k patches, which no fit has read, that lies on 
 | input | patches | on one winding |
 |---|---|---|
 | **A**: no patches, only sheet normals and sheet density | none | 25.3 % |
-| **SOCR**: ... and with their rims | 7,337 | 88.2 % |
+| **SOCR**: ours, several deep, cut where the count changes, with their rims | 7,337 | 88.2 % |
 <!-- /results -->
 
 ### The patches themselves, by 645 fibres
@@ -238,6 +246,10 @@ Added on 26 December 2026, 11:57 UTC, before any fit of this arm. Known by then:
 Added on 26 December 2026, 12:18 UTC, before any of these fits. The scores are the same as at 11:57:
 
 - **PHerc. 1447, z 2500 to 16000**: the scroll below its reserved third, in nine windows of 1,500 slices, every one fitted from the input that the command below writes and nothing else. No fit knows of its neighbours, so there is a new judge besides ATLAS-15k: do the surfaces of two windows meet at the slice where the windows meet, and with the same difference of the winding numbers all around? The windings are told as in SOCRX. If that does not hold in the first two windows of Paris 4, as in SOCRK. All windings are to be published as tifxyz.
+
+Added on 26 December 2026, 12:30 UTC. Known by then: SOCRK on PHerc. 800 (85.2 %; OL 68.4, A 32.0), UL in the first window of Paris 4 (70.6 %):
+
+- **OL with 20,000 patches** on PHerc. 800. We had OneSheet grow 4,000 for the 1,500 slices. Its own tests used 13,600 to 25,900 for 1,000 slices, so part of its distance to ours may only be the number. The 4,000 stay in, 16,000 are added by the same command, and the windings are linked again.
 
 ## Make such an input yourself
 

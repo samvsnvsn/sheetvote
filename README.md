@@ -14,7 +14,7 @@ In short:
 
 - **171,042 confirmed patches, 34,758 cm², in all 13 scrolls** of the 2027 ink detection prize, [ready to load](#the-data). No seeds, no hand work.
 - **3 wrong pairs in 100 instead of 23** with GrowPatch from the same starts, on four times the area, judged by sheets that people traced by hand ([how much better](#how-much-better)).
-- **A window of a prize scroll unrolled without any hand work**, from public data, and the known text can be read on it ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
+- **Windows of two prize scrolls unrolled without any hand work**, from public data. In both, 85 % or more of the area of hidden check patches lies on one winding, without patches 32 % or less; and in one of them the known text can be read ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
 - On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 72 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
 
 ## A window of a prize scroll, unrolled without hand work
@@ -43,6 +43,14 @@ sheetvote spiral PHerc1447 --z 13000 14500 --out spiral/PHerc1447
 ![One winding of both fits laid flat](docs/fit_1447_flat.jpg)
 
 *The winding through the largest of these patches, laid flat, 5.2 x 1.2 cm of plain CT. Without patches it runs through many sheets; with ours the fibres run on.*
+
+The same on PHerc. 800, z 11000 to 12500, where a second tool can be put beside it:
+
+| PHerc. 800, z 11000 to 12500 | no patches | OneSheet's patches | **with sheetvote** |
+|---|---|---|---|
+| area of ATLAS-15k patches, which no fit has read, that lies on one winding | 32 % | 68 % | **85 %** |
+
+*OneSheet v0.20 grew 4,000 patches here, from the team's surface tracks, and counted their windings itself; with more of them it may do better, and a fit with 20,000 is on its way.*
 
 ## On Paris 4, next to patches that people checked
 
