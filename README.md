@@ -20,7 +20,7 @@ sheetvote traces every place about five times from random starts. The tracings v
 
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
 - **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
-- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 11 of 13 so far; the other two follow as they finish.
+- **Just take the patches**: [ready data](#the-data) for the scrolls of the 2027 ink detection prize, 12 of 13 so far; the last one is being traced.
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as below.
 
 ## How much better
@@ -65,13 +65,14 @@ Confirmed patches for the scrolls of the 2027 ink detection prize, traced withou
 | PHerc. 211 | 10,958 | 2,413 cm² | 1,821 cm² | 0.8 cm² | 4.0 % (10 cm²) |
 | PHerc. 257 | 7,589 | 1,174 cm² | 583 cm² | 0.3 cm² | 9.6 % (1.0 cm²) |
 | PHerc. 358 | 12,011 | 2,338 cm² | 1,636 cm² | 0.5 cm² | 5.2 % (7.1 cm²) |
+| PHerc. 800 | 26,790 | 5,580 cm² | 3,977 cm² | 0.7 cm² | 3.2 % (193 cm²) |
 | PHerc. 813 | 9,507 | 1,798 cm² | 1,097 cm² | 0.5 cm² | 5.5 % (35 cm²) |
 | PHerc. 826 | 11,386 | 2,694 cm² | 1,665 cm² | 0.8 cm² | 5.2 % (58 cm²) |
 | PHerc. 1203 | 12,633 | 2,539 cm² | 1,703 cm² | 0.6 cm² | 6.1 % (69 cm²) |
 | PHerc. 1218 | 12,370 | 1,724 cm² | 1,398 cm² | 0.3 cm² | 7.0 % (45 cm²) |
 | PHerc. 1447 | 19,712 | 5,547 cm² | 4,405 cm² | 1.1 cm² | 2.9 % (160 cm²) |
 | PHerc. 1545 | 12,221 | 1,980 cm² | 1,441 cm² | 0.4 cm² | 5.7 % (43 cm²) |
-| **all 11** | **139,159** | **28,396 cm²** | **19,481 cm²** | | |
+| **all 12** | **165,949** | **33,976 cm²** | **23,458 cm²** | | |
 <!-- data:end -->
 
 The writing is on them:
