@@ -145,7 +145,7 @@ The writing is on them:
 
 *PHerc. 1447, the patch with the most known text on it. Left: read by an ink model ([argus-v3](https://huggingface.co/ruiconte/argus-v3)). Middle: the hand-made mesh at the same place, read by the same model. Right: the [public hand labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). Nobody drew, chose or corrected the patch. Our patches cover 64 % of the labelled area, and there the model finds the known text on them as well as on the hand-made mesh: AUC 0.834 against 0.821 ([how it was measured](docs/BENCHMARK.md#can-one-read-on-the-patches)).*
 
-Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Every patch shows the written side the same way as the published sheets ([how we know](docs/DATASET.md#which-way-a-patch-faces)); the files of 25 December did not, please take the new ones. Format, coordinates and how to load them: [docs/DATASET.md](docs/DATASET.md).
+Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Every patch shows the written side the same way as the published sheets ([how we know](docs/DATASET.md#which-way-a-patch-faces)); the files of 25 December did not, please take the new ones. Format, coordinates, how to load them and how to move them to the reconstructions of 23 December 2026: [docs/DATASET.md](docs/DATASET.md).
 
 ## Use
 
