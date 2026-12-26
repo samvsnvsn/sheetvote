@@ -12,9 +12,9 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 17:30 UTC. The fits go on, and the tables grow with them.
+Written on 26 December 2026, 17:46 UTC. The fits go on, and the tables grow with them.
 
-**On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 68 %.** The last number comes from 4,000 grown patches for 1,500 slices; OneSheet's own tests used at least 13,600 for 1,000 slices, so more of them may do better. That fit is on its way.
+**On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 75 %.** For that number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %.
 
 **Over the three windows of Paris 4 our patches make a better fit than the patches that people checked, by 4.4 points (95 % interval +0.7 to +8.8).** Of the hidden points lie on the right winding:
 
@@ -126,13 +126,15 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 
 | window | judged on | no patches (A) | OneSheet's patches (OL) | **ours (SOCRX)** | our patches |
 |---|---|---|---|---|---|
-| PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  | **88.2 %** (SOCR) | 7,337 |
-| PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 32.0 % | 68.4 % | **85.4 %** | 19,137 |
+| PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  | **88.5 %** | 8,186 |
+| PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 32.0 % | 74.8 % | **85.4 %** | 19,137 |
 
 Other inputs in these windows:
 
 | window | input | patches | on one winding |
 |---|---|---|---|
+| PHerc. 1447, z 13000 | **SOCR**: ours, cut where the count changes, only the pieces that agree with the count | 7,337 | 88.2 % |
+| PHerc. 800, z 11000 | **OL**: OneSheet's command with 4,000 patches grown instead of 20,000 | 3,419 | 68.4 % |
 | PHerc. 800, z 11000 | **SOCRK**: ours, all cut pieces kept, windings told where the count agrees | 19,137 | 85.2 % |
 <!-- /results -->
 

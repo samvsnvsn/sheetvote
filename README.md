@@ -50,9 +50,9 @@ The same on PHerc. 800, z 11000 to 12500, where a second tool can be put beside 
 
 | PHerc. 800, z 11000 to 12500 | no patches | OneSheet's patches | **with sheetvote** |
 |---|---|---|---|
-| area of ATLAS-15k patches, which no fit has read, that lies on one winding | 32 % | 68 % | **85 %** |
+| area of ATLAS-15k patches, which no fit has read, that lies on one winding | 32 % | 75 % | **85 %** |
 
-*OneSheet v0.20 grew 4,000 patches here, from the team's surface tracks, and counted their windings itself; with more of them it may do better, and a fit with 20,000 is on its way.*
+*OneSheet v0.20 grew 20,000 patches here from the team's surface tracks and counted their windings itself. With 4,000 it is 68 %.*
 
 ## On Paris 4, next to patches that people checked
 
