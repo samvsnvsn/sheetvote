@@ -73,6 +73,7 @@ class Fields:
         _TARGET.update(volumes=self.volumes, data=data, low=a)
         with forked(jobs) as pool:
             pool.map(_read_part, parts, 1)
+        _TARGET.clear()                                          # or the array would stay in memory for good
         self.data, self.low = data, a
         return self
 

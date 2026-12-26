@@ -58,6 +58,21 @@ def wrong_pairs(number):
     return 1 - (share ** 2).sum()
 
 
+def test_reading_a_surface_leaves_nothing_in_memory():
+    class Volume:
+        chunk = 64
+
+        def read(self, k):
+            return np.full((64, 64, 64), 200, "u1")
+
+    held = lambda: open("/proc/self/maps").read().count("/dev/zero")   # arrays that are shared with the workers
+    before = held()
+    found = surface.load_surface(Volume(), np.array(list(np.ndindex(2, 2, 2))), 2)
+    assert found.voxels == 128 ** 3 and held() == before + 1
+    del found
+    assert held() == before
+
+
 def test_tracer_follows_a_free_sheet(scroll):
     centre = np.array([320.0, sheet_height(320, 320, 2), 320.0])
     net, _ = tracer.grow(scroll.bits, tracer.seed_net(centre, np.array([0, 1.0, 0]), np.array([1.0, 0, 0])))

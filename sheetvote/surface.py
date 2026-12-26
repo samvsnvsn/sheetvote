@@ -60,6 +60,7 @@ def load_surface(volume: Volume, chunks: np.ndarray, jobs: int = 24) -> Surface 
     order = [tuple(int(i) for i in k) for k in np.random.default_rng(0).permutation(chunks)]
     with forked(jobs) as pool:
         voxels = sum(pool.imap_unordered(_read_part, [order[i:i + 64] for i in range(0, len(order), 64)]))
+    _TARGET.clear()                                              # or the array would stay in memory for good
     return Surface(bits, first * volume.chunk, voxels)
 
 
