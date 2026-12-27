@@ -141,6 +141,11 @@ Added on 27 December 2026, 00:17 UTC. Known by then: SOX on PHerc. 800 with the 
 - **OneSheet's patches and ours together (UL) in the other two windows of Paris 4.** They made the best score of the first one (70.6 %). OneSheet's command grows 13,600 patches in each window, then both sets are cut and linked on the count of the team's tracks, all as in the first window. They count as better than ours alone if UL against SOCRX lies above zero over the three windows, with its whole 95 % interval.
 - **OneSheet's 20,000 patches on PHerc. 813 and 826** (arm OL20), next to ours and to a fit without patches. OneSheet's command grows them and its own tool links them, but on our count of the windings and with the team's middle line: left alone, the tool looks for the middle by itself, lands 500 to 900 voxels beside it in PHerc. 813 and cannot tell which way the windings run. In PHerc. 800 both sets are linked on one count for the same reason. Ours is ahead if the interval of SOCRX against OL20 lies above zero; every window is reported.
 
+Added on 27 December 2026, 03:10 UTC. Known by then: the command alone in two windows of Paris 4 (62.1 and 78.3 %), six windows of PHerc. 1447, and how sheetstack's patches do by the ATLAS-15k judge (next lines). None of these fits has a score.
+
+- **sheetstack's input.** [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1.0, published this night, comes with inputs for the spiral fit of 22 scrolls, and its author has no graphics card to run the fit. Two of them cover windows that are fitted here: PHerc. 800, z 11000 to 12500 (2,936 patches, 7,055 notes that count windings), and Paris 4, z 13400 to 14400 (1,794 patches, 3,519 notes). They get a fit each (arm SS), as published, with everything else as in the other fits of the window: middle line, normals, density map put right, no shell in PHerc. 800. As patches they are better than ours in PHerc. 800: 0.9 % of the pairs of points on different sheets at 565 cm² without repeats, ours 3.0 % at 613 cm² and 1.4 % at 267 cm².
+- **sheetstack's patches and ours together** (SU) in the same two windows: both sets cut and linked on the count that the window has already. Better than ours alone if the whole 95 % interval of SU against SOCRX lies above zero, in each window by itself.
+
 ## All differences
 
 <!-- differences -->
