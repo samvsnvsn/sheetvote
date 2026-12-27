@@ -75,7 +75,7 @@ def main(argv=None):
     p = commands.add_parser("spiral", help="a window of a scroll as a dataset for villa's spiral fitter: patches with counted windings, sheet normals, middle line")
     _source(p)
     _window(p)
-    p.add_argument("--middle", help="middle line of the scroll (umbilicus.json in voxels of the scan), if none is published")
+    p.add_argument("--middle", help="your own middle line (umbilicus.json in voxels of the patches) in place of the published one")
     p.add_argument("--rows", type=int, default=16, help="height of the parts that are traced at once, in chunks; less needs less memory")
 
     p = commands.add_parser("windings", help="a finished spiral fit as one flat surface a winding: vertices evenly spread, cut to the papyrus, marked where a patch lies on it")

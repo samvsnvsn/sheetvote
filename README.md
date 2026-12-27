@@ -209,7 +209,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 ## What it cannot do
 
 - It works on the surface prediction. Where two sheets are glued together in the prediction over centimetres, all tracings make the same mistake and agree on it.
-- It gives patches, not a scroll. `sheetvote spiral` numbers the windings of a window, but these numbers hold between neighbours, not from the middle of the scroll outwards.
+- It gives patches, not a scroll. `sheetvote spiral` numbers the windings of a window, but these numbers hold between neighbours, not from the middle of the scroll outwards. The middle line itself is an input: for seven of the 13 prize scrolls the team drew it by hand, for the other six, PHerc. 1447 among them, a program found it.
 - Confirmed means *several tracings agree*, not *a human has checked*. The error that is left is in the tables.
 - It cuts good papyrus too: with GrowPatch traces of PHerc. 332 nearly half of the area does not pass.
 
@@ -229,7 +229,7 @@ Sheet switches get a lot of attention at the moment. These tools do something el
 ## Credits
 
 - Surface predictions, scans, Lasagna fields, spiral datasets, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0). The scans: G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker, W. B. Seales, *Vesuvius Challenge - CT Scans of Herculaneum Papyri*, Vesuvius Challenge.
-- The count of the windings: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (MIT); the links between patches: `link_windings.py` of OneSheet; middle lines of the prize scrolls: [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) (MIT). `sheetvote spiral` fetches these at fixed versions.
+- The count of the windings: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (MIT); the links between patches: `link_windings.py` of OneSheet; middle lines of the scrolls: drawn by the team where there is one, else found by [vesuvius-auto-umbilicus](https://github.com/laoniandisko/vesuvius-auto-umbilicus) (MIT); up to version 1.5.0 those of [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) (MIT). `sheetvote spiral` fetches these at fixed versions.
 - The formula that puts the density map right: [sheetstack](https://github.com/brilliantnodes/sheetstack) by Brilliant Nodes (Apache 2.0).
 - Slip detectors: [OneSheet](https://github.com/praysimanjuntak/onesheet) by Pray Apostel, MIT; two functions are included unchanged with their licence.
 - The independent judges: [pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled) (CC BY-NC 4.0) and [KOLLEMA](https://github.com/AndreasHad04/kollema) (MIT) by AndreasHad04, [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) and [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) by Qualzz20 (MIT).

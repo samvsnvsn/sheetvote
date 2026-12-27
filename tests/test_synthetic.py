@@ -9,7 +9,7 @@ import pytest
 import tifffile
 from numcodecs import get_codec
 
-from sheetvote import atlas, clean, cut, facing, links, spiral, surface, tifxyz, tracer, tracks, volume, windings
+from sheetvote import atlas, clean, cut, facing, links, scrolls, spiral, surface, tifxyz, tracer, tracks, volume, windings
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -281,6 +281,16 @@ def test_only_the_density_is_put_right(tmp_path):
     assert (real[shown == 0] == 0).all() and (real[shown > 0] > 0).all()     # 0 = nothing known
     assert (real[shown == 100] == 78).all()                      # 0.1 windings a voxel shown, 0.0776 there
     assert (np.diff(real[np.argsort(shown, kind="stable")].astype(int)) >= 0).all() and (real[shown > 9] < shown[shown > 9]).all()
+
+
+def test_middle_line(monkeypatch, tmp_path):
+    """A published middle line is in full voxels of the scan, the patches of PHerc. Paris 4 are two levels deeper.  Your own file stays as it is."""
+    line = json.dumps({"control_points": [dict(x=40, y=80, z=400), dict(x=4, y=8, z=0)]}).encode()
+    monkeypatch.setattr(spiral, "fetch", lambda url: line)
+    (tmp_path / "own.json").write_bytes(line)
+    for own, points in ((None, [dict(x=1, y=2, z=0), dict(x=10, y=20, z=100)]), (tmp_path / "own.json", [dict(x=4, y=8, z=0), dict(x=40, y=80, z=400)])):
+        spiral.middle_line(scrolls.find("PHercParis4"), own, tmp_path / "line.json")
+        assert json.loads((tmp_path / "line.json").read_text())["control_points"] == points
 
 
 def test_patches_are_cut_where_the_count_changes(tmp_path):

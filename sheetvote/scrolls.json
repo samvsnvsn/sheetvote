@@ -20,7 +20,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc0125/representations/umbilicus/20250821151825-umbilicus-20260808111524.json"
  },
  "PHerc0139": {
   "volume": "20250728140407",
@@ -89,7 +90,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc0191_umbilicus.json"
  },
  "PHerc0211": {
   "volume": "20250821151803",
@@ -104,7 +106,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc0211/representations/umbilicus/20250821151803-umbilicus-20260808112626.json"
  },
  "PHerc0257": {
   "volume": "20250821151750",
@@ -119,7 +122,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc0257_umbilicus.json"
  },
  "PHerc0268": {
   "volume": "20251110183117",
@@ -134,7 +138,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc0268_umbilicus.json"
  },
  "PHerc0306B": {
   "volume": "20250521133212",
@@ -157,7 +162,8 @@
   ],
   "fields_level": 4,
   "scan": "PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr",
-  "scan_level": 5
+  "scan_level": 5,
+  "middle": "PHerc0332/representations/umbilicus/20251211183505-umbilicus-20260828110920.json"
  },
  "PHerc0343": {
   "volume": "20250521140437",
@@ -172,7 +178,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0343/volumes/20250521140437-8.640um-1.2m-116keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc0343_umbilicus.json"
  },
  "PHerc0343P": {
   "volume": "20260304131111",
@@ -196,7 +203,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc0358/representations/umbilicus/20250821151737-umbilicus-20260922235631.json"
  },
  "PHerc0483A": {
   "volume": "20250521140913",
@@ -254,7 +262,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc0800/representations/umbilicus/20250521135224-umbilicus-20260924033751.json"
  },
  "PHerc0813": {
   "volume": "20250821151723",
@@ -269,7 +278,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc0813/representations/umbilicus/20250821151723-umbilicus-20260924033203.json"
  },
  "PHerc0814": {
   "volume": "20260309142202",
@@ -299,7 +309,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc0826/representations/umbilicus/20250821151701-umbilicus-20260808113303.json"
  },
  "PHerc0841": {
   "volume": "20250821151531",
@@ -339,7 +350,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "PHerc1203/representations/umbilicus/20250820131727-umbilicus-20260924035533.json"
  },
  "PHerc1218": {
   "volume": "20250521120456",
@@ -354,7 +366,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc1218_umbilicus.json"
  },
  "PHerc1299": {
   "volume": "20260309130042",
@@ -369,7 +382,8 @@
   ],
   "fields_level": 4,
   "scan": "PHerc1299/volumes/20260309130042-2.399um-0.2m-78keV-masked.zarr",
-  "scan_level": 5
+  "scan_level": 5,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc1299_umbilicus.json"
  },
  "PHerc1447": {
   "volume": "20250521151220",
@@ -384,7 +398,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc1447_umbilicus.json"
  },
  "PHerc1451": {
   "volume": "20260319101107",
@@ -398,7 +413,8 @@
   ],
   "fields_level": 4,
   "scan": "PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr",
-  "scan_level": 5
+  "scan_level": 5,
+  "middle": "PHerc1451/representations/umbilicus/20260319101107-umbilicus-20260903183046.json"
  },
  "PHerc1545": {
   "volume": "20250821151648",
@@ -413,7 +429,8 @@
   ],
   "fields_level": 2,
   "scan": "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr",
-  "scan_level": 4
+  "scan_level": 4,
+  "middle": "https://raw.githubusercontent.com/laoniandisko/vesuvius-auto-umbilicus/840b14cc1cf75bb13d6f09132006ba8ca76351cb/umbilicus_27_public_scrolls/umbilicus_jsons/PHerc1545_umbilicus.json"
  },
  "PHercMAN5": {
   "volume": "20260311104824",
@@ -436,7 +453,8 @@
   ],
   "fields_level": 4,
   "scan": "PHercMANB/volumes/20260323091048-2.399um-0.2m-78keV-masked.zarr",
-  "scan_level": 5
+  "scan_level": 5,
+  "middle": "PHercMANB/representations/umbilicus/20260323091048-umbilicus-20261125111649.json"
  },
  "PHercMANBp": {
   "volume": "20251216152116",
@@ -459,6 +477,7 @@
   ],
   "fields_level": 4,
   "scan": "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr",
-  "scan_level": 5
+  "scan_level": 5,
+  "middle": "PHercParis4/representations/umbilicus/20260411134726-umbilicus-20260524235033.json"
  }
 }

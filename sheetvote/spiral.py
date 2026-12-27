@@ -26,11 +26,10 @@ from .links import polar, tell
 from .parallel import forked
 from .surface import Scan
 from .tracks import tracks
-from .volume import Volume, fetch
+from .volume import BUCKET, Volume, fetch
 
 RAW = "https://raw.githubusercontent.com/"
 LINK = RAW + "praysimanjuntak/onesheet/3bffbe9260afc81e81a947fa8f36cf47f842d666/src/winding/link_windings.py"
-MIDDLE = RAW + "yupengtang/vesuvius-3d-ink/ed4f05e5336252f7810efc821ca03fab2d207175/umbilicus/umb_{}.json"
 NEAR = 4.0                                                       # voxels; a track closer than this says which winding a vertex is on
 REACH = 6                                                        # vertices without a track take the winding of one this close on the patch
 LEAST = 60                                                       # vertices, smallest piece
@@ -39,11 +38,12 @@ _NOW = {}
 
 
 def middle_line(scroll, file, out):
-    """The middle line of the scroll: your own file, or the one that yupengtang published for the scrolls of the 2027 prize."""
-    data = Path(file).read_bytes() if file else fetch(MIDDLE.format(scroll.name))
-    if data is None:
-        raise SystemExit(f"no published middle line for {scroll.name}; give one with --middle (umbilicus.json in voxels of the scan)")
-    points = [{k: float(p[k]) for k in "xyz"} for p in json.loads(data)["control_points"]]
+    """The middle line in voxels of the patches: your own file, or the published one that scrolls.json names (that is in full voxels of the scan)."""
+    where, voxel = scroll.middle, 1 if file else 2 ** scroll.level
+    data = Path(file).read_bytes() if file else where and fetch(where if where.startswith("http") else BUCKET + where)
+    if not data:
+        raise SystemExit(f"no published middle line for {scroll.name}; give one with --middle (umbilicus.json in voxels of the patches)")
+    points = [{k: float(p[k]) / voxel for k in "xyz"} for p in json.loads(data)["control_points"]]
     out.write_text(json.dumps({"control_points": sorted(points, key=lambda p: p["z"])}))
 
 

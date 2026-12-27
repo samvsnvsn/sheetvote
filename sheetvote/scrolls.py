@@ -19,6 +19,7 @@ class Scroll:
     fields_scale: float = 1.0
     scan: str = ""                                               # the masked scan; patches outside of it are dropped
     scan_level: int = 0
+    middle: str = ""                                             # its middle line in full voxels of the scan: key of the bucket (drawn by the team) or URL
     top_down: bool | None = None                                 # is the lowest slice the top of the scroll?  None = the catalogue does not say
 
 
