@@ -179,6 +179,12 @@ Added on 27 December 2026, 09:25 UTC. Known by then: everything above; the windo
 - **Both counts as one (JN).** Our traced lines are counted again, with the votes of the winding model as in CMV and with two million votes of sheetwalk's windings: pairs of points on our lines, at most 120 voxels and five windings apart, weight 2 like the others. Patches, cut, links and rays as in CMV. All three windows again. The joint count is better if the whole interval of JN minus CMV lies above zero.
 - Given up for these two: the windows of PHerc. 1447 above z 16,000. sheetwalk covers that scroll from end to end already, and by the same foreign patches its surfaces lie closer to the sheets there than our fits do, with as few wrong numbers. The hours go into the arms above.
 
+Added on 27 December 2026, 09:35 UTC. Known by then: everything above, and CMV at z 9900 (62.8 %, CM4 62.1). OneSheet has meanwhile [published](https://github.com/praysimanjuntak/onesheet/blob/bcd32d2a878bc2111a65d4cd122cd54badf231a7/docs/unwrapping.md#evidence-from-fits) the test that VL is: patches that people checked gain 6.7 points from its count and are then level with its automatic ones. VL stays in the list, with our count, after the arms below. Not known: any fit of WK, JN or WS.
+
+- **The published patches with sheetwalk's numbers (WS).** WK takes every tracing of a window, about 9,000 of them, as `sheetvote spiral` makes them in a quarter of an hour. The release has fewer and larger patches (arm S: 1,780, 2,044 and 1,791 in the three windows of Paris 4), but it has them for the full height of all 13 prize scrolls, and so has sheetwalk its windings. WS joins the two. All three windows. If the whole 95 % interval of WS minus V, the checked patches, lies above -3, we publish such an input for every prize scroll from end to end.
+- **PHerc. 800, z 11000 to 12500, with sheetwalk's numbers (WK)**, beside the four inputs that were fitted there. ATLAS-15k, ATLAS-30K and KOLLEMA judge.
+- **One window in each of seven more prize scrolls** (PHerc. 125, 358, 813, 826, 1203, 1218, 1545) is counted and ready. The card has time for one fit in each before the submission. They get the numbers that do better on Paris 4: sheetwalk's if WK is ahead of CM4 in the mean of the three windows, our own count if not. Every one of them is reported.
+
 <!-- ledger -->
 ## What became of each
 
