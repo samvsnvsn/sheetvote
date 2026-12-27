@@ -207,10 +207,14 @@ Added on 27 December 2026, 21:26 UTC. Known by then: everything above, all score
 
 - **WKF: the team's automatic fibre strips added to WK.** On the hidden fibres the strips alone (FS) are ahead of everything we fitted (48, 57 and 58 %, WK 41, 51 and 49); on the hidden arcs and winding marks they are far behind. Here the two are put together. The strips of the window are cut where sheetwalk's windings change, and those that run up the scroll are moved 4 voxels inwards, the number in villa's own setting for such fibres. The largest of them join the patches of WK until they make up half of the fitter's draws. The told windings stay those of WK. All three windows of Paris 4, one fit each, after the windows of PHerc. 1447. Better than WK only if the whole 95 % interval of WKF minus WK lies above zero. It is reported whatever comes out, and it takes the place of CMVF.
 
+Added on 27 December 2026, 21:45 UTC. Known by then: everything above. Not known: any score of WKF.
+
+- **WK and the checked patches (V) a second time.** The lead of 8.2 points rests on one seed in each window; only V at z 9900 has two. WK is fitted once more with seed 2 in all three windows, V at z 13400 and 8000. From then on the tables hold the means of both seeds and the lead is computed from these means, also if it comes out smaller. These five fits come after WKF.
+
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 21:26 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
+State of 27 December 2026, 22:09 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -247,10 +251,11 @@ State of 27 December 2026, 21:26 UTC. Three numbers are the shares of hidden poi
 | 09:25 | PHerc. 1447 above z 16,000 | given up, see there |
 | 11:13 | one count through two windows of PHerc. 1447 | z 5500: 90.3 %, z 7000: 85.4 % (with counts of their own 90.1 % and 82.8 %). Across the border 125 of 131 patches that no fit has read keep their number (95 %), with counts of their own 49 (37 %; the announcement says 39, which takes the best shift for each of the two sets by itself). The rule is met, so the other six windows follow |
 | 11:48 | WW | **WW** 62.1 / 78.0 / 76.5. WK is ahead of it by 4.3 points, the whole interval (2.8 to 6.0) above zero, so our patches add something. By arcs and fibres alone WW is level with the checked patches (0.1 behind, 2.8 behind to 2.7 ahead) |
-| 11:48 | PHerc. 1447, the other six windows with one count | z 2500: not fitted; z 4000: not fitted; z 8500: not fitted; z 10000: not fitted; z 11500: not fitted; z 13000: not fitted |
+| 11:48 | PHerc. 1447, the other six windows with one count | z 2500: not fitted; z 4000: not fitted; z 8500: 90.2 %; z 10000: not fitted; z 11500: not fitted; z 13000: not fitted |
 | 13:37 | WZ: PHerc. 800 from the published file | 85.8 %, the input for the window alone (WK) 87.8 %. 2.0 points behind (1.2 to 3.0), less than the 3 of the rule, so the files stay as they are |
 | 14:22 | VW | **VW** 66.0 / 79.1 / 80.2. WK is ahead by 1.3 points, 0.5 behind to 3.2 ahead: by the rule our patches are as good as the checked ones. In the last window the checked ones are ahead (by 2.2, 0.0 to 4.2). At 18:02 UTC, before any score of it, it was put ahead of the scrolls and windows that had not begun |
 | 21:26 | WKF | **WKF** not fitted |
+| 21:45 | WK and V with a second seed | not fitted |
 <!-- /ledger -->
 
 ## All differences

@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 21:37 UTC.
+Written on 27 December 2026, 22:11 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -103,7 +103,7 @@ Between sheetstack's input and the patches that people checked no difference can
 | PHerc. 1447, z 4000 | 86 % / 2.1 % |  | 97 % / 2.0 % | 96 % / 0.8 % |  | 98 % / 0.7 % | 98 / 98 / 98 | 99 / 99 / 98 |
 | PHerc. 1447, z 5500 | 91 % / 3.8 % | 94 % / 3.6 % | 94 % / 3.9 % | 95 % / 2.2 % | 96 % / 2.3 % | 96 % / 1.8 % | 98 / 98 / 96 | 97 / 97 / 97 |
 | PHerc. 1447, z 7000 | 82 % / 4.3 % | 86 % / 6.9 % | 89 % / 6.9 % | 89 % / 3.1 % | 91 % / 3.5 % | 90 % / 2.1 % | 97 / 97 / 96 | 96 / 96 / 96 |
-| PHerc. 1447, z 8500 | 93 % / 2.6 % |  | 93 % / 4.2 % | 92 % / 4.3 % |  | 93 % / 4.8 % | 96 / 95 / 96 | 96 / 96 / 95 |
+| PHerc. 1447, z 8500 | 93 % / 2.6 % | 92 % / 3.6 % | 93 % / 4.2 % | 92 % / 4.3 % | 93 % / 4.4 % | 93 % / 4.8 % | 96 / 95 / 96 | 96 / 96 / 95 |
 | PHerc. 1447, z 10000 | 93 % / 2.4 % |  | 95 % / 2.7 % | 94 % / 1.5 % |  | 91 % / 2.1 % | 97 / 96 / 95 | 97 / 97 / 97 |
 | PHerc. 1447, z 11500 | 88 % / 3.7 % |  | 95 % / 3.2 % | 97 % / 0.9 % |  | 97 % / 0.9 % | 99 / 99 / 98 | 99 / 98 / 98 |
 | PHerc. 1447, z 13000 | 86 % / 3.6 % |  | 93 % / 3.7 % | 95 % / 1.6 % |  | 93 % / 1.4 % | 97 / 96 / 97 | 97 / 96 / 96 |
@@ -116,7 +116,7 @@ Between sheetstack's input and the patches that people checked no difference can
 | PHerc. 1218, z 11000 |  | 63 % / 14.8 % | 77 % / 13.1 % |  | 80 % / 10.7 % | 82 % / 7.7 % |  |  |
 | PHerc. 1545, z 8000 |  | 75 % / 12.3 % | 83 % / 9.5 % |  | 78 % / 6.1 % | 81 % / 6.2 % |  |  |
 | **all windows with a count of our own** | **88 % / 3.4 %** |  | **93 % / 4.4 %** | **88 % / 3.9 %** |  | **90 % / 4.9 %** | | |
-| **all windows with sheetwalk's numbers in our fit** |  | **81 % / 8.0 %** | **87 % / 7.3 %** |  | **83 % / 7.9 %** | **86 % / 7.4 %** | | |
+| **all windows with sheetwalk's numbers in our fit** |  | **82 % / 7.7 %** | **88 % / 7.1 %** |  | **84 % / 7.7 %** | **87 % / 7.2 %** | | |
 
 *Cells: share of the area that lies within 6 voxels of one winding / share of what is met at all that lies on another winding than the rest of its patch ([bench/windings_judge.py](../bench/windings_judge.py)). KOLLEMA: right pairs on one sheet inside a crop / over two crops / on sheets that touch, in %. All measured on the finished surfaces.*
 
@@ -334,7 +334,7 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 1447, z 4000 to 5500 | 198 patches, 20 cm² |  |  |  | **92.8 %** |  | 12,997 |
 | PHerc. 1447, z 5500 to 7000 | 357 patches, 39 cm² | 21.2 % |  |  | **90.1 %** | **90.3 %** | 11,888 |
 | PHerc. 1447, z 7000 to 8500 | 181 patches, 17 cm² |  |  |  | **82.8 %** | **85.4 %** | 12,864 |
-| PHerc. 1447, z 8500 to 10000 | 197 patches, 17 cm² |  |  |  | **91.1 %** |  | 12,868 |
+| PHerc. 1447, z 8500 to 10000 | 197 patches, 17 cm² |  |  |  | **91.1 %** | **90.2 %** | 12,868 |
 | PHerc. 1447, z 10000 to 11500 | 173 patches, 14 cm² |  |  |  | **93.1 %** |  | 7,413 |
 | PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** |  | 10,486 |
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
@@ -369,7 +369,7 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 | PHerc. 1447, z 4000 |  |  |  | **98 / 97 / 98** |  |  |  |  | **97** |  |
 | PHerc. 1447, z 5500 |  |  |  | **98 / 96 / 96** | 97 / 96 / 98 |  |  |  | **95** | 96 |
 | PHerc. 1447, z 7000 |  |  |  | **97 / 96 / 92** | 95 / 95 / 97 |  |  |  | **88** | 90 |
-| PHerc. 1447, z 8500 |  |  |  | **96 / 95 / 96** |  |  |  |  | **91** |  |
+| PHerc. 1447, z 8500 |  |  |  | **96 / 95 / 96** | 95 / 95 / 96 |  |  |  | **91** | 92 |
 | PHerc. 1447, z 10000 |  |  |  | **96 / 95 / 96** |  |  |  |  | **93** |  |
 | PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  |  | **96** |  |
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
