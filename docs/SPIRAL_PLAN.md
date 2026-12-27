@@ -121,7 +121,7 @@ Added on 26 December 2026, 21:07 UTC:
 
 Added on 26 December 2026, 21:20 UTC. Known by then: SOM in all three windows (69.4, 80.8 and 71.0 %) and everything above:
 
-- **SOM has the best mean of our inputs, 73.7 %.** Against the checked patches it is +5.5 points (+2.6 to +8.4), by arcs and fibres alone +3.3 (-0.7 to +6.9). Against SOX it is +0.4 (-0.5 to +1.6) and against SOCRX +1.1 (-3.4 to +3.8), which is within chance. So the command stays as it is and goes on writing SOCRX.
+- **SOM has the best mean of our inputs, 73.8 %.** Against the checked patches it is +5.5 points (+2.6 to +8.4), by arcs and fibres alone +3.3 (-0.7 to +6.9). Against SOX it is +0.4 (-0.5 to +1.6) and against SOCRX +1.1 (-3.4 to +3.8), which is within chance. So the command stays as it is and goes on writing SOCRX.
 - What SOX and SOM have in common is that they trust the count less than SOCRX does: it tells the fit how far apart sheets lie, but it no longer decides everywhere where a patch ends. SOX does not even need the cut, only the rays that come out of it. So SOX on PHerc. 800, planned above, gets a second meaning. If whole patches do better there than cut ones, with the 95 % interval above zero, the command will leave the patches whole from the next version on. If not, it keeps cutting them.
 
 Added on 26 December 2026, 22:15 UTC. Known by then: FS at z 13400 (62.8 %).
@@ -199,11 +199,11 @@ Added on 27 December 2026, 00:17 UTC. Known by then: SOX on PHerc. 800 with the 
 | SOCRV against V | -6.5 | -13.4 to +2.0 | 1 |
 | SOCRV against SOCRX | +0.3 | -10.7 to +5.5 | 1 |
 | SOCRV against SOCRW | +2.0 | -8.8 to +7.5 | 1 |
-| CM4 against A | +31.2 | +25.1 to +36.8 | 1 |
-| CM4 against FS | +8.7 | +2.1 to +14.9 | 1 |
-| CM4 against V | +5.5 | +1.3 to +9.4 | 1 |
-| CM4 against S | +8.6 | +4.1 to +13.1 | 1 |
-| CM4 against SOCRX | -6.5 | -10.8 to -2.6 | 1 |
+| CM4 against A | +40.5 | +34.6 to +45.6 | 2 |
+| CM4 against FS | +12.1 | +7.2 to +17.6 | 2 |
+| CM4 against V | +5.1 | +2.6 to +7.7 | 2 |
+| CM4 against S | +7.2 | +3.6 to +10.9 | 2 |
+| CM4 against SOCRX | -4.9 | -7.8 to -2.2 | 2 |
 | CM5 against V | +5.9 | +1.5 to +10.8 | 1 |
 | CM5 against SOCRX | -6.1 | -9.9 to -2.5 | 1 |
 | CM5 against CM4 | +0.4 | -2.3 to +3.7 | 1 |
