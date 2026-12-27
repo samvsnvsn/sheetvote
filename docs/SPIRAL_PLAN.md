@@ -159,6 +159,10 @@ Added on 27 December 2026, 05:34 UTC. Known by then: everything above, and nothi
 
 - **The team's fibre strips and our patches as one input (CMVF).** CMV already joins our patches and the winding model. The other published input is the fibre traces. The strips of FS, every fourth node of them, are cut on the count of CMV, and pieces and strips are linked and numbered together, as OneSheet's patches and ours are in UL. All three windows of Paris 4 are fitted whatever the first one shows. The strips add something if CMVF is ahead of CMV with its whole 95 % interval over the three windows; every window is reported.
 
+06:09 UTC, before the fit of CMVF starts; what is known: how the cut strips lie, nothing about any fit with votes or with strips and patches together:
+
+- **In CMVF the strips go in as patches only; what the fit is told stays as in CMV.** With pieces and strips numbered together the count seems to contradict itself 17 times on every ray (2.2 times without the strips), and the rays are cut to bits. The reason is where the strips lie. Those that run along the winding are 0.8 voxels (8 µm) further out than our patch of the same number, in the median, and 85 % of them are within 4 voxels of it. Those that run up the scroll are 3.4 voxels (33 µm) further out, one in ten 8.5 or more: they follow the fibres on the back of the sheet. A ray takes two pieces with one number for two sheets when they are more than 8 voxels apart.
+
 ## All differences
 
 <!-- differences -->
