@@ -44,6 +44,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 <!-- spiral:begin -->
 | scroll | slices | pieces | area | told to the fit | of the area | turns | rays | right numbers (area judged) |
 |---|---|---|---|---|---|---|---|---|
+| PHerc. 125 | 1,557 to 20,798 | 24,666 | 3,683 cm² | 17,913 | 89 % | 90 | 130,000 | 97.5 % (71 cm²) |
 | PHerc. 358 | 1,146 to 14,070 | 16,911 | 2,216 cm² | 9,570 | 77 % | 126 | 100,000 | 97.2 % (7 cm²) |
 | PHerc. 800 | 1,269 to 23,477 | 34,825 | 5,413 cm² | 26,311 | 92 % | 132 | 160,000 | 99.1 % (168 cm²) |
 | PHerc. 1447 | 1,424 to 23,350 | 24,648 | 5,164 cm² | 18,904 | 94 % | 104 | 150,000 | 98.6 % (142 cm²) |
