@@ -62,11 +62,11 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 
 ![The middle slice of all 13 prize scrolls with the counted windings](prize_scrolls.jpg)
 
-*The middle slice of each file, all at one scale. Colour is the number of the winding: ten blue, ten orange and so on, from the core outwards. Grey: no patch, or one without a number. In PHerc. 268, and where the sheets of a scroll are pressed together, little is traced so far.*
+*The middle slice of each file, all at one scale; the windings and the area named above it are those of the whole file. Colour is the number of the winding: ten blue, ten orange and so on, from the core outwards. Grey: no patch, or one without a number. In PHerc. 268, and where the sheets of a scroll are pressed together, little is traced so far.*
 
 All 13 files are made with version 1.9.2. The first files of PHerc. 125, 211, 358, 800, 826, 1203, 1218 and 1447, online on 27 December until the afternoon, came from versions 1.9.0 and 1.9.1. They had the number of some pieces wrong, most of them by one: 138 pieces of PHerc. 800, 17 of its 5,413 cm², all within the five innermost windings, and 3 to 47 pieces in each of the others. If you took one of them, please take the new one.
 
-*Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll.
+*Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll. [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K), a second set by the same author, has patches in eight of these scrolls. By the same rule 98.6 % of the numbers are right along 551 cm² of it, from 97.1 % in PHerc. 1218 to 99.5 % in PHerc. 813.
 
 ![One slice of PHerc. 1447 with every numbered piece](turns1447.jpg)
 
