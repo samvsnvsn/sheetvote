@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 22:58 UTC.
+Written on 27 December 2026, 23:02 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -166,16 +166,16 @@ In PHerc. 800 it is 87.8 % of the ATLAS-15k area on one winding with sheetwalk's
 
 The eight windows of PHerc. 1447 lie one above the other, slices 2,500 to 14,500. Each was fitted with a count of its own and knows nothing of its neighbours. One sheet may have another number in the next window, but the difference has to be the same everywhere, or the two cannot be laid together. ATLAS-15k and ATLAS-30K have patches that cross the borders, 25 slices or more to both sides. This is how many keep their number, when every border may have one shift of its own (the most frequent difference counts as the right one):
 
-| border | patches that cross it | with our eight counts | in sheetwalk's windings |
-|---|---|---|---|
-| z 4000 | 103 | 89 % | 100 % |
-| z 5500 | 102 | 66 % | 97 % |
-| z 7000 | 131 | 37 % | 99 % |
-| z 8500 | 29 | 55 % | 97 % |
-| z 10000 | 46 | 76 % | 96 % |
-| z 11500 | 118 | 31 % | 98 % |
-| z 13000 | 123 | 74 % | 100 % |
-| **all** | **652** | **59 %** | **98 %** |
+| border | patches that cross it | a count of its own in every window | one count, sheetwalk's | in sheetwalk's windings |
+|---|---|---|---|---|
+| z 4000 | 103 | 89 % | not fitted | 100 % |
+| z 5500 | 102 | 66 % | **98 % of 102** | 97 % |
+| z 7000 | 131 | 37 % | **95 % of 131** | 99 % |
+| z 8500 | 29 | 55 % | **88 % of 34** | 97 % |
+| z 10000 | 46 | 76 % | not fitted | 96 % |
+| z 11500 | 118 | 31 % | not fitted | 98 % |
+| z 13000 | 123 | 74 % | not fitted | 100 % |
+| **all** | **652** | **59 %** | **96 % of 267** | **98 %** |
 
 *Of sheetwalk's windings a few more patches can be asked, 660 in all.*
 
@@ -192,9 +192,10 @@ At z 4000, 5500, 10000 and 13000 nearly all of the others are one winding off: o
 
 ![Four windings in the middle slice of four windows](pherc1447_slices.png)
 
-*Windings 68, 62, 56 and 50 in the middle slice of each of the four lowest windows.*
+*Windings 68, 62, 56 and 50 in the middle slice of each of the four windows.*
 
-The flat strip in the [README](../README.md#what-comes-out-laid-flat) is made of these four windows. They are laid against each other by our own patches that cross the borders. Patches of other people that had no part in this check it: in windings 50 to 68 the sheet runs on in the same column for 48 of 48, 41 of 42 and 38 of 38 of them, on the outside, in windings 80 to 99, for 12 of 12, 0 of 21 and none to ask. That is why the picture stops at winding 68.
+**The strip.** The flat papyrus at the top of the [README](../README.md) is made of these four fits with one count. In the slice that two windows share, every column goes on in the nearest sheet of the next window; nothing else joins them, and no patch of other people had a part in it. 267 of these patches cross a border, and 254 of them run on in the same column of the strip, within 1 cm.
+
 
 ### What it took, step by step
 
