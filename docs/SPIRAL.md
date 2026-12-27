@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 19:52 UTC.
+Written on 27 December 2026, 19:57 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
