@@ -206,7 +206,7 @@ Added on 27 December 2026, 14:22 UTC. Known by then: everything above, and PHerc
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 16:55 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
+State of 27 December 2026, 17:39 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -221,7 +221,7 @@ State of 27 December 2026, 16:55 UTC. Three numbers are the shares of hidden poi
 | 08:43 | CMD | not fitted. CM4 is the same with the next version of the command |
 |  | GL, GCL | not fitted, though the input lay ready. So it stays open whether our cut helps OneSheet's patches too |
 |  | UL | **UL** 70.6 / 81.3 / – |
-| 09:54, 27 Dec 00:17 | PHerc. 813 and 826 | PHerc. 813: not fitted; PHerc. 826: not fitted |
+| 09:54, 27 Dec 00:17 | PHerc. 813 and 826 | PHerc. 813: no patches not fitted, OneSheet's 20,000 not fitted, ours not fitted, ours, numbered by sheetwalk 56.2 %; PHerc. 826: no patches not fitted, OneSheet's 20,000 not fitted, ours not fitted, ours, numbered by sheetwalk 62.3 % |
 | 11:13 | SOCRX | **SOCRX** 68.6 / 81.5 / 67.9 |
 | 11:57 | FS | **FS** 53.3 / 62.8 / 65.5 |
 | 12:18 | PHerc. 1447, z 2500 to 16000 | 8 of nine windows, missing: z 14500 ([all of them](SPIRAL.md#prize-scrolls)). Not fitted for z 14500: the hours went into WK, WS and JN |

@@ -209,6 +209,8 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** |  | 10,486 |
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** | **87.8 %** | 18,066 |
+| PHerc. 813, z 6000 to 7500 | 136 patches, 16 cm² |  |  |  |  | **56.2 %** | 5,061 |
+| PHerc. 826, z 6000 to 7500 | 92 patches, 11 cm² |  |  |  |  | **62.3 %** | 9,708 |
 
 Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). With sheetwalk's numbers it is ahead of our own count there by 1.9 (0.3 to 3.4) and of sheetstack's input by 2.6 (0.1 to 5.4). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
 
@@ -237,6 +239,7 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 | PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  |  | **96** |  |
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
 | PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** | 92 / 90 / 96 | 27 | 70 | 68 | **80** | 81 |
+| PHerc. 813, z 6000 |  |  |  |  | 92 / 90 / 91 |  |  |  |  | 76 |
 
 ### The density map, as it is and put right
 
@@ -352,6 +355,6 @@ sheetvote spiral PHerc0358 --z 3500 5000 --patches --windings --out spiral/PHerc
 
 `--patches` takes the patches of [our data set](DATASET.md) in place of new tracings. `--windings` takes finished windings in place of a count: those that [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has published for 21 scrolls, all 13 prize scrolls among them. The program fetches both. The cut and the links stay as they are. From a fresh installation this took 7 minutes for 1,500 slices, without a graphics card. The numbers of sheetwalk run through the whole height of a scroll, so windows on top of each other get the same ones. Since version 1.9.2 they are read off at one height, where a winding is one turn, and no longer along the rows of the file, because in a few windings of PHerc. 813 a row goes round the scroll twice. In the window of PHerc. 800 that changed 0.5 % of the points, all in the innermost windings, in the one of Paris 4 at z 13400 0.001 %.
 
-`--windings` alone traces new patches, more of them on top of each other than the data set holds, and leaves only the count to sheetwalk: 16 minutes for 1,500 slices of PHerc. 1447 on 12 cores, with 9 GB of memory. Both options also take a path: `--patches` a zip or a folder that `sheetvote export` made, `--windings` a folder with one tifxyz surface a winding, w001, w002 and so on outwards, each one turn from the first column to the last. The windings of an earlier fit are such a folder.
+`--windings` alone traces new patches, more of them on top of each other than the data set holds, and leaves only the count to sheetwalk: 15 minutes for 1,500 slices of PHerc. 1447 on 12 cores, with 9 GB of memory (measured with version 1.9.2, installed afresh, downloads included). Both options also take a path: `--patches` a zip or a folder that `sheetvote export` made, `--windings` a folder with one tifxyz surface a winding, w001, w002 and so on outwards, each one turn from the first column to the last. The windings of an earlier fit are such a folder.
 
 The winding numbers hold between neighbours, not from the middle of the scroll outwards. We held those of our cut patches on Paris 4 (z 9900 to 10900) against what people drew there: 99 % of the points on their arcs along a sheet and 93 % of their marks that count windings lie on a patch with the right number, as far as they lie on one at all (79 and 74 %). But two counts of the same slices of PHerc. 800, one on the team's tracks and one on ours, drift apart by up to seven windings from one side of the scroll to the other.
