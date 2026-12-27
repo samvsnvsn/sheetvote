@@ -190,6 +190,7 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: ... with counted windings* | 7.1 % / 83 % / 10.5 | 0.7 % / 100 % / 8.9 | 2.5 % / 96 % / 8.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 7.9 % / 84 % / 10.8 | 0.0 % / 100 % / 9.1 | 2.9 % / 95 % / 8.8 |
+| *published by the sheetwalk authors: the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) 1.1.0, no fit* | 5.7 % / 87 % / 10.9 | 4.9 % / 97 % / 9.1 | 2.5 % / 97 % / 9.5 |
 | *published by Andreas Hadjinicolaou: [VOLUTA](https://github.com/AndreasHad04/voluta-paris4), the whole scroll, no fit* | 7.4 % / 84 % / 9.4 | 0.8 % / 98 % / 7.1 | 0.8 % / 98 % / 8.7 |
 
 VOLUTA leaves more of the papyrus out: 16, 20, 5 % of the points on hidden fibres lie on none of its windings (z 9900, 13400, 8000), against 5, 6, 5 % with SOCRX.
