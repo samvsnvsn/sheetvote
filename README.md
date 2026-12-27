@@ -4,13 +4,13 @@
 
 On PHerc. Paris 4 the team's spiral fit puts **76.5 %** of the points that people marked on the right winding when it is fed with our patches, cut and numbered with the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk). With the patches that people checked it is **68.3 %**. (A winding is one turn of the papyrus. The fit never reads these points; the number is the mean over three kinds of them and three windows.) Nobody checks a patch on the way, and one command makes the same input for any of the 13 prize scrolls. What comes out can be [looked at in the browser](https://samvsnvsn.github.io/sheetvote/): whole windings laid flat, down to single fibres.
 
-![One slice of PHerc. 1447 with every numbered piece](docs/turns1447.jpg)
-
-*The input for a prize scroll, PHerc. 1447: the 877 pieces of the [published file](docs/DATASET.md#whole-scrolls-ready-for-the-spiral-fit) that cross slice 5,000. Every second turn has the other colour: along a sheet the colour stays, from sheet to sheet it changes. (To the right of the middle, where a turn begins, the two swap.) Grey: pieces whose number is not sure enough to tell the fit. Below, the white frame three times as large. Nobody has set a point or checked a patch here. Bars: 1 cm and 2 mm.*
-
 [![PHerc. 1447, a prize scroll: 8.2 m of papyrus laid flat](docs/pherc1447_strip.jpg)](https://samvsnvsn.github.io/sheetvote/)
 
 *PHerc. 1447, a prize scroll, windings 115 to 10 laid flat: 8.2 m of papyrus, 5.2 cm high, plain CT, nothing touched up. These are four fits, one above the other, each with the input that one command made, and no fit knew of its neighbours. 267 patches of other people cross the three borders; 254 of them run on in the same column. The dark bands at the start are the torn outside of the scroll.*
+
+![One slice of PHerc. 1447 with every numbered piece](docs/turns1447.jpg)
+
+*The input for a prize scroll, PHerc. 1447: the 877 pieces of the [published file](docs/DATASET.md#whole-scrolls-ready-for-the-spiral-fit) that cross slice 5,000. Every second turn has the other colour: along a sheet the colour stays, from sheet to sheet it changes. (To the right of the middle, where a turn begins, the two swap.) Grey: pieces whose number is not sure enough to tell the fit. Below, the white frame three times as large. Nobody has set a point or checked a patch here. Bars: 1 cm and 2 mm.*
 
 A mesh can jump to the next sheet of papyrus and still look smooth. Follow it far enough and two texts stand on one page. One tracing cannot show where that happened. Several can, because they slip in different places. So sheetvote traces every place about five times from random starts, lets the tracings vote, spot by spot, whether two spots of a mesh lie on the same sheet, and cuts the mesh where the evidence says that it changes the sheet. Then the pieces get the number of their winding, and the whole input for the team's spiral fit is written.
 
