@@ -56,11 +56,12 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 | PHerc. 1203 | 1,533 to 18,932 | 17,100 | 2,437 cm² | 11,863 | 86 % | 90 | 120,000 | 98.0 % (58 cm²) |
 | PHerc. 1218 | 1,073 to 22,290 | 16,377 | 1,607 cm² | 11,535 | 85 % | 67 | 150,000 | 97.0 % (36 cm²) |
 | PHerc. 1447 | 1,424 to 23,350 | 24,651 | 5,164 cm² | 18,894 | 94 % | 104 | 150,000 | 98.6 % (142 cm²) |
+| PHerc. 1545 | 1,447 to 20,949 | 15,962 | 1,858 cm² | 11,556 | 86 % | 82 | 130,000 | 97.3 % (34 cm²) |
 <!-- spiral:end -->
 
 More scrolls follow today, as they are finished and judged.
 
-27 December, 16:09 UTC: all files are being made again with version 1.9.2, one after the other. New already: PHerc. 125, 191, 257, 268, 800, 813, 826, 1203, 1218 and 1447. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813). Version 1.9.1 put the place where a winding begins on the wrong side of our first guess in the scrolls that wind the other way: 211, 358, 826, 1447 and 1545. For 826 and 1447 the check where two slabs meet found that before anything was published. The file of PHerc. 211 had passed the check and will be replaced too.
+27 December, 16:09 UTC: all files are being made again with version 1.9.2, one after the other. New already: PHerc. 125, 191, 257, 268, 800, 813, 826, 1203, 1218, 1447 and 1545. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813). Version 1.9.1 put the place where a winding begins on the wrong side of our first guess in the scrolls that wind the other way: 211, 358, 826, 1447 and 1545. For 826 and 1447 the check where two slabs meet found that before anything was published. The file of PHerc. 211 had passed the check and will be replaced too.
 
 *Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll.
 
