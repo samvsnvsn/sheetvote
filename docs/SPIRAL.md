@@ -12,7 +12,7 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 26 December 2026, 22:15 UTC. The fits go on, and the tables grow with them.
+Written on 27 December 2026, 00:18 UTC. The fits go on, and the tables grow with them.
 
 **On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 75 %.** For that number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %. Two more judges, KOLLEMA's numbered sheets and ATLAS-30K, say the same (tables below).
 
@@ -154,10 +154,14 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 
 | window | judged on | no patches (A) | OneSheet's patches (OL) | **ours (SOCRX)** | our patches |
 |---|---|---|---|---|---|
+| PHerc. 1447, z 7000 to 8500 | 181 patches, 17 cm² |  |  | **82.8 %** | 12,864 |
+| PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  | **89.1 %** | 10,486 |
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  | **88.5 %** | 8,186 |
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 32.0 % | 74.8 % | **85.4 %** | 19,137 |
 
 Ours is ahead of OneSheet's in PHerc. 800 by 10.6 points (95 % interval 8.0 to 13.8). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
+
+Counted with the older middle lines, which lie beside the middle in places ([why they were replaced](SPIRAL_PLAN.md)): PHerc. 1447, z 7000, 11500, 13000; PHerc. 800, z 11000.
 
 Other inputs in these windows:
 
@@ -167,12 +171,16 @@ Other inputs in these windows:
 | PHerc. 800, z 11000 | **OL**: OneSheet's command with 4,000 patches grown instead of 20,000 | 3,419 | 68.4 % |
 | PHerc. 800, z 11000 | **SOCRK**: ours, all cut pieces kept, windings told where the count agrees | 19,137 | 85.2 % |
 
+Does the cut help? In PHerc. 800, with the same told windings and the density map put right in both fits, whole patches (SOX) reach 83.4 % and cut ones (SOCRX) 85.4 %: -2.0 points for the whole ones (95 % interval -3.1 to -1.0). In the three windows of Paris 4 the two are level (+0.6 points, -4.3 to +3.8). So the command cuts.
+
 ### The same fits by two more judges
 
 [KOLLEMA](https://github.com/AndreasHad04/kollema) (Andreas Hadjinicolaou) numbers the sheets in crops of 40 papyri and publishes pairs of points. Two points on one sheet must lie on one winding of the fit, two points on sheets that touch must lie one winding apart. Cells: right pairs on one sheet inside a crop / on one sheet over two crops / on sheets that touch, in %. [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) is the successor of ATLAS-15k; its share of area on one winding, in %, is measured on the written surfaces, with villa's rule. No fit has read either of them.
 
 | window | KOLLEMA: no patches | OneSheet's | **ours** | ATLAS-30K: no patches | OneSheet's | **ours** |
 |---|---|---|---|---|---|---|
+| PHerc. 1447, z 7000 |  |  | **97 / 96 / 92** |  |  | **88** |
+| PHerc. 1447, z 11500 |  |  | **98 / 98 / 97** |  |  | **96** |
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  | **96 / 94 / 97** | 42 |  | **94** |
 | PHerc. 800, z 11000 | 55 / 42 / 73 | 86 / 84 / 93 | **94 / 93 / 92** | 22 | 68 | **79** |
 

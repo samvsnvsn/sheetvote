@@ -135,6 +135,12 @@ Added on 26 December 2026, 23:43 UTC. Known by then: PHerc. 1447 at z 11500 (89.
 - From now on every window is counted and fitted with the team's line, and with the automatic one where the team has none. PHerc. 1447 is counted again from z 8500 to 11500, then in the other windows where the lines differ. Its window at z 8500 is fitted with both lines, to see what the line is worth.
 - PHerc. 800 starts over with the team's line: without patches, with OneSheet's 20,000 and with ours, the last two on the same count of the windings, the one that the command makes. The numbers above stay as they are.
 
+Added on 27 December 2026, 00:17 UTC. Known by then: SOX on PHerc. 800 with the corrected map (83.4 %), and everything above. No fit with the new middle lines has a score yet.
+
+- **The command keeps cutting the patches.** On PHerc. 800, with the same map and the same told windings, whole patches (SOX) reach 83.4 % and cut ones (SOCRX) 85.4: 2.0 points less, 95 % interval -3.1 to -1.0. ATLAS-30K 79 and 80 %, KOLLEMA 94, 92, 92 % and 94, 93, 92 %. By the rule of 21:20 the whole ones needed an interval above zero; it lies below.
+- **OneSheet's patches and ours together (UL) in the other two windows of Paris 4.** They made the best score of the first one (70.6 %). OneSheet's command grows 13,600 patches in each window, then both sets are cut and linked on the count of the team's tracks, all as in the first window. They count as better than ours alone if UL against SOCRX lies above zero over the three windows, with its whole 95 % interval.
+- **OneSheet's 20,000 patches on PHerc. 813 and 826** (arm OL20), next to ours and to a fit without patches. OneSheet's command grows them and its own tool links them, but on our count of the windings and with the team's middle line: left alone, the tool looks for the middle by itself, lands 500 to 900 voxels beside it in PHerc. 813 and cannot tell which way the windings run. In PHerc. 800 both sets are linked on one count for the same reason. Ours is ahead if the interval of SOCRX against OL20 lies above zero; every window is reported.
+
 ## All differences
 
 <!-- differences -->
