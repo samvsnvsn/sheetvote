@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sheetvote"
-version = "1.6.0"
+version = "1.7.0"
 description = "Papyrus sheets by vote: trace a scroll many times, keep what the tracings agree on."
 readme = "README.md"
 requires-python = ">=3.10"

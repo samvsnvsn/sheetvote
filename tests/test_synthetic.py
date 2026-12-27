@@ -239,7 +239,8 @@ def test_every_patch_shows_the_written_side(scanned):
             assert outward(net) and odds > 2 and (net[-1, 0, 0] > net[0, 0, 0]) == (top_down is not False)
 
 
-def test_tracks_run_along_the_sheets(tmp_path, scroll, monkeypatch):
+@pytest.fixture
+def store(tmp_path, scroll, monkeypatch):
     class Volume:
         chunk = 64
 
@@ -248,7 +249,10 @@ def test_tracks_run_along_the_sheets(tmp_path, scroll, monkeypatch):
 
     monkeypatch.setattr(tracks, "Volume", Volume)
     monkeypatch.setattr(tracks, "load_surface", lambda *_: scroll)
-    store = tracks.tracks(Scroll("made-up", "", 0, 9.6, ""), 100, 500, str(tmp_path), jobs=2)
+    return tracks.tracks(Scroll("made-up", "", 0, 9.6, ""), 100, 500, str(tmp_path), jobs=2)
+
+
+def test_tracks_run_along_the_sheets(store):
     assert not tracks._NOW
     points = np.fromfile(f"{store}/coordinates.i32", "<i4").reshape(-1, 3)
     ends, family = np.fromfile(f"{store}/offsets.i64", "<i8"), np.fromfile(f"{store}/family_codes.i8", "i1")
@@ -262,6 +266,26 @@ def test_tracks_run_along_the_sheets(tmp_path, scroll, monkeypatch):
         assert set(np.rint(number[on & free]).astype(int)) >= set(range(11))
     whole = [np.ptp(points[a:b, 2]) for a, b, f in zip(ends, ends[1:], family) if f == 0]
     assert np.median(whole) > 500                                # a line runs through the whole slice
+
+
+@pytest.mark.parametrize("sense", (1, 0))
+def test_count_gives_the_numbers_of_lattice_unroll(tmp_path, store, monkeypatch, sense):
+    lattice = pytest.importorskip("lattice_unroll.lattice")     # pip install git+https://github.com/mrwatts88/lattice-unroll
+    from sheetvote import count
+
+    axis = tmp_path / "axis.json"
+    axis.write_text(json.dumps({"control_points": [dict(x=320, y=-900, z=0), dict(x=330, y=-880, z=640)]}))
+    monkeypatch.setattr(count, "STEP", 1000)                     # many short stretches, so that their borders are tried too
+    count.main(store, axis, tmp_path / "mine", sense, 2)
+    band, = (tmp_path / "mine").glob("band_*.npz")
+    settings = "--w-cross 8 --w-near 4 --split-rounds 2 --tail-rel 0.0005 --hold-mod 0 --no-surfaces".split()
+    mine = np.load(tmp_path / "mine/wind.npz")
+    lattice.main([str(store), str(axis), *band.stem.split("_")[1:], str(tmp_path / "its"), "--sense", str(int(mine["sense"])), *settings])
+    its = np.load(tmp_path / "its/wind.npz")
+    assert (mine["wind"] == its["wind"]).all() and mine["shift"] == its["shift"]
+    assert (np.load(band)["zyx"] == np.load(tmp_path / "its" / band.name)["zyx"]).all()
+    known = mine["wind"] > -30000                                # and they are the numbers of the sheets
+    assert known.mean() > 0.9 and np.mean(np.abs(np.diff(np.unique(mine["wind"][known]))) == 1) == 1
 
 
 def test_only_the_density_is_put_right(tmp_path):

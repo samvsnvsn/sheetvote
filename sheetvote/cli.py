@@ -1,10 +1,11 @@
-"""sheetvote atlas | clean | export | judge | tracks | spiral | windings | scrolls"""
+"""sheetvote atlas | clean | export | judge | tracks | spiral | normals | windings | scrolls"""
 from __future__ import annotations
 
 import argparse
 import math
 import os
 import zipfile
+from pathlib import Path
 
 import numpy as np
 
@@ -78,6 +79,10 @@ def main(argv=None):
     p.add_argument("--middle", help="your own middle line (umbilicus.json in voxels of the patches) in place of the published one")
     p.add_argument("--rows", type=int, default=16, help="height of the parts that are traced at once, in chunks; less needs less memory")
 
+    p = commands.add_parser("normals", help="sheet normals and density map for a ready spiral input from the release, the density put right; --out WINDOW/dataset/lasagna_inputs")
+    p.add_argument("scroll", help="name in scrolls.json")
+    _window(p)
+
     p = commands.add_parser("windings", help="a finished spiral fit as one flat surface a winding: vertices evenly spread, cut to the papyrus, marked where a patch lies on it")
     p.add_argument("scroll", help="name in scrolls.json")
     p.add_argument("fit", help="folder with wNNN_spliced, which villa's fit_spiral.py writes at the end (RUN/meshes/fitted)")
@@ -119,6 +124,9 @@ def main(argv=None):
     elif args.command == "spiral":
         from .spiral import dataset
         dataset(_scroll(args), *args.z, args.out, middle=args.middle, rows=args.rows, tracings=args.tracings, jobs=args.jobs)
+    elif args.command == "normals":
+        from .spiral import copy_normals
+        copy_normals(scrolls.find(args.scroll), *args.z, Path(args.out))
     elif args.command == "windings":
         from .windings import windings
         windings(scrolls.find(args.scroll), args.fit, args.spiral, args.out, add=args.add)

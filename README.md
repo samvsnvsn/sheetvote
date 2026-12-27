@@ -67,7 +67,7 @@ Here people have marked how the sheets run, so every fit can be scored on points
 | the team's winding inference alone, no patches | 31 | 28 | 40 | 33 |
 | ... and the team's automatic fibre traces | 53 | 63 | | |
 | patches checked by people | 57 | 74 | 75 | 68 |
-| OneSheet v0.20, as published | 66 | 80 | 78 | 75 |
+| OneSheet v0.21, as published | 66 | 80 | 78 | 74 |
 | **sheetvote** | 67 | 81 | 72 | **73** |
 | **... cut where the count of the windings changes** | 69 | **82** | 68 | **73** |
 | **... and mended where neighbouring sheets are cut at the same place** | **69** | 81 | 71 | **74** |
@@ -76,7 +76,7 @@ Over the three windows that is 5.1 points more than with the checked patches (95
 
 The patches themselves can be judged there as well, by 645 fibres that the team followed by hand. Of the pairs of places 2 to 4 mm apart on one patch, 1.5 % lie on different sheets in ours and 1.8 % in the patches that people checked; at 4 to 8 mm it is 2.1 against 3.1 % ([table](docs/SPIRAL.md#the-patches-themselves-by-645-fibres)).
 
-The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged. OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here. For scrolls without any, `sheetvote spiral` draws its own; what the command makes by itself is 5.1 points ahead of the checked patches in the first two windows (2.6 to 7.7), the third is still to come. Fits of prize scrolls are running. Every number so far: [docs/SPIRAL.md](docs/SPIRAL.md). The plan, written before the first fit: [docs/SPIRAL_PLAN.md](docs/SPIRAL_PLAN.md).
+The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged, and its page now [lists our run beside its own](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#somebody-else-repeated-the-test). OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here. For scrolls without any, `sheetvote spiral` draws its own; what the command makes by itself is 5.1 points ahead of the checked patches in the first two windows (2.6 to 7.7), the third is still to come. Fits of prize scrolls are running. Every number so far: [docs/SPIRAL.md](docs/SPIRAL.md). The plan, written before the first fit: [docs/SPIRAL_PLAN.md](docs/SPIRAL_PLAN.md).
 
 ## What a slip does to the text
 

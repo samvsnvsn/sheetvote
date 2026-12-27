@@ -157,7 +157,10 @@ def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=
         tracks(scroll, low, high, whole, jobs)
     known = {True: ["--sense", "-1"], False: ["--sense", "1"], None: []}[scroll.top_down]
     link = lambda folder: subprocess.run(["uv", "run", "--python", "3.13", LINK, folder, *known], check=True)
-    link(whole)                                                  # counts the windings
+    if not (whole / "windings/wind.npz").exists():
+        sense = known[1] if known else "0"
+        subprocess.run(["uv", "run", "--python", "3.13", Path(__file__).with_name("count.py"), whole / "tracks.dbm.vctracks", whole / "axis.json", whole / "windings", sense, str(jobs)], check=True)
+    link(whole)                                                  # which patches agree with the count
     shutil.rmtree(whole / "linked")                              # whole patches; only those that are on one winding all over
     cut_by_count(whole, pieces, scroll.um, jobs)
     link(pieces)                                                 # which pieces agree with the count
@@ -177,7 +180,7 @@ def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=
         input_use_pcl_drawn_control_points=True, **{f"input_use_{k}": False for k in (
             "tracks", "fibers", "fiber_directions", "winding_inference", "outer_shell", "pcl_absolute", "pcl_relative", "pcl_same_winding")})))
     here = os.path.abspath(out)
-    say(f"""Ready. In villa/spiral-fitting:
+    say(f"""Ready. In villa/spiral-fitting, with villa at commit 5a4388f (since 9 November 2026 its fitter reads an object store, not a folder):
   python pack_resident_pools.py {here}/dataset/lasagna_inputs --what normals,grad_mag --normal-group {scroll.fields_level}
   FIT_SPIRAL_CONFIG_OVERRIDES="$(cat {here}/overrides.json)" FIT_SPIRAL_RUN_DIR={here}/fit python fit_spiral.py --dataset {here}/dataset
 And after the fit, one flat surface for every winding:
