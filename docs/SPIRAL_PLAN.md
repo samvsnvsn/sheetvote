@@ -185,6 +185,11 @@ Added on 27 December 2026, 09:35 UTC. Known by then: everything above, and CMV a
 - **PHerc. 800, z 11000 to 12500, with sheetwalk's numbers (WK)**, beside the four inputs that were fitted there. ATLAS-15k, ATLAS-30K and KOLLEMA judge.
 - **One window in each of seven more prize scrolls** (PHerc. 125, 358, 813, 826, 1203, 1218, 1545) is counted and ready. The card has time for one fit in each before the submission. They get the numbers that do better on Paris 4: sheetwalk's if WK is ahead of CM4 in the mean of the three windows, our own count if not. Every one of them is reported.
 
+Added on 27 December 2026, 11:13 UTC. Known by then: everything above, and WK at z 9900 (70.6 %; CM4 62.1, the checked patches 57.3). Not known: any other fit of WK, JN or WS.
+
+- **One count through two windows of PHerc. 1447.** Eight windows of this scroll are fitted, each with a count of its own. A patch that crosses the border between two windows should have the same number on both sides, up to one whole number for the whole border. At z 7000 only 39 % of 131 foreign patches do. At z 8500 it depends on the side of the scroll: the two counts differ by two or three on one side and by nine or ten on the other, so no shift can join them. In sheetwalk's windings, which run through the whole height, 96 to 100 % of the same patches keep their number at each of the seven borders. So the windows z 5500 to 7000 and z 7000 to 8500 are fitted once more, with the same patches, now cut and numbered by sheetwalk's windings (WK), and both with the better middle line. Reported whatever comes out: the share of ATLAS-15k's and ATLAS-30K's patches that keep their number across z 7000, and the share of the judge's area on one winding in both windows (with our own counts 90.1 and 82.8 %). It worked if at least 90 % keep their number and neither window loses more than three points.
+- **Order on the card:** WS, these two windows, PHerc. 800 and the seven further scrolls come before JN. JN stays in the plan with its rule.
+
 <!-- ledger -->
 ## What became of each
 
