@@ -57,7 +57,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 
 More scrolls follow today, as they are finished and judged.
 
-27 December, 14:51 UTC: all files are being made again with version 1.9.1, one after the other. New already: PHerc. 191, 211, 800 and 813. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813).
+27 December, 16:09 UTC: all files are being made again with version 1.9.2, one after the other. New already: PHerc. 191, 800 and 813. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813). Version 1.9.1 put the place where a winding begins on the wrong side of our first guess in the scrolls that wind the other way: 211, 358, 826, 1447 and 1545. For 826 and 1447 the check where two slabs meet found that before anything was published. The file of PHerc. 211 had passed the check and will be replaced too.
 
 *Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll.
 

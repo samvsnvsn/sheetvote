@@ -206,7 +206,7 @@ def numbers_of(folder, low, high, middle, volume, sense=0, jobs=8):
     _NOW.update(way=way, begin=float(np.angle(sum(b for w, b in starts.values() if w == way)) / TURN), grows=grows)
     with forked(jobs) as pool:
         seams = np.concatenate([np.empty(0), *pool.map(_seams, inner)])
-    _NOW["begin"] += float(np.median(seams)) if len(seams) else 0.0      # in a pressed scroll the angle does not grow evenly, so the first guess is a little off
+    _NOW["begin"] += way * float(np.median(seams)) if len(seams) else 0.0      # in a pressed scroll the angle does not grow evenly, so the first guess is a little off
     with forked(jobs) as pool:
         got = list(filter(None, pool.map(_points, numbers)))
     place, number = (np.concatenate(p) for p in zip(*got)) if got else (np.empty((0, 3), np.int32), np.empty(0, np.int16))

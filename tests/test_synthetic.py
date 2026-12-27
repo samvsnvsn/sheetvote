@@ -478,6 +478,7 @@ def test_finished_windings_take_the_place_of_a_count(tmp_path, way, grows):
     (tmp_path / "axis.json").write_text(json.dumps({"control_points": [dict(x=1000, y=1000, z=0)]}))
     for winding in range(1, 25):
         z, share = np.meshgrid(np.arange(1, 700, 18.0), np.linspace(0, 1, int(2 * np.pi * out(winding) / 18)), indexing="ij")
+        share += 0.6 * share * (1 - share)                       # pressed: the angle does not grow evenly
         radius, angle = out(winding + grows * share), 2 * np.pi * (first + way * share)
         net = np.stack([z, 1000 + radius * np.sin(angle), 1000 + radius * np.cos(angle)], -1)
         net[10:14, 20:30] = np.nan
