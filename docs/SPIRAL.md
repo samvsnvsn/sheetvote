@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 22:11 UTC.
+Written on 27 December 2026, 22:33 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -120,7 +120,18 @@ Between sheetstack's input and the patches that people checked no difference can
 
 *Cells: share of the area that lies within 6 voxels of one winding / share of what is met at all that lies on another winding than the rest of its patch ([bench/windings_judge.py](../bench/windings_judge.py)). KOLLEMA: right pairs on one sheet inside a crop / over two crops / on sheets that touch, in %. All measured on the finished surfaces.*
 
-**The numbers are right about equally often, except in the broken PHerc. 813: there a fifth of what our fit meets has a wrong number, against a tenth in sheetwalk's windings. And sheetwalk's windings lie on the papyrus more often than ours:** they follow the prediction voxel by voxel, a fit is smooth. 5 to 38 % of the ATLAS-15k area has no winding of our fits within 6 voxels, 1 to 21 % none of sheetwalk's. Whoever wants a finished flat scroll today finds more there. On Paris 4 the [second judge](#the-finished-surfaces-by-a-second-judge) finds no clear winner between its finished windings and our fits.
+**The numbers are right about equally often, except in the broken PHerc. 813: there a fifth of what our fit meets has a wrong number, against a tenth in sheetwalk's windings. And sheetwalk's windings lie on the papyrus more often than ours:** they follow the prediction voxel by voxel, a fit is smooth. 5 to 38 % of the ATLAS-15k area has no winding of our fits within 6 voxels, 1 to 21 % none of sheetwalk's. Whoever wants a finished flat scroll today finds more there, and for PHerc. 1447 more still in the next table. On Paris 4 the [second judge](#the-finished-surfaces-by-a-second-judge) finds no clear winner between its finished windings and our fits.
+
+On 27 December Forrest published [unrollings of PHerc. 211, 358 and 1447](https://dl.ash2txt.org/community-uploads/forrest/volcomp/) (max-unroll-20261227-vctomo): one numbered surface through the whole scroll, solved from the votes of the team's winding surface model v3, without a fit. The same judge, on its points of grade 2 and 3, moved from the new reconstruction to the scan of 2025 with [HARMOS](https://github.com/AndreasHad04/vctomo-align):
+
+| | max-unroll | sheetwalk | our fits |
+|---|---|---|---|
+| PHerc. 1447, the seven windows with ATLAS-15k | **98 % / 1.3 %** | 94 % / 3.8 % | 89 % / 3.3 % |
+| PHerc. 1447, all eight windows, ATLAS-30K | **99 % / 0.2 %** | 95 % / 1.6 % | 94 % / 1.6 % |
+| PHerc. 358, z 3500, ATLAS-15k | 78 % / 3.9 % | **89 % / 6.4 %** | 84 % / 7.8 % |
+| PHerc. 358, z 3500, ATLAS-30K | **94 % / 1.2 %** | 90 % / 7.0 % | 86 % / 8.6 % |
+
+*Our fits: with our own count in PHerc. 1447, with sheetwalk's numbers in PHerc. 358.* Where the model sees the sheets, its votes alone give a better surface than these fits. Whether its numbers would make a better input for the fit we have not tried.
 
 So we asked whether the two can help each other. By the marks of people sheetwalk counts better from sheet to sheet, and our tracks follow one sheet better: pairs of marks across the sheets are right in 93 / 99 / 97 % (z 9900 / 13400 / 8000) in sheetwalk's windings and in 82 / 100 / 86 % in our count, places on one sheet in 95 / 99 / 100 and in 99 / 100 / 100 %. So its windings took the place of our count. They cut our patches, and they tell the fit the numbers. Nothing else was changed.
 
