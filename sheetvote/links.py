@@ -42,7 +42,7 @@ def _near(angle, middle):
 def _meet(height, direction):
     """What a ray goes through, outwards: distance, number, slopes of the distance along the winding and up the scroll, a vertex close by."""
     points, owner, angle, radius = (_NOW[k] for k in ("points", "owner", "angle", "radius"))
-    a, b = np.searchsorted(points[:, 0], (height - AROUND, height + AROUND))
+    a, b = np.searchsorted(_NOW["height"], (height - AROUND, height + AROUND))
     aside = _near(angle[a:b] - direction, 0.0) * radius[a:b]
     at = np.flatnonzero(np.abs(aside) < AROUND)
     aside, at = aside[at], at + a
@@ -121,7 +121,7 @@ def tell(folder, sense, *, rays=30000, jobs=8):
     points, owner = points[order], owner[order]
     angle, radius = polar(folder / "axis.json", points)
     middle = np.arctan2(np.bincount(owner, np.sin(angle)), np.bincount(owner, np.cos(angle)))
-    _NOW.update(points=points, owner=owner, angle=angle, radius=radius, middle=middle, number=np.array(list(numbers.values())), sense=sense,
+    _NOW.update(points=points, height=points[:, 0].astype(float), owner=owner, angle=angle, radius=radius, middle=middle, number=np.array(list(numbers.values())), sense=sense,
                 low=points[0, 0], high=points[-1, 0], rays=-(-2 * rays // PARTS))              # twice as many look as tell
     with forked(jobs) as pool:
         parts = pool.map(_rays, range(PARTS), 1)

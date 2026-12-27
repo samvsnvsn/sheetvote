@@ -79,6 +79,9 @@ def main(argv=None):
     _window(p)
     p.add_argument("--middle", help="your own middle line (umbilicus.json in voxels of the patches) in place of the published one")
     p.add_argument("--rows", type=int, default=16, help="height of the parts that are traced at once, in chunks; less needs less memory")
+    p.add_argument("--patches", nargs="?", const=True, help="published patches in place of new tracings: by itself those of our release for this scroll, else a zip of it, or a folder that `sheetvote export` made")
+    p.add_argument("--windings", nargs="?", const=True, help="finished windings in place of a count: by itself those that sheetwalk has published for this scroll (0.2 to 0.7 GB), else a folder with one tifxyz surface a winding (w001, w002, ...)")
+    p.add_argument("--model-votes", action="store_true", help="let the team's winding surface model have a say in the count, the better input in our tests; needs an NVIDIA card with 4 GB free and half an hour to an hour more")
 
     p = commands.add_parser("normals", help="sheet normals and density map for a ready spiral input from the release, the density put right; --out WINDOW/dataset/lasagna_inputs")
     p.add_argument("scroll", help="name in scrolls.json")
@@ -128,7 +131,7 @@ def main(argv=None):
         print(tracks(_scroll(args), *args.z, args.out, args.jobs))
     elif args.command == "spiral":
         from .spiral import dataset
-        dataset(_scroll(args), *args.z, args.out, middle=args.middle, rows=args.rows, tracings=args.tracings, jobs=args.jobs)
+        dataset(_scroll(args), *args.z, args.out, middle=args.middle, rows=args.rows, tracings=args.tracings, patches=args.patches, windings=args.windings, model_votes=args.model_votes, jobs=args.jobs)
     elif args.command == "normals":
         from .spiral import copy_normals
         copy_normals(scrolls.find(args.scroll), *args.z, Path(args.out))

@@ -1,9 +1,11 @@
 """A window of a scroll as a dataset for villa's spiral fitter: from public data alone, without a person and without a graphics card.
 
-    surface prediction -> patches, several deep (atlas.py), and surface tracks (tracks.py) -> the windings counted (lattice-unroll)
+    surface prediction -> patches, several deep (atlas.py), and surface tracks (tracks.py) -> the windings counted (lattice-unroll);
+       with a graphics card the team's winding model can have a say in it (vote.py)
     -> patches cut where the count changes -> which of them agree with it (link_windings.py of OneSheet)
     -> how many windings lie between those (links.py)
     + the team's sheet normals, a middle line, the reach of the papyrus
+Published patches can take the place of the tracings, and somebody's finished windings the place of the count (numbered.py).
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ from scipy.spatial import cKDTree
 from . import tifxyz
 from .atlas import make_slab
 from .links import polar, tell
+from .numbered import RELEASES, count_from, download, published
 from .parallel import forked
 from .surface import Scan
 from .tracks import tracks
@@ -164,10 +167,10 @@ def recipe(scroll, low, high, out, sense, bounds, here):
         k: dict(zarr=f"las_008_{k}.ome.zarr/{level}", scaledown=level, channels=[k]) for k in ("nx", "ny", "grad_mag")})))
     (data / "spiral-inputs.json").write_text(json.dumps(dict(
         schema_version=1, volume_uuid=volume, scroll=facts, umbilicus=dict(path="umbilicus.json"), lasagna=dict(manifest="lasagna_inputs/window.lasagna.json"))))
-    (out / "overrides.json").write_text(json.dumps(settings | dict.fromkeys(roles, True) | {"input_use_patch_overlaps": False}))
     # before: everything in one folder
     (data / "spiral-scroll.json").write_text(json.dumps(dict(schema_version=1, normal_zarr_group=str(level), **facts)))
     (out / "overrides_5a4388f.json").write_text(json.dumps(settings | dict.fromkeys(roles, False)))
+    (out / "overrides.json").write_text(json.dumps(settings | dict.fromkeys(roles, True) | {"input_use_patch_overlaps": False}))      # the last file: with it the folder is ready
     return f"""In villa/spiral-fitting (vc_object_ingest is a program of villa/vc_object_store):
   vc_object_ingest --db {here}/input.vcobj --author sheetvote --derive-uuids {same} --volume-uuid {volume} --scale-factor 1 --surface {here}/dataset/verified_patches --point-collections {here}/dataset/drawn_control_points.json
   FIT_SPIRAL_CONFIG_OVERRIDES="$(cat {here}/overrides.json)" FIT_SPIRAL_RUN_DIR={here}/fit python fit_spiral.py --inputs {here}/dataset/spiral-inputs.json --object-store {here}/input.vcobj --cache {here}/cache
@@ -194,36 +197,43 @@ def begin(out, request):
     file.write_text(json.dumps(request))
 
 
-def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, jobs=8, say=print):
-    """Everything for villa's fit_spiral.py: OUT/dataset and OUT/overrides.json"""
+def dataset(scroll, low, high, out, *, middle=None, rows=16, tracings=5.0, patches=None, windings=None, model_votes=False, jobs=8, say=print):
+    """Everything for villa's fit_spiral.py: OUT/dataset and OUT/overrides.json.  patches, windings: a path, or True for what is published"""
     if not scroll.scan or not scroll.fields or scroll.fields_matrix or not shutil.which("uv"):
         raise SystemExit("this needs uv (https://docs.astral.sh/uv) and a scroll that has a masked scan and sheet normals in the same voxels")
     out, whole, pieces, data = Path(out), Path(out) / "whole", Path(out) / "pieces", Path(out) / "dataset"
     line = hashlib.sha256(Path(middle).read_bytes()).hexdigest() if middle else scroll.middle
-    begin(out, dict(scroll=scroll.name, surface=scroll.surface, z=[low, high], middle=line, rows=rows, tracings=tracings))
+    ready = {name: RELEASES[name].format(scroll.name) if source is True else os.path.abspath(source) for name, source in (("patches", patches), ("windings", windings)) if source}
+    begin(out, dict(scroll=scroll.name, surface=scroll.surface, z=[low, high], middle=line, rows=rows, tracings=tracings, **ready, **dict(model_votes=True) if model_votes else {}))
     whole.mkdir(parents=True, exist_ok=True)
     middle_line(scroll, middle, whole / "axis.json")
+    patches, windings = (download(kind, scroll.name, out) if source is True else source for kind, source in (("patches", patches), ("windings", windings)))
+    if patches:
+        published(patches, low, high, whole / "patches", scroll.level, scroll.volume)
     chunk = Volume(scroll.surface, 0).chunk
-    for row in range(low // chunk, -(-high // chunk), rows):
+    for row in () if patches else range(low // chunk, -(-high // chunk), rows):
         for file in make_slab(scroll, str(out / "atlas"), row, rows=min(rows, -(-high // chunk) - row), tracings=tracings, jobs=jobs, overlap=True):
             for k, (net, *_) in enumerate(tifxyz.unpack(file)[0]):
                 z = net[..., 0]
                 if np.nanmax(z) >= low and np.nanmin(z) < high:
                     name = f"{Path(file).stem}_{k:05d}"
                     tifxyz.write_tifxyz(whole / "patches", name, tifxyz.tifxyz_files(net, spacing=tifxyz.SPACING, um=scroll.um, uuid=name))
-    if not (whole / "tracks.dbm.vctracks/metadata.json").exists():      # a run that was stopped in the count goes on from here
-        tracks(scroll, low, high, whole, jobs)
     known = {True: ["--sense", "-1"], False: ["--sense", "1"], None: []}[scroll.top_down]
+    store, axis, votes, here = whole / "tracks.dbm.vctracks", whole / "axis.json", whole / "votes.npz", Path(__file__).parent
+    run = lambda *command: subprocess.run(["uv", "run", "--python", "3.13", *map(str, command)], check=True)
+    if windings:
+        count_from(windings, low, high, whole, scroll.volume, int(known[1]) if known else 0, jobs)
+    elif not (whole / "windings/wind.npz").exists():             # a run that was stopped goes on from here
+        if not (store / "metadata.json").exists():
+            tracks(scroll, low, high, whole, jobs)
+        if model_votes and not votes.exists():
+            run(here / "vote.py", scroll.scan, scroll.level, store, axis, votes)
+        run(here / "count.py", store, axis, whole / "windings", known[1] if known else 0, jobs, *[votes] * model_votes)
 
     def agree(folder):
         shutil.rmtree(folder / "linked", ignore_errors=True)     # of a run that was stopped here
-        subprocess.run(["uv", "run", "--python", "3.13", LINK, folder, *known], check=True)
+        run(LINK, folder, "--rays", 1, *known)                   # which patches agree is all that is taken from it; its rays are replaced below
 
-    if not (whole / "windings/wind.npz").exists():
-        sense = known[1] if known else "0"
-        subprocess.run(["uv", "run", "--python", "3.13", Path(__file__).with_name("count.py"), whole / "tracks.dbm.vctracks", whole / "axis.json", whole / "windings", sense, str(jobs)], check=True)
-    agree(whole)                                                 # which patches agree with the count
-    shutil.rmtree(whole / "linked")                              # whole patches; only those that are on one winding all over
     cut_by_count(whole, pieces, scroll.um, jobs)
     agree(pieces)                                                # which pieces agree with the count
     sense = int(np.load(whole / "windings/wind.npz")["sense"])

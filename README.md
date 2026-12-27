@@ -195,6 +195,9 @@ sheetvote atlas MyScroll --surface https://.../surface.zarr --um 9.4 --out atlas
 # input for villa's spiral fit, here a scroll that has no published surface tracks; prints the commands for the fit
 sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447_z05500
 
+# the same in minutes: our published patches and sheetwalk's published windings, both fetched by the program
+sheetvote spiral PHerc0358 --z 3500 5000 --patches --windings --out spiral/PHerc0358_z03500
+
 # and after the fit: one flat surface for every winding, for an ink model
 sheetvote windings PHerc1447 spiral/PHerc1447_z05500/fit/meshes/fitted --spiral spiral/PHerc1447_z05500 --out spiral/PHerc1447_z05500/windings
 

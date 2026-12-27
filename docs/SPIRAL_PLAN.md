@@ -198,7 +198,7 @@ Added on 27 December 2026, 11:48 UTC. Known by then: everything above, WK at z 1
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 08:33 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out.
+State of 27 December 2026, 13:10 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out.
 
 | named | what | what became of it |
 |---|---|---|
@@ -212,23 +212,30 @@ State of 27 December 2026, 08:33 UTC. Three numbers are the shares of hidden poi
 | 05:24, 06:30 | PHerc. 1447, z 5500 and 13000 | with SOCRX, which had taken the place of SOCL and SOCR: 90.1 % and 88.5 %, no patches 21.2 % and 25.3 %. The known text was read at z 13000 and 11500 ([here](SPIRAL.md#can-one-read-on-it)) |
 | 08:43 | CMD | not fitted. CM4 is the same with the next version of the command |
 |  | GL, GCL | not fitted, though the input lay ready. So it stays open whether our cut helps OneSheet's patches too |
-|  | UL | **UL** 70.6 / – / – |
+|  | UL | **UL** 70.6 / 81.3 / – |
 | 09:54, 27 Dec 00:17 | PHerc. 813 and 826 | PHerc. 813: not fitted; PHerc. 826: not fitted |
 | 11:13 | SOCRX | **SOCRX** 68.6 / 81.5 / 67.9 |
 | 11:57 | FS | **FS** 53.3 / 62.8 / 65.5 |
-| 12:18 | PHerc. 1447, z 2500 to 16000 | 7 of nine windows, missing: z 10000, 14500 ([all of them](PHERC1447.md)) |
+| 12:18 | PHerc. 1447, z 2500 to 16000 | 8 of nine windows, missing: z 14500 ([all of them](SPIRAL.md#prize-scrolls)). Not fitted for z 14500: the hours went into WK, WS and JN |
 | 13:15 | SOM, SOX | **SOM** 69.4 / 80.8 / 71.0, **SOX** 67.2 / 80.9 / 71.8. SOX on PHerc. 800: 83.4 %, SOM not |
 | 13:55 | CM4 | **CM4** 62.1 / 78.3 / 73.5 |
-| 15:10 | one window on five more prize scrolls | PHerc. 125: not fitted; PHerc. 358: not fitted; PHerc. 1203: not fitted; PHerc. 1218: not fitted; PHerc. 1545: not fitted |
+| 15:10, 27 Dec 09:35 | one window on five more prize scrolls | PHerc. 125: not fitted; PHerc. 358: not fitted; PHerc. 1203: not fitted; PHerc. 1218: not fitted; PHerc. 1545: not fitted. No fits without patches there |
 | 17:24 | SOCRW, SOCRV, CM5, CM6 | **SOCRW** – / – / 66.1, **SOCRV** – / – / 68.1, **CM5** 62.5 / – / –, **CM6** 61.9 / – / –. Together no better than the old rule, so they went no further |
 | 18:34, 21:07 | the density map put right | PHerc. 800: no patches 33.5 %, ours, whole 83.4 %, ours 85.4 %. PHerc. 1447, z 13000: no patches 27.6 %, ours not fitted |
 | 22:15 | whole patches vote in the count | the count did not get better, so no fit |
-| 23:43 | better middle lines | PHerc. 1447, z 8500: with the old line 88.3 %, with the new one not fitted. PHerc. 800 with the team's line: no patches 34.7 %, OneSheet's 20,000 not fitted, ours 85.9 % |
+| 23:43 | better middle lines | PHerc. 1447, z 8500: with the old line 88.3 %, with the new one 91.1 %. PHerc. 800 with the team's line: no patches 34.7 %, OneSheet's 20,000 75.9 %, ours 85.9 % |
 | 27 Dec 03:10 | SS, SU | **SS** – / 75.8 / –, **SU** not fitted. On PHerc. 800: SS 85.2 %, SU not fitted |
-| 03:56, 05:10 | CMV | **CMV** – / – / 77.6 |
-| 03:56, 07:15 | PHerc. 1447 with votes in the count | z 7000: with not fitted, without not fitted; z 8500: with not fitted, without not fitted |
+| 03:56, 05:10 | CMV | **CMV** 62.8 / 80.1 / 77.6. Ahead of CM4 with its whole interval over the three windows, so the votes came into the command, as `--model-votes` |
+| 03:56, 07:15 | PHerc. 1447 with votes in the count | z 7000: with not fitted, without not fitted; z 8500: with not fitted, without 91.1 %. The counts with votes for these two and for z 10000 were stopped at 09:27: the hours went into WK, WS and JN |
 | 05:34 | CMVF | **CMVF** not fitted |
-| 07:41 | VL | **VL** not fitted |
+| 07:41 | VL | **VL** not fitted. OneSheet has [published](https://github.com/praysimanjuntak/onesheet/blob/0147132f66068e2928b7fad8dbc8d1a2735affbb/docs/unwrapping.md#evidence-from-fits) the same test with its own count: 66.7 / 77.6 / 79.9 |
+| 09:25 | WK, JN | **WK** 70.6 / 80.8 / 78.0, **JN** not fitted |
+| 09:35 | WS | **WS** 67.9 / 79.4 / 78.9 |
+| 09:35 | PHerc. 800 with the numbers of sheetwalk | ours 85.9 %, ours, numbered by sheetwalk not fitted |
+| 09:25 | PHerc. 1447 above z 16,000 | given up, see there |
+| 11:13 | one count through two windows of PHerc. 1447 | z 5500: not fitted, z 7000: not fitted (with counts of their own 90.1 % and 82.8 %) |
+| 11:48 | WW | **WW** not fitted |
+| 11:48 | PHerc. 1447, the other six windows with one count | z 2500: not fitted; z 4000: not fitted; z 8500: not fitted; z 10000: not fitted; z 11500: not fitted; z 13000: not fitted |
 <!-- /ledger -->
 
 ## All differences
@@ -305,18 +312,34 @@ State of 27 December 2026, 08:33 UTC. Three numbers are the shares of hidden poi
 | CM6 against V | +5.3 | +1.1 to +9.4 | 1 |
 | CM6 against CM4 | -0.2 | -1.7 to +1.4 | 1 |
 | CM6 against CM5 | -0.6 | -3.4 to +1.9 | 1 |
-| UL against V | +14.0 | +9.0 to +19.4 | 1 |
-| UL against SOCL | +2.5 | +0.0 to +5.3 | 1 |
-| UL against SOCRK | +1.8 | -0.5 to +4.2 | 1 |
-| UL against SOCRX | +2.0 | -0.1 to +4.2 | 1 |
+| UL against V | +10.9 | +7.6 to +14.2 | 2 |
+| UL against SOCL | +1.3 | -0.2 to +2.8 | 2 |
+| UL against SOCRK | +1.0 | -0.3 to +2.3 | 2 |
+| UL against SOCRX | +0.9 | -0.4 to +2.1 | 2 |
 | SS against A | +47.4 | +35.5 to +55.8 | 1 |
 | SS against FS | +13.0 | +8.1 to +18.4 | 1 |
 | SS against V | +2.3 | -4.6 to +7.6 | 1 |
-| CMV against A | +38.1 | +27.0 to +46.0 | 1 |
-| CMV against FS | +12.2 | +7.8 to +16.2 | 1 |
-| CMV against V | +3.0 | +0.6 to +5.9 | 1 |
-| CMV against SOCRX | +9.8 | +1.0 to +18.0 | 1 |
-| CMV against SOM | +6.6 | +1.5 to +13.6 | 1 |
-| CMV against SOX | +5.9 | +2.1 to +13.6 | 1 |
-| CMV against CM4 | +4.1 | +1.7 to +7.1 | 1 |
+| CMV against A | +40.6 | +35.5 to +44.5 | 3 |
+| CMV against FS | +13.0 | +9.8 to +16.2 | 3 |
+| CMV against V | +5.3 | +3.2 to +7.4 | 3 |
+| CMV against SOCRX | +0.8 | -2.8 to +3.9 | 3 |
+| CMV against SOM | -0.2 | -2.6 to +2.5 | 3 |
+| CMV against SOX | +0.2 | -1.9 to +3.1 | 3 |
+| CMV against CM4 | +2.2 | +0.6 to +4.0 | 3 |
+| CMV against SS | +4.3 | +0.4 to +10.7 | 1 |
+| WK against A | +43.5 | +38.5 to +47.3 | 3 |
+| WK against FS | +15.9 | +13.2 to +18.9 | 3 |
+| WK against V | +8.2 | +6.1 to +10.5 | 3 |
+| WK against S | +11.9 | +9.6 to +14.4 | 3 |
+| WK against SOCRX | +3.8 | +0.3 to +6.8 | 3 |
+| WK against SOM | +2.7 | +0.5 to +5.4 | 3 |
+| WK against CM4 | +5.2 | +2.9 to +7.5 | 3 |
+| WK against CMV | +2.9 | +1.2 to +4.7 | 3 |
+| WS against A | +42.4 | +37.4 to +46.2 | 3 |
+| WS against FS | +14.8 | +12.1 to +17.8 | 3 |
+| WS against V | +7.1 | +5.0 to +9.5 | 3 |
+| WS against S | +10.8 | +8.7 to +13.2 | 3 |
+| WS against CM4 | +4.1 | +1.8 to +6.5 | 3 |
+| WS against CMV | +1.9 | +0.1 to +3.7 | 3 |
+| WS against WK | -1.1 | -2.2 to -0.0 | 3 |
 <!-- /differences -->

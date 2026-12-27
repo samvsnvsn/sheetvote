@@ -12,7 +12,13 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 27 December 2026, 08:33 UTC. The fits go on, and the tables grow with them.
+**New with version 1.9.0, 27 December 2026, 13:11 UTC. The same fitter reaches 76.5 % over the three windows of Paris 4 when our patches are cut and numbered by the finished windings that [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has published (WK), and 75.4 % when the patches are the published ones too (WS).** That second input is made from public files, in 7 minutes and without a graphics card: `sheetvote spiral SCROLL --z LOW HIGH --patches --windings`. The patches that people checked reach 68.3 %. So it is 8.2 points more (95 % interval 6.1 to 10.5) and 7.1 more (5.0 to 9.5), and in each of the three windows the whole interval lies above zero. The highest mean of this test that was published before, as far as we know, is OneSheet's 74.7 %, checked patches with its count of the windings.
+
+- The numbers of the windings are sheetwalk's work, the patches are ours. The control is running: sheetwalk's own patches with its own numbers (WW). If that is as good, we will say so here.
+- By the arcs and fibres alone, without the marks that count windings, it is 6.1 points more (3.7 to 8.5) and 4.4 more (2.0 to 6.9). There z 8000 is level or a little behind: -1.6 (-3.6 to +0.9) and -1.7 (-3.6 to +0.6).
+- sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, which takes in the window at z 9900 and half of the one at z 8000. At z 13400 nobody chose anything: +7.3 (3.5 to 11.5) and +5.9 (2.2 to 9.7).
+
+The tables below hold these fits already. The text below was written at 08:33 UTC, before them.
 
 **On the two prize scrolls fitted so far our patches put most of the hidden ATLAS-15k area on one winding: 86 % in PHerc. 800, 83 to 93 % in six windows of PHerc. 1447 (89 % over all six). Without patches it is 35 % in PHerc. 800 and 21 and 25 % in the two windows of PHerc. 1447 where we tried that. On PHerc. 800 OneSheet's patches reach 75 % and sheetstack's input 85 %, level with ours.** For its number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %. By two more judges, KOLLEMA's numbered sheets and ATLAS-30K, ours is ahead of both, except on sheets that touch, where OneSheet's is level (tables below).
 
@@ -93,14 +99,17 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **SOK**: SO, windings told where the count agrees | 8,494 / 9,674 / 8,816 | 67.2<br><sub>82 / 39 / 80</sub> | not run | not run |  |
 | **SOCRW**: SOCRX, but nothing is told across a place where number and distance disagree | 11,037 / 11,863 / 11,257 | not run | not run | 66.1<br><sub>70 / 47 / 81</sub> |  |
 | **SOCRV**: SOCRX, but nothing is told across a place with room for one more winding | 11,037 / 11,863 / 11,257 | not run | not run | 68.1<br><sub>73 / 48 / 83</sub> |  |
-| **CM4**: what `sheetvote spiral` writes, version 1.4.0 | 9,249 / 10,804 / 9,573 | 62.1<br><sub>76 / 37 / 72</sub> | 78.3<br><sub>92 / 48 / 95</sub> | 73.5<br><sub>95 / 47 / 79</sub> | 71.3 |
+| **CM4**: what `sheetvote spiral` writes, without a graphics card | 9,249 / 10,804 / 9,573 | 62.1<br><sub>76 / 37 / 72</sub> | 78.3<br><sub>92 / 48 / 95</sub> | 73.5<br><sub>95 / 47 / 79</sub> | 71.3 |
 | **CM5**: CM4, windings told as in SOCRW | 9,249 / – / – | 62.5<br><sub>75 / 35 / 77</sub> | not run | not run |  |
 | **CM6**: CM4, windings told as in SOCRV | 9,249 / – / – | 61.9<br><sub>76 / 37 / 73</sub> | not run | not run |  |
-| **UL**: OneSheet's and ours together, all cut and linked | 19,929 / 21,216 / 19,655 | 70.6<br><sub>88 / 40 / 84</sub> | not run | not run |  |
+| **UL**: OneSheet's and ours together, all cut and linked | 19,929 / 21,216 / 19,655 | 70.6<br><sub>88 / 40 / 84</sub> | 81.3<br><sub>99 / 52 / 94</sub> | not run |  |
 | **SS**: the spiral input that [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1 publishes | – / 1,794 / – | not run | 75.8<br><sub>88 / 47 / 92</sub> | not run |  |
-| **CMV**: CM4, with votes of the team's winding model in the count | 9,278 / 10,865 / 9,634 | not run | not run | 77.6<br><sub>96 / 47 / 90</sub> |  |
+| **CMV**: what it writes with `--model-votes`: the team's winding model has a say in the count | 9,278 / 10,865 / 9,634 | 62.8<br><sub>77 / 38 / 73</sub> | 80.1<br><sub>97 / 49 / 94</sub> | 77.6<br><sub>96 / 47 / 90</sub> | 73.5 |
+| **WK**: our patches, cut and told by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) in place of a count | 11,318 / 12,533 / 11,355 | 70.6<br><sub>86 / 41 / 85</sub> | 80.8<br><sub>97 / 51 / 94</sub> | 78.0<br><sub>96 / 49 / 88</sub> | 76.5 |
+| **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 2,397 / 2,609 / 2,344 | 67.9<br><sub>81 / 39 / 84</sub> | 79.4<br><sub>97 / 49 / 92</sub> | 78.9<br><sub>97 / 48 / 91</sub> | 75.4 |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.9<br><sub>88 / 44 / 89</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.1 |
+| *published by OneSheet: ... with counted windings* | | 66.7<br><sub>76 / 40 / 84</sub> | 77.6<br><sub>87 / 54 / 92</sub> | 79.9<br><sub>100 / 48 / 92</sub> | 74.7 |
 | *published by OneSheet: OneSheet's grown patches* | | 56.8<br><sub>72 / 25 / 74</sub> | 70.5<br><sub>94 / 44 / 73</sub> | 70.2<br><sub>96 / 41 / 73</sub> | 65.8 |
 | *published by OneSheet: ... checked and with counted windings* | | 65.7<br><sub>81 / 36 / 80</sub> | 79.7<br><sub>93 / 53 / 93</sub> | 78.0<br><sub>99 / 47 / 88</sub> | 74.5 |
 
@@ -122,9 +131,16 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | CM6 against V | +5.3 | +1.1 to +9.4 | 1 |
 | CM4 against FS | +10.7 | +7.0 to +14.6 | 3 |
 | CM4 against SOCRX | -1.4 | -5.2 to +1.7 | 3 |
-| CMV against CM4 | +4.1 | +1.7 to +7.1 | 1 |
-| CMV against V | +3.0 | +0.6 to +5.9 | 1 |
-| CMV against FS | +12.2 | +7.8 to +16.2 | 1 |
+| CMV against CM4 | +2.2 | +0.6 to +4.0 | 3 |
+| CMV against V | +5.3 | +3.2 to +7.4 | 3 |
+| CMV against FS | +13.0 | +9.8 to +16.2 | 3 |
+| WK against V | +8.2 | +6.1 to +10.5 | 3 |
+| WK against CM4 | +5.2 | +2.9 to +7.5 | 3 |
+| WK against CMV | +2.9 | +1.2 to +4.7 | 3 |
+| WK against FS | +15.9 | +13.2 to +18.9 | 3 |
+| WS against V | +7.1 | +5.0 to +9.5 | 3 |
+| WS against WK | -1.1 | -2.2 to -0.0 | 3 |
+| WS against S | +10.8 | +8.7 to +13.2 | 3 |
 | SOCRX against SS | +5.8 | +1.6 to +12.8 | 1 |
 | CM4 against SS | +2.5 | -3.7 to +10.7 | 1 |
 | SS against V | +2.3 | -4.6 to +7.6 | 1 |
@@ -137,8 +153,8 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | S against V | -3.7 | -6.3 to -1.2 | 3 |
 | SO against S | +3.0 | +0.6 to +6.0 | 3 |
 | SOCL against SOL | +5.0 | +3.0 to +7.4 | 2 |
-| UL against V | +14.0 | +9.0 to +19.4 | 1 |
-| UL against SOCRX | +2.0 | -0.1 to +4.2 | 1 |
+| UL against V | +10.9 | +7.6 to +14.2 | 2 |
+| UL against SOCRX | +0.9 | -0.4 to +2.1 | 2 |
 
 ### The finished surfaces, by a second judge
 
@@ -159,13 +175,16 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **SOK**: SO, windings told where the count agrees | 5.6 % / 83 % / 10.7 |  |  |
 | **SOCRW**: SOCRX, but nothing is told across a place where number and distance disagree |  |  | 3.2 % / 88 % / 9.2 |
 | **SOCRV**: SOCRX, but nothing is told across a place with room for one more winding |  |  | 4.1 % / 87 % / 8.7 |
-| **CM4**: what `sheetvote spiral` writes, version 1.4.0 | 6.3 % / 81 % / 8.8 | 0.7 % / 99 % / 8.6 | 4.8 % / 86 % / 7.5 |
+| **CM4**: what `sheetvote spiral` writes, without a graphics card | 6.3 % / 81 % / 8.8 | 0.7 % / 99 % / 8.6 | 4.8 % / 86 % / 7.5 |
 | **CM5**: CM4, windings told as in SOCRW | 5.7 % / 86 % / 10.5 |  |  |
 | **CM6**: CM4, windings told as in SOCRV | 3.8 % / 82 % / 8.8 |  |  |
-| **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 |  |  |
+| **UL**: OneSheet's and ours together, all cut and linked | 4.1 % / 89 % / 10.8 | 0.0 % / 100 % / 9.1 |  |
 | **SS**: the spiral input that [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1 publishes |  | 0.7 % / 100 % / 9.4 |  |
-| **CMV**: CM4, with votes of the team's winding model in the count |  |  | 2.9 % / 96 % / 7.9 |
+| **CMV**: what it writes with `--model-votes`: the team's winding model has a say in the count | 3.8 % / 82 % / 9.1 | 0.0 % / 100 % / 8.8 | 2.9 % / 96 % / 7.9 |
+| **WK**: our patches, cut and told by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) in place of a count | 7.3 % / 85 % / 12.7 | 2.1 % / 98 % / 9.9 | 2.0 % / 97 % / 11.1 |
+| **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 8.5 % / 84 % / 12.7 | 0.7 % / 99 % / 10.0 |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
+| *published by OneSheet: ... with counted windings* | 7.1 % / 83 % / 10.5 | 0.7 % / 100 % / 8.9 | 2.5 % / 96 % / 8.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 7.9 % / 84 % / 10.8 | 0.0 % / 100 % / 9.1 | 2.9 % / 95 % / 8.8 |
 | *published by Andreas Hadjinicolaou: [VOLUTA](https://github.com/AndreasHad04/voluta-paris4), the whole scroll, no fit* | 7.4 % / 84 % / 9.4 | 0.8 % / 98 % / 7.1 | 0.8 % / 98 % / 8.7 |
 
@@ -175,27 +194,26 @@ VOLUTA leaves more of the papyrus out: 16, 20, 5 % of the points on hidden fibre
 
 Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit, by villa's own measure: within 0.45 windings and 6 voxels (52 to 56 µm) of it. villa takes one vertex off every edge of a patch before it scores it; a scrap that is gone after that is not judged (20 of 856 in PHerc. 800).
 
-| window | judged on | no patches (A) | OneSheet's patches (OL) | sheetstack's input (SS) | **ours (SOCRX)** | our patches |
-|---|---|---|---|---|---|---|
-| PHerc. 1447, z 4000 to 5500 | 198 patches, 20 cm² |  |  |  | **92.8 %** | 12,997 |
-| PHerc. 1447, z 5500 to 7000 | 357 patches, 39 cm² | 21.2 % |  |  | **90.1 %** | 11,888 |
-| PHerc. 1447, z 7000 to 8500 | 181 patches, 17 cm² |  |  |  | **82.8 %** | 12,864 |
-| PHerc. 1447, z 8500 to 10000 | 197 patches, 17 cm² |  |  |  | **88.3 %** | 12,987 |
-| PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** | 10,486 |
-| PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** | 8,186 |
-| PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 32.0 % | 74.8 % | 85.2 % | **85.4 %** | 19,137 |
+| window | judged on | no patches (A) | OneSheet's patches (OL) | sheetstack's input (SS) | **ours (SOCRX)** | **ours, numbered by sheetwalk (WK)** | our patches |
+|---|---|---|---|---|---|---|---|
+| PHerc. 1447, z 4000 to 5500 | 198 patches, 20 cm² |  |  |  | **92.8 %** |  | 12,997 |
+| PHerc. 1447, z 5500 to 7000 | 357 patches, 39 cm² | 21.2 % |  |  | **90.1 %** |  | 11,888 |
+| PHerc. 1447, z 7000 to 8500 | 181 patches, 17 cm² |  |  |  | **82.8 %** |  | 12,864 |
+| PHerc. 1447, z 8500 to 10000 | 197 patches, 17 cm² |  |  |  | **91.1 %** |  | 12,868 |
+| PHerc. 1447, z 10000 to 11500 | 173 patches, 14 cm² |  |  |  | **93.1 %** |  | 7,413 |
+| PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** |  | 10,486 |
+| PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
+| PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** |  | 18,066 |
 
-Ours is ahead of OneSheet's in PHerc. 800 by 10.6 points (95 % interval 8.0 to 13.8). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
+Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
 
-Counted with the older middle lines, which lie beside the middle in places ([why they were replaced](SPIRAL_PLAN.md)): PHerc. 1447, z 7000, 8500, 11500, 13000; PHerc. 800, z 11000. In the other windows of the table the old and the new line run close together, or the new one was used.
+Counted with the older middle lines, which lie beside the middle in places ([why they were replaced](SPIRAL_PLAN.md)): PHerc. 1447, z 7000, 11500, 13000. In the other windows of the table the old and the new line run close together, or the new one was used.
 
 Other inputs in these windows:
 
 | window | input | patches | on one winding |
 |---|---|---|---|
 | PHerc. 1447, z 13000 | **SOCR**: ours, cut where the count changes, only the pieces that agree with the count | 7,337 | 88.2 % |
-| PHerc. 800, z 11000 | **OL**: OneSheet's command with 4,000 patches grown instead of 20,000 | 3,419 | 68.4 % |
-| PHerc. 800, z 11000 | **SOCRK**: ours, all cut pieces kept, windings told where the count agrees | 19,137 | 85.2 % |
 
 Does the cut help? In PHerc. 800, with the same told windings and the density map put right in both fits, whole patches (SOX) reach 83.4 % and cut ones (SOCRX) 85.4 %: -2.0 points for the whole ones (95 % interval -3.1 to -1.0). In the three windows of Paris 4 no difference can be shown (+0.6 points, -4.3 to +3.8). So the command cuts.
 
@@ -203,15 +221,16 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 
 [KOLLEMA](https://github.com/AndreasHad04/kollema) (Andreas Hadjinicolaou) numbers the sheets in crops of 40 papyri and publishes pairs of points. Two points on one sheet must lie on one winding of the fit, two points on sheets that touch must lie one winding apart. Cells: right pairs on one sheet inside a crop / on one sheet over two crops / on sheets that touch, in %. [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) is the successor of ATLAS-15k; its share of area on one winding, in %, is measured on the written surfaces, with villa's rule. No fit has read either of them.
 
-| window | KOLLEMA: no patches | OneSheet's | sheetstack's | **ours** | ATLAS-30K: no patches | OneSheet's | sheetstack's | **ours** |
-|---|---|---|---|---|---|---|---|---|
-| PHerc. 1447, z 4000 |  |  |  | **98 / 97 / 98** |  |  |  | **97** |
-| PHerc. 1447, z 5500 |  |  |  | **98 / 96 / 96** |  |  |  | **95** |
-| PHerc. 1447, z 7000 |  |  |  | **97 / 96 / 92** |  |  |  | **88** |
-| PHerc. 1447, z 8500 |  |  |  | **96 / 94 / 96** |  |  |  | **78** |
-| PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  | **96** |
-| PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** | 42 |  |  | **94** |
-| PHerc. 800, z 11000 | 55 / 42 / 73 | 86 / 84 / 93 | 90 / 89 / 86 | **94 / 93 / 92** | 22 | 68 | 68 | **79** |
+| window | KOLLEMA: no patches | OneSheet's | sheetstack's | **ours** | **ours, numbered by sheetwalk** | ATLAS-30K: no patches | OneSheet's | sheetstack's | **ours** | **ours, numbered by sheetwalk** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PHerc. 1447, z 4000 |  |  |  | **98 / 97 / 98** |  |  |  |  | **97** |  |
+| PHerc. 1447, z 5500 |  |  |  | **98 / 96 / 96** |  |  |  |  | **95** |  |
+| PHerc. 1447, z 7000 |  |  |  | **97 / 96 / 92** |  |  |  |  | **88** |  |
+| PHerc. 1447, z 8500 |  |  |  | **96 / 95 / 96** |  |  |  |  | **91** |  |
+| PHerc. 1447, z 10000 |  |  |  | **96 / 95 / 96** |  |  |  |  | **93** |  |
+| PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  |  | **96** |  |
+| PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
+| PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** |  | 27 | 70 | 68 | **80** |  |
 
 ### The density map, as it is and put right
 
@@ -234,6 +253,8 @@ Up to version 1.5.0 the command took the middle lines that [yupengtang](https://
 |---|---|---|---|---|---|
 | PHerc. 800, z 11000 | no patches | before | 33.5 % | 26 % | 59 / 45 / 87 |
 | PHerc. 800, z 11000 | no patches | now | 34.7 % | 27 % | 65 / 53 / 84 |
+| PHerc. 1447, z 8500 | ours | before | 88.3 % | 78 % | 96 / 94 / 96 |
+| PHerc. 1447, z 8500 | ours | now | 91.1 % | 91 % | 96 / 95 / 96 |
 <!-- /results -->
 
 ### The patches themselves, by 645 fibres
@@ -292,9 +313,11 @@ writes a complete input for villa's `fit_spiral.py` and prints the commands that
    | ours | 99.2 % (96 %) | 72.5 % (70 %) | 82.8 % (95 %) |
    | ours, and every confirmed patch votes that its vertices share a winding | 99.2 % (96 %) | 74.7 % (70 %) | 77.1 % (96 %) |
 
-   The votes help by the fibres and hurt by the marks, so the command does without them.
+   The votes of the patches help by the fibres and hurt by the marks, so the command does without them.
 
 3. **The count**: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts gives every track its winding, with the settings of `link_windings.py` of [OneSheet](https://github.com/praysimanjuntak/onesheet). By itself lattice-unroll keeps all its steps in memory, 24 to 34 GB for the windows here. [count.py](../sheetvote/count.py) does the steps slab by slab around its solver and comes to the same numbers with 5 to 10 GB. It runs alone too, on any store of tracks: `uv run --python 3.13 count.py STORE AXIS.json OUT SENSE JOBS`.
+
+   **With `--model-votes`** the team's [winding surface model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) has a say in it ([vote.py](../sheetvote/vote.py)). It looks at random cubes of the window, 11 for every 10 slices, and says for two tracks in a cube how many windings lie between them. One such vote weighs a quarter of a crossing of two tracks. On Paris 4 that is worth +2.2 points. It needs a graphics card with 4 GB free, fetches 1.2 GB of weights once, and takes about 40 minutes for 1,500 slices on an RTX 4090. The judge KOLLEMA took its pairs from the same model, so it cannot judge a fit that was made with these votes.
 4. **The cut** ([spiral.py](../sheetvote/spiral.py)): where the count changes on a patch, the patch is cut.
 5. **The links** ([links.py](../sheetvote/links.py)): `link_windings.py` once more, on the pieces, finds those that agree with the count. Then 30,000 rays go outwards from the middle line, and the fitter is told how many windings lie between the pieces that a ray meets, but not across a place where the count contradicts itself, which is where the next sheet outwards carries the same number again. The pieces that do not agree with the count stay in the fit without a winding.
 6. The team's sheet normals for the window and their density map. That map says how many windings one crosses on the way outwards, and it shows 1.1 to 1.6 for each one there is; it is put right with the formula that [sheetstack](https://github.com/brilliantnodes/sheetstack) found ([what this changes](#the-density-map-as-it-is-and-put-right)). Then settings that suit the window (without the outer shell and the winding inference, which the test on Paris 4 has), and the middle line: the one that the team drew by hand and publishes with the scans (PHerc. 125, 211, 358, 800, 813, 826 and 1203 of the 13 prize scrolls), else the one that [vesuvius-auto-umbilicus](https://github.com/laoniandisko/vesuvius-auto-umbilicus) found by itself (your own with `--middle`). Up to version 1.5.0 the command took the lines that [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) published for all 13. In places they lie beside the middle of the scroll ([how far](SPIRAL_PLAN.md)).
@@ -308,5 +331,15 @@ sheetvote windings PHerc1447 spiral/PHerc1447/fit/meshes/fitted --spiral spiral/
 makes one flat surface of every winding ([windings.py](../sheetvote/windings.py)), a tifxyz folder that an ink model can read. It takes a minute and no graphics card. The fitter spaces its vertices evenly in its round model; in the pressed scroll they lie 25 to 30 voxels apart, unevenly, so letters come out narrow. Here rows and columns are moved so that they are 20 apart in the median. The windings of the fitter also run on where the papyrus has ended; these stop with the masked scan. The first row is the top of the scroll and the normal points away from the writing, as in the published sheets. `support.tif` marks where a patch lies on the winding, within 3 voxels: there the surface is a traced sheet, elsewhere it is the fitter's guess. `windings.csv` lists area and support. `--add` shifts the numbers, so that windows on top of each other can share them ([bench/join_windows.py](../bench/join_windows.py)).
 
 It needs [uv](https://docs.astral.sh/uv), a scroll with a masked scan and sheet normals in the same voxels, and about 10 GB of memory (measured with 8 processes; tracing takes more with more of them). If it stops half way, start the same command again: it goes on from what is there. A window of 400 slices of PHerc. 358 took 16 minutes on 12 cores, 1,500 slices of PHerc. 1447 took 77, of which 50 are the count. The files of the [data set](DATASET.md) go into a fit without any of this, since every patch is a tifxyz folder: unzip them into `verified_patches/`.
+
+### In minutes, from published files
+
+```bash
+sheetvote spiral PHerc0358 --z 3500 5000 --patches --windings --out spiral/PHerc0358
+```
+
+`--patches` takes the patches of [our data set](DATASET.md) in place of new tracings. `--windings` takes finished windings in place of a count: those that [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has published for 21 scrolls, all 13 prize scrolls among them. The program fetches both. The cut and the links stay as they are. From a fresh installation this took 7 minutes for 1,500 slices, without a graphics card. The numbers of sheetwalk run through the whole height of a scroll, so windows on top of each other get the same ones.
+
+`--windings` alone traces new patches, more of them on top of each other than the data set holds, and leaves only the count to sheetwalk: 16 minutes for 1,500 slices of PHerc. 1447 on 12 cores, with 9 GB of memory. Both options also take a path: `--patches` a zip or a folder that `sheetvote export` made, `--windings` a folder with one tifxyz surface a winding, w001, w002 and so on outwards, each one turn from the first column to the last. The windings of an earlier fit are such a folder.
 
 The winding numbers hold between neighbours, not from the middle of the scroll outwards. We held those of our cut patches on Paris 4 (z 9900 to 10900) against what people drew there: 99 % of the points on their arcs along a sheet and 93 % of their marks that count windings lie on a patch with the right number, as far as they lie on one at all (79 and 74 %). But two counts of the same slices of PHerc. 800, one on the team's tracks and one on ours, drift apart by up to seven windings from one side of the scroll to the other.

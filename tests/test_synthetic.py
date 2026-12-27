@@ -4,6 +4,7 @@ A tracer that walks through the glued spot may come out on the wrong sheet.  Vot
 """
 import json
 import re
+import tarfile
 from types import SimpleNamespace
 
 import numpy as np
@@ -11,7 +12,7 @@ import pytest
 import tifffile
 from numcodecs import get_codec
 
-from sheetvote import atlas, clean, cli, cut, facing, judge, links, scrolls, spiral, surface, tifxyz, tracer, tracks, volume, windings
+from sheetvote import atlas, clean, cli, cut, facing, judge, links, numbered, scrolls, spiral, surface, tifxyz, tracer, tracks, volume, windings
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -290,6 +291,34 @@ def test_count_gives_the_numbers_of_lattice_unroll(tmp_path, store, monkeypatch,
     assert known.mean() > 0.9 and np.mean(np.abs(np.diff(np.unique(mine["wind"][known]))) == 1) == 1
 
 
+def test_votes_from_outside_join_what_the_traces_do_not(tmp_path, scroll, monkeypatch):
+    """No trace crosses slices 290 to 310.  Below and above are numbered together only when somebody else says how they lie to each other."""
+    pytest.importorskip("lattice_unroll.lattice")
+    from sheetvote import count
+
+    monkeypatch.setattr(tracks, "Volume", type("Volume", (), dict(chunk=64, __init__=lambda self, *_: None, stored=lambda self, rows: list(rows))))
+    monkeypatch.setattr(tracks, "load_surface", lambda *_: scroll)
+    parts = [tracks.tracks(Scroll("made-up", "", 0, 9.6, ""), low, high, str(tmp_path / str(low)), jobs=2) for low, high in ((100, 290), (310, 500))]
+    both = tmp_path / "both"
+    both.mkdir()
+    for name, kind in (("coordinates.i32", "<i4"), ("z_bounds.i32", "<i4"), ("family_codes.i8", "i1"), ("offsets.i64", "<i8")):
+        first, second = (np.fromfile(f"{part}/{name}", kind) for part in parts)
+        np.concatenate([first, first[-1] + second[1:]] if name == "offsets.i64" else [first, second]).tofile(both / name)
+    points = np.fromfile(both / "coordinates.i32", "<i4").reshape(-1, 3)
+    (both / "metadata.json").write_text(json.dumps(dict(z=[100, 500], point_count=len(points))))
+    (tmp_path / "axis.json").write_text(json.dumps({"control_points": [dict(x=320, y=-900, z=0), dict(x=330, y=-880, z=640)]}))
+    zyx, *_ = count.load(both, 100, 500)
+    sheet, rng = np.rint(sheet_number(zyx.astype(float))).astype(int), np.random.default_rng(0)
+    i, j = rng.choice(np.flatnonzero(zyx[:, 0] < 290), 3000), rng.choice(np.flatnonzero(zyx[:, 0] > 310), 3000)
+    np.savez(tmp_path / "votes.npz", i=i, j=j, d=(sheet[j] - sheet[i]).astype(np.int8))
+    alone, joined = ({}, {})
+    for found, *votes in ((alone,), (joined, tmp_path / "votes.npz")):
+        count.main(both, tmp_path / "axis.json", tmp_path / f"out{len(votes)}", 1, 2, *votes)
+        wind = np.load(tmp_path / f"out{len(votes)}/wind.npz")["wind"].astype(int)
+        found.update(known=(wind > -30000).mean(), right=np.unique((wind - sheet)[wind > -30000], return_counts=True)[1].max() / (wind > -30000).sum())
+    assert alone["known"] < 0.6 and joined["known"] > 0.9 and joined["right"] > 0.97
+
+
 def test_only_the_density_is_put_right(tmp_path):
     values, zlib = np.random.default_rng(0).integers(0, 256, (3, 2, 64, 64, 64), "u1"), get_codec({"id": "zlib"})
     for name, chunks in zip(("nx", "ny", "density"), values):
@@ -436,6 +465,80 @@ def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypat
         assert support[inside].all() if winding == 10 else not support.any()
     with pytest.raises(SystemExit, match="already"):             # nothing of two runs in one folder
         windings.windings(made_up, tmp_path / "fit", tmp_path / "made", tmp_path / "out", name="x")
+
+
+@pytest.mark.parametrize("way, grows", [(1, 1), (-1, 1), (1, -1)])
+def test_finished_windings_take_the_place_of_a_count(tmp_path, way, grows):
+    """A spiral with 20 voxels between the windings, one surface a turn, vertices 18 voxels apart, a hole in every winding, the ends
+    torn, in some of them two rows of which only a crumb is left, in the wrong columns.  ``way``: does the angle grow along the columns?
+    ``grows``: does the last column lead to the next number or to the one before?"""
+    rng, first = np.random.default_rng(0), 0.13
+    out = lambda number: 300 + 20 * number                       # number = the turns so far
+    (tmp_path / "axis.json").write_text(json.dumps({"control_points": [dict(x=1000, y=1000, z=0)]}))
+    for winding in range(1, 25):
+        z, share = np.meshgrid(np.arange(1, 700, 18.0), np.linspace(0, 1, int(2 * np.pi * out(winding) / 18)), indexing="ij")
+        radius, angle = out(winding + grows * share), 2 * np.pi * (first + way * share)
+        net = np.stack([z, 1000 + radius * np.sin(angle), 1000 + radius * np.cos(angle)], -1)
+        net[10:14, 20:30] = np.nan
+        for row in range(0, len(net), 5):
+            net[row, -rng.integers(1, 60):] = np.nan
+        for row, ahead in ((16, 0.4), (17, 0.8)) if winding % 7 == 5 else ():
+            shift = int(ahead * net.shape[1])
+            crumb = net[row, shift:shift + 4].copy()
+            net[row] = np.nan
+            net[row, :4] = crumb
+        tifxyz.write_tifxyz(tmp_path / "theirs", f"w{winding:03d}", tifxyz.tifxyz_files(net, spacing=18, um=9.4, volume_uuid="v"))
+    assert numbered.count_from(tmp_path / "theirs", 200, 500, tmp_path, "v", 0, 2) == way * grows
+    place = np.load(tmp_path / "windings/band_200_500.npz")["zyx"].astype(float)
+    solved = np.load(tmp_path / "windings/wind.npz")
+    assert place[:, 0].min() < 190 and place[:, 0].max() > 510 and len(place) == len(solved["wind"])
+    y, x = place[:, 1:].T - 1000
+    whole = solved["wind"] + int(solved["sense"]) * np.arctan2(y, x) / 2 / np.pi - (np.hypot(y, x) - 300) / 20      # the same for all points
+    assert np.ptp(whole) < 0.2
+    line = tmp_path / "axis.json"
+    below, above = (dict(zip(map(tuple, p.tolist()), n.tolist())) for p, n, _ in (numbered.numbers_of(tmp_path / "theirs", *z, line, "v", 0, 2) for z in ((100, 340), (320, 600))))
+    assert len(below.keys() & above.keys()) > 1000 and all(above[p] == below[p] for p in below.keys() & above.keys())      # windows on top of each other
+    with pytest.raises(SystemExit, match="that fit slices"):     # the scroll winds the other way
+        numbered.count_from(tmp_path / "theirs", 200, 500, tmp_path, "v", -way * grows, 2)
+    with pytest.raises(SystemExit, match="lies in scan v"):
+        numbered.count_from(tmp_path / "theirs", 200, 500, tmp_path, "another", 0, 2)
+
+
+def test_published_patches_of_a_window(tmp_path):
+    z, x = np.meshgrid(np.arange(0, 100, 5.0), np.arange(100, 200, 5.0), indexing="ij")
+    patch = lambda low: (np.stack([z + low, x, x], -1), np.ones(z.shape, "u1"), np.ones(z.shape), 1.0, 3.0)
+    tifxyz.pack(tmp_path / "made_z00000_s2.npz", [patch(1), patch(301), patch(801)], dict(level=2, spacing=5, um=8.0, volume="v"))
+    cli.export([str(tmp_path / "made_z00000_s2.npz")], str(tmp_path / "made.zip"))
+    cli.export([str(tmp_path / "made_z00000_s2.npz")], str(tmp_path / "made"))
+    for source in ("made.zip", "made"):
+        (tmp_path / f"from_{source}/left").mkdir(parents=True)        # by a run that was stopped
+        numbered.published(tmp_path / source, 350, 500, tmp_path / f"from_{source}", 2, "v")
+        (folder,) = (tmp_path / f"from_{source}").iterdir()
+        net, meta = tifxyz.read_tifxyz(folder)
+        assert folder.name == "made_z00000_s2_00001" and np.allclose(net, patch(301)[0]) and abs(meta["scale"][0] - 1 / 5) < 1e-9
+        assert abs(meta["area_cm2"] - 400 * (5 * 8e-4) ** 2) < 1e-3
+    with pytest.raises(SystemExit, match="no patch"):
+        numbered.published(tmp_path / "made", 5000, 6000, tmp_path / "none", 2, "v")
+    with pytest.raises(SystemExit, match="lies in scan v"):
+        numbered.published(tmp_path / "made.zip", 350, 500, tmp_path / "other", 2, "another")
+
+
+def test_what_is_published_is_fetched_once(tmp_path, monkeypatch):
+    (tmp_path / "X/windings/w001").mkdir(parents=True)
+    for name in ("x.tif", "y.tif", "z.tif", "meta.json", "confidence.tif"):
+        (tmp_path / "X/windings/w001" / name).write_text(name)
+    with tarfile.open(tmp_path / "X-windings.tar.xz", "w:xz") as archive:
+        archive.add(tmp_path / "X", "X")
+    (tmp_path / "X_s2.zip").write_bytes(b"the first half")
+    for kind, name in (("windings", "{}-windings.tar.xz"), ("patches", "{}_s2.zip")):
+        monkeypatch.setitem(numbered.RELEASES, kind, f"{tmp_path.as_uri()}/{name}")
+    folder = numbered.download("windings", "X", tmp_path)
+    assert sorted(file.name for file in (folder / "w001").iterdir()) == ["meta.json", "x.tif", "y.tif", "z.tif"]
+    (tmp_path / "X-windings.tar.xz").unlink()
+    assert numbered.download("windings", "X", tmp_path) == folder
+    with pytest.raises(SystemExit, match="half way"):
+        numbered.download("patches", "X", tmp_path)
+    assert not (tmp_path / "patches.zip").exists()
 
 
 def test_a_folder_is_for_one_window(tmp_path):

@@ -4,7 +4,7 @@
 # ///
 """The winding count of lattice-unroll with a quarter of its memory.
 
-    uv run --python 3.13 count.py TRACK_STORE AXIS.json OUT_DIR SENSE [JOBS]        SENSE 1 or -1; 0 = try both on 200 slices
+    uv run --python 3.13 count.py TRACK_STORE AXIS.json OUT_DIR SENSE [JOBS] [VOTES.npz]        SENSE 1 or -1; 0 = try both on 200 slices
 
 Matt Watts' lattice-unroll (MIT, https://github.com/mrwatts88/lattice-unroll) gives every surface track a whole winding number: the
 tracks vote, and the numbers that break the least of the votes are found exactly.  It keeps all steps of that work in memory until it
@@ -13,7 +13,9 @@ over is given back before the solver starts.  The votes, the start and the solve
 the test compares them, and so did a window of 1,500 slices with 129 million points.
 
 The settings are those of OneSheet's link_windings.py (crossings 8, near misses 4, two rounds of splitting, no track held back), and
-OUT_DIR gets the two files which that program reads: wind.npz and band_LOW_HIGH.npz.  This file runs by itself, without sheetvote."""
+OUT_DIR gets the two files which that program reads: wind.npz and band_LOW_HIGH.npz.  This file runs by itself, without sheetvote.
+
+VOTES.npz (vote.py) holds votes that do not come from the traces: i, j = two points, d = windings that j lies further out than i."""
 import json
 import multiprocessing
 import os
@@ -28,6 +30,7 @@ from scipy.sparse import csgraph
 
 TURN, NONE, STEP = 2 * np.pi, -10 ** 6, 20_000_000
 CROSS, NEAR, GAP1, GAP2, LEAST, EVERY, TAIL = 8.0, 4.0, 26.0, 45.0, 6, 2, 0.0005
+OTHER = 2.0                                                      # weight of a vote from VOTES.npz
 T0 = time.time()
 
 
@@ -173,7 +176,7 @@ def gather(key, w):
     return key[new], np.add.reduceat(w[o].astype(np.float64), new), np.diff(np.r_[new, len(key)])
 
 
-def count(store, axis, low, high, sense, jobs=1, splits=2, band=None):
+def count(store, axis, low, high, sense, jobs=1, splits=2, band=None, votes=None):
     """-> the winding of every point (int16, -30000 = none), the number to add so that the innermost is 10, the share of the vote weight that is kept"""
     zyx, first, fam, track = load(store, low, high)
     n, atom = len(zyx), owner(first, len(zyx))
@@ -198,11 +201,15 @@ def count(store, axis, low, high, sense, jobs=1, splits=2, band=None):
     # two points side by side on either side of the seam of the angle: their numbers differ by one turn
     seam = lambda i, j: np.concatenate([np.rint((th[j[k:k + STEP]].astype(np.float64) - th[i[k:k + STEP]]) / TURN).astype(np.int8) for k in range(0, len(i), STEP)] or [np.zeros(0, np.int8)])
     cs, ns, warm = seam(ci, cj), seam(ni, nj), None
+    vi, vj, vd = (np.load(votes)[k].astype(np.int32) for k in "ijd") if votes else [np.zeros(0, np.int32)] * 3
+    vs = seam(vi, vj)
     asked = lambda i, j, s: sense * (turn[i].astype(np.int32) - turn[j] - s)
     for rnd in range(splits + 1):
         na = len(first)
         key = lambda i, j, d: ((atom[i].astype(np.int64) * na + atom[j]) << 12) | (d + 2048)
-        crossed = gather(key(ci, cj, asked(ci, cj, cs)), np.where(np.arange(len(ci)) < exactly, np.float32(CROSS), np.float32(NEAR)))[:2]
+        said = np.r_[key(ci, cj, asked(ci, cj, cs)), key(vi, vj, vd + asked(vi, vj, vs))]
+        crossed = gather(said, np.r_[np.where(np.arange(len(ci)) < exactly, np.float32(CROSS), np.float32(NEAR)), np.full(len(vi), np.float32(OTHER))])[:2]
+        del said
         rays, weight, times = gather(key(ni, nj, 1 + asked(ni, nj, ns)), np.where(close, np.float32(1), np.float32(0.25)))
         both, w, _ = gather(np.r_[crossed[0], rays], np.r_[crossed[1], weight])
         del crossed, weight
@@ -286,7 +293,7 @@ def count(store, axis, low, high, sense, jobs=1, splits=2, band=None):
     return np.where(ok, wind, -30000).astype(np.int16), 10 - low, kept
 
 
-def main(store, axis, out, sense, jobs=1):
+def main(store, axis, out, sense, jobs=1, votes=None):
     sense, jobs = int(sense), int(jobs)
     os.makedirs(out, exist_ok=True)
     # Some scrolls have no tracks above or below a certain height, and every band needs some.
@@ -298,7 +305,7 @@ def main(store, axis, out, sense, jobs=1):
         fits = {s: count(store, axis, max(low, middle - 100), min(high, middle + 100), s, jobs, 0)[2] for s in (1, -1)}
         sense = max(fits, key=fits.get)
         log(f"Winding direction {sense}: {fits[sense]:.2%} of the votes fit, the other way {fits[-sense]:.2%}")
-    wind, shift, _ = count(store, axis, low, high, sense, jobs, band=os.path.join(out, f"band_{low}_{high}.npz"))
+    wind, shift, _ = count(store, axis, low, high, sense, jobs, band=os.path.join(out, f"band_{low}_{high}.npz"), votes=votes)
     np.savez(os.path.join(out, "wind.part.npz"), wind=wind, sense=sense, shift=shift)
     os.rename(os.path.join(out, "wind.part.npz"), os.path.join(out, "wind.npz"))
 
