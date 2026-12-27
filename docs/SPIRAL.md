@@ -107,7 +107,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **CMV**: what it writes with `--model-votes`: the team's winding model has a say in the count | 9,278 / 10,865 / 9,634 | 62.8<br><sub>77 / 38 / 73</sub> | 80.1<br><sub>97 / 49 / 94</sub> | 77.6<br><sub>96 / 47 / 90</sub> | 73.5 |
 | **WK**: our patches, cut and told by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) in place of a count | 11,318 / 12,533 / 11,355 | 70.6<br><sub>86 / 41 / 85</sub> | 80.8<br><sub>97 / 51 / 94</sub> | 78.0<br><sub>96 / 49 / 88</sub> | 76.5 |
 | **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 2,397 / 2,609 / 2,344 | 67.9<br><sub>81 / 39 / 84</sub> | 79.4<br><sub>97 / 49 / 92</sub> | 78.9<br><sub>97 / 48 / 91</sub> | 75.4 |
-| **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 936 / 1,051 / 1,018 | 62.1<br><sub>74 / 31 / 82</sub> | 78.0<br><sub>95 / 46 / 93</sub> | not run |  |
+| **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 936 / 1,051 / 1,018 | 62.1<br><sub>74 / 31 / 82</sub> | 78.0<br><sub>95 / 46 / 93</sub> | 76.5<br><sub>95 / 44 / 90</sub> | 72.2 |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.9<br><sub>88 / 44 / 89</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.1 |
 | *published by OneSheet: ... with counted windings* | | 66.7<br><sub>76 / 40 / 84</sub> | 77.6<br><sub>87 / 54 / 92</sub> | 79.9<br><sub>100 / 48 / 92</sub> | 74.7 |
@@ -142,8 +142,8 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | WS against V | +7.1 | +5.0 to +9.5 | 3 |
 | WS against WK | -1.1 | -2.2 to -0.0 | 3 |
 | WS against S | +10.8 | +8.7 to +13.2 | 3 |
-| WK against WW | +5.7 | +3.6 to +7.9 | 2 |
-| WW against V | +5.0 | +1.5 to +8.5 | 2 |
+| WK against WW | +4.3 | +2.8 to +6.0 | 3 |
+| WW against V | +3.9 | +1.4 to +6.5 | 3 |
 | SOCRX against SS | +5.8 | +1.6 to +12.8 | 1 |
 | CM4 against SS | +2.5 | -3.7 to +10.7 | 1 |
 | SS against V | +2.3 | -4.6 to +7.6 | 1 |
@@ -186,7 +186,7 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **CMV**: what it writes with `--model-votes`: the team's winding model has a say in the count | 3.8 % / 82 % / 9.1 | 0.0 % / 100 % / 8.8 | 2.9 % / 96 % / 7.9 |
 | **WK**: our patches, cut and told by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) in place of a count | 7.3 % / 85 % / 12.7 | 2.1 % / 98 % / 9.9 | 2.0 % / 97 % / 11.1 |
 | **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 8.5 % / 84 % / 12.7 | 0.7 % / 99 % / 10.0 | 2.0 % / 96 % / 11.0 |
-| **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 9.5 % / 80 % / 13.0 |  |  |
+| **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 9.5 % / 80 % / 13.0 | 0.0 % / 100 % / 10.6 | 2.0 % / 97 % / 11.3 |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: ... with counted windings* | 7.1 % / 83 % / 10.5 | 0.7 % / 100 % / 8.9 | 2.5 % / 96 % / 8.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 7.9 % / 84 % / 10.8 | 0.0 % / 100 % / 9.1 | 2.9 % / 95 % / 8.8 |

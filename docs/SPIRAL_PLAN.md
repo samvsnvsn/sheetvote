@@ -206,7 +206,7 @@ Added on 27 December 2026, 14:22 UTC. Known by then: everything above, and PHerc
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 15:29 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out.
+State of 27 December 2026, 16:35 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -242,7 +242,7 @@ State of 27 December 2026, 15:29 UTC. Three numbers are the shares of hidden poi
 | 09:35 | PHerc. 800 with the numbers of sheetwalk | ours 85.9 %, ours, numbered by sheetwalk 87.8 % |
 | 09:25 | PHerc. 1447 above z 16,000 | given up, see there |
 | 11:13 | one count through two windows of PHerc. 1447 | z 5500: 90.3 %, z 7000: 85.4 % (with counts of their own 90.1 % and 82.8 %). Across the border 125 of 131 patches that no fit has read keep their number (95 %), with counts of their own 49 (37 %; the announcement says 39, which takes the best shift for each of the two sets by itself). The rule is met, so the other six windows follow |
-| 11:48 | WW | **WW** 62.1 / 78.0 / – |
+| 11:48 | WW | **WW** 62.1 / 78.0 / 76.5. WK is ahead of it by 4.3 points, the whole interval (2.8 to 6.0) above zero, so our patches add something. By arcs and fibres alone WW is level with the checked patches (0.1 behind, 2.8 behind to 2.7 ahead) |
 | 11:48 | PHerc. 1447, the other six windows with one count | z 2500: not fitted; z 4000: not fitted; z 8500: not fitted; z 10000: not fitted; z 11500: not fitted; z 13000: not fitted |
 | 13:37 | WZ: PHerc. 800 from the published file | not fitted, the input for the window alone (WK) 87.8 % |
 | 14:22 | VW | **VW** not fitted |
@@ -346,7 +346,7 @@ State of 27 December 2026, 15:29 UTC. Three numbers are the shares of hidden poi
 | WK against CM4 | +5.2 | +2.9 to +7.5 | 3 |
 | WK against SS | +5.0 | +1.3 to +10.9 | 1 |
 | WK against CMV | +2.9 | +1.2 to +4.7 | 3 |
-| WK against WW | +5.7 | +3.6 to +7.9 | 2 |
+| WK against WW | +4.3 | +2.8 to +6.0 | 3 |
 | WS against A | +42.4 | +37.4 to +46.2 | 3 |
 | WS against FS | +14.8 | +12.1 to +17.8 | 3 |
 | WS against V | +7.1 | +5.0 to +9.5 | 3 |
@@ -355,11 +355,11 @@ State of 27 December 2026, 15:29 UTC. Three numbers are the shares of hidden poi
 | WS against SS | +3.6 | -0.0 to +9.3 | 1 |
 | WS against CMV | +1.9 | +0.1 to +3.7 | 3 |
 | WS against WK | -1.1 | -2.2 to -0.0 | 3 |
-| WS against WW | +3.6 | +1.4 to +6.1 | 2 |
-| WW against A | +40.4 | +34.5 to +45.2 | 2 |
-| WW against FS | +11.9 | +8.2 to +16.1 | 2 |
-| WW against V | +5.0 | +1.5 to +8.5 | 2 |
-| WW against SOM | -5.1 | -7.9 to -2.6 | 2 |
-| WW against CM4 | -0.1 | -4.2 to +3.7 | 2 |
-| WW against CMV | -1.4 | -4.9 to +2.0 | 2 |
+| WS against WW | +3.2 | +1.6 to +5.0 | 3 |
+| WW against A | +39.2 | +33.8 to +43.2 | 3 |
+| WW against FS | +11.6 | +8.6 to +14.6 | 3 |
+| WW against V | +3.9 | +1.4 to +6.5 | 3 |
+| WW against SOM | -1.6 | -4.0 to +0.8 | 3 |
+| WW against CM4 | +0.9 | -2.0 to +3.6 | 3 |
+| WW against CMV | -1.4 | -3.8 to +1.0 | 3 |
 <!-- /differences -->
