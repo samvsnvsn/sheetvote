@@ -27,6 +27,8 @@ from .parallel import forked
 FINE = 3.0                                                       # voxels, the finest pattern of points on the surfaces
 MARGIN = 20                                                      # slices above and below the window
 CLOSE = 10                                                       # voxels, less than from one winding to the next but one
+FLAT = 18                                                        # slices that count as one height
+HOLE = 3                                                         # columns
 RELEASES = dict(                                                 # both CC BY-NC 4.0
     patches="https://github.com/samvsnvsn/sheetvote/releases/download/patches-v1/{}_s2.zip",
     windings="https://github.com/musicowololo-source/sheetwalk/releases/download/scrolls-1.1.0/{}-windings.tar.xz")
@@ -125,19 +127,53 @@ def _meets(pair):
     return (cKDTree(start).query(end)[0] < CLOSE).sum() if len(start) and len(end) else 0
 
 
+def _turns(net):
+    """The turns since a finished winding began, about 0 to 1, at every node.  They are followed at one height, where it is one turn from the
+    seam to the seam.  Along a row it can be two: rows climb, and parts from different heights may lie side by side in one row."""
+    row, column = np.nonzero(np.isfinite(net[..., 0]))
+    line = np.rint(net[row, column, 0] / FLAT)
+    order = np.lexsort((column, line))
+    row, column, line = row[order], column[order], line[order]
+    turn = np.unwrap(_NOW["way"] * (polar(_NOW["middle"], net[row, column])[0] / TURN - _NOW["begin"]), period=1)
+    first = np.flatnonzero(np.r_[True, (np.diff(line) != 0) | (np.diff(column) > HOLE)])      # a stretch without a hole begins
+    size = np.diff(np.r_[first, len(turn)])
+    middle = (np.minimum.reduceat(turn, first) + np.maximum.reduceat(turn, first)) / 2
+    shift = np.rint(0.5 - middle)                                # of every stretch: a whole number that puts it between the seams
+    centre, height = (column[first] + column[first + size - 1]) / 2, line[first]
+    order = np.lexsort((size, height))
+    main = order[np.searchsorted(height[order], height, "right") - 1]      # the longest stretch at this height
+    inner, off = (middle + shift)[main], middle - np.rint(middle)
+    after = centre > centre[main]
+    crumb = (np.abs(off) < 0.1) & (centre != centre[main])       # at the seam: the beginning or the end?  Its columns lie before or after the longest stretch
+    end = np.where(after, off <= inner, 1 + off < inner)
+    shift[crumb] = (end - np.rint(middle))[crumb]
+    turns = np.full(net.shape[:2], np.nan)
+    turns[row, column] = turn + np.repeat(shift, size)
+    return turns
+
+
+def _seams(number):
+    """Where a winding begins, seen from the angle found so far, at every height where its whole turn is there."""
+    net, _ = _rows(number)
+    turns = _turns(net) if len(net) else np.empty((0, 0))
+    ok = np.isfinite(turns)
+    if not ok.any():
+        return np.empty(0)
+    order = np.argsort(np.rint(net[ok][:, 0] / FLAT), kind="stable")
+    turn, line = turns[ok][order], np.rint(net[ok][:, 0] / FLAT)[order]
+    first = np.flatnonzero(np.r_[True, np.diff(line) != 0])
+    low, high = np.minimum.reduceat(turn, first), np.maximum.reduceat(turn, first)
+    return low[np.abs(high - low - 1) < 0.05]
+
+
 def _points(number):
-    """Points 5 voxels apart on a winding, and its number there as lattice-unroll writes it: the turns so far, less those of the angle."""
+    """Points a few voxels apart on a winding, and its number there as lattice-unroll writes it: the turns so far, less those of the angle."""
     net, spacing = _rows(number)
-    if len(net) < 2:
+    if len(net) < 2 or not np.isfinite(net[..., 0]).any():
         return None
-    share = np.linspace(0, 1, net.shape[1])
-    ahead = _NOW["way"] * (_angle(net) - _NOW["begin"]) - share  # in a pressed scroll the angle does not grow evenly; where it starts again it jumps by one turn
-    for row in ahead:
-        row[np.isfinite(row)] = np.unwrap(row[np.isfinite(row)], period=1)
-    turns = share + ahead - np.rint(np.nanmedian(ahead, axis=1) - _NOW["ahead"][number])[:, None]      # from about 0 to about 1, without a jump
-    net, parts, wide = np.dstack([net, turns]), max(1, round(spacing / FINE)), 3 * spacing      # a square that is so large bridges a hole
+    net, parts, wide = np.dstack([net, _turns(net)]), max(1, round(spacing / FINE)), 3 * spacing      # a square that is so large bridges a hole
     a, b, c, d = net[:-1, :-1], net[:-1, 1:], net[1:, :-1], net[1:, 1:]
-    ok = np.all([np.linalg.norm((p - q)[..., :3], axis=-1) < wide for p, q in ((a, b), (a, c), (b, d), (c, d))], axis=0)      # nan is not
+    ok = np.all([(np.linalg.norm((p - q)[..., :3], axis=-1) < wide) & (np.abs(p - q)[..., 3] < 0.5) for p, q in ((a, b), (a, c), (b, d), (c, d))], axis=0)      # nan is not
     a, b, c, d = (q[ok][:, None] for q in (a, b, c, d))
     i, j = np.nonzero(np.add.outer(np.arange(parts), np.arange(parts)) % 3 == 0)      # an even pattern
     u, v = i[:, None] / parts, j[:, None] / parts
@@ -167,10 +203,10 @@ def numbers_of(folder, low, high, middle, volume, sense=0, jobs=8):
     found = int(grows * way)
     if not found or next_ + before and max(next_, before) < 3 * min(next_, before) + 1 or sense and sense != found:
         raise SystemExit(f"{folder}: no numbered windings (w001, w002, ..., one turn each, growing outwards) that fit slices {low} to {high} of this scroll")
-    known = {n: b for n, (w, b) in starts.items() if w == way}
-    begin = float(np.angle(sum(known.values())) / TURN)
-    ahead = np.unwrap([way * np.angle(b * np.exp(-1j * TURN * begin)) / TURN for b in known.values()], period=1)      # a winding begins about where its neighbour does
-    _NOW.update(way=way, begin=begin, grows=grows, ahead=dict(zip(numbers, np.interp(numbers, list(known), ahead - np.rint(np.median(ahead))))))
+    _NOW.update(way=way, begin=float(np.angle(sum(b for w, b in starts.values() if w == way)) / TURN), grows=grows)
+    with forked(jobs) as pool:
+        seams = np.concatenate([np.empty(0), *pool.map(_seams, inner)])
+    _NOW["begin"] += float(np.median(seams)) if len(seams) else 0.0      # in a pressed scroll the angle does not grow evenly, so the first guess is a little off
     with forked(jobs) as pool:
         got = list(filter(None, pool.map(_points, numbers)))
     place, number = (np.concatenate(p) for p in zip(*got)) if got else (np.empty((0, 3), np.int32), np.empty(0, np.int16))

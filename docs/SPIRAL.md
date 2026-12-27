@@ -14,6 +14,8 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 **New with version 1.9.0, 27 December 2026, 13:11 UTC. The same fitter reaches 76.5 % over the three windows of Paris 4 when our patches are cut and numbered by the finished windings that [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has published (WK), and 75.4 % when the patches are the published ones too (WS).** That second input is made from public files, in 7 minutes and without a graphics card: `sheetvote spiral SCROLL --z LOW HIGH --patches --windings`. The patches that people checked reach 68.3 %. So it is 8.2 points more (95 % interval 6.1 to 10.5) and 7.1 more (5.0 to 9.5), and in each of the three windows the whole interval lies above zero. The highest mean of this test that was published before, as far as we know, is OneSheet's 74.7 %, checked patches with its count of the windings.
 
+Version 1.9.1 (14:51 UTC) reads the numbers off finished windings at one height, where a winding is one turn, and no longer along the rows of its file. In the window of PHerc. 800 that changes 0.5 % of the points, all in the innermost windings, in the one of Paris 4 at z 13400 0.001 %.
+
 - The numbers of the windings are sheetwalk's work, the patches are ours. The control is running: sheetwalk's own patches with its own numbers (WW). If that is as good, we will say so here.
 - By the arcs and fibres alone, without the marks that count windings, it is 6.1 points more (3.7 to 8.5) and 4.4 more (2.0 to 6.9). There z 8000 is level or a little behind: -1.6 (-3.6 to +0.9) and -1.7 (-3.6 to +0.6).
 - sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, which takes in the window at z 9900 and half of the one at z 8000. At z 13400 nobody chose anything: +7.3 (3.5 to 11.5) and +5.9 (2.2 to 9.7).
@@ -205,7 +207,7 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** | **87.8 %** | 18,066 |
 
-Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
+Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). With sheetwalk's numbers it is ahead of our own count there by 1.9 (0.3 to 3.4) and of sheetstack's input by 2.6 (0.1 to 5.4). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
 
 Counted with the older middle lines, which lie beside the middle in places ([why they were replaced](SPIRAL_PLAN.md)): PHerc. 1447, z 7000, 11500, 13000. In the other windows of the table the old and the new line run close together, or the new one was used.
 

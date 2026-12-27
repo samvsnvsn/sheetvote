@@ -470,7 +470,8 @@ def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypat
 @pytest.mark.parametrize("way, grows", [(1, 1), (-1, 1), (1, -1)])
 def test_finished_windings_take_the_place_of_a_count(tmp_path, way, grows):
     """A spiral with 20 voxels between the windings, one surface a turn, vertices 18 voxels apart, a hole in every winding, the ends
-    torn, in some of them two rows of which only a crumb is left, in the wrong columns.  ``way``: does the angle grow along the columns?
+    torn, in some of them two rows of which only a crumb is left, in the wrong columns, in others the upper half laid out beside the lower
+    one, so that a row goes round twice.  ``way``: does the angle grow along the columns?
     ``grows``: does the last column lead to the next number or to the one before?"""
     rng, first = np.random.default_rng(0), 0.13
     out = lambda number: 300 + 20 * number                       # number = the turns so far
@@ -487,6 +488,9 @@ def test_finished_windings_take_the_place_of_a_count(tmp_path, way, grows):
             crumb = net[row, shift:shift + 4].copy()
             net[row] = np.nan
             net[row, :4] = crumb
+        if winding % 7 in (3, 6):
+            half = len(net) // 2
+            net = np.concatenate([net[:half], np.full((half, 25, 3), np.nan), net[half:2 * half]], axis=1)
         tifxyz.write_tifxyz(tmp_path / "theirs", f"w{winding:03d}", tifxyz.tifxyz_files(net, spacing=18, um=9.4, volume_uuid="v"))
     assert numbered.count_from(tmp_path / "theirs", 200, 500, tmp_path, "v", 0, 2) == way * grows
     place = np.load(tmp_path / "windings/band_200_500.npz")["zyx"].astype(float)

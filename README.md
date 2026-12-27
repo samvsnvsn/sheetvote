@@ -104,7 +104,7 @@ Same random starts, same surface prediction, everything counted. *Wrong pairs*: 
 
 The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets.
 
-[OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces where they change the sheet, too. Its author published a test for that, the 37 sheets of PHerc. 139, and [reports our result beside his own](https://github.com/praysimanjuntak/onesheet/blob/ce98ad22864f1a80e3d0bfd6961d1015787b5532/docs/unwrapping.md#judged-by-someone-elses-unrolling):
+[OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces where they change the sheet, too. Its author published a test for that, the 37 sheets of PHerc. 139, and [reports our result beside their own](https://github.com/praysimanjuntak/onesheet/blob/ce98ad22864f1a80e3d0bfd6961d1015787b5532/docs/unwrapping.md#judged-by-someone-elses-unrolling):
 
 | | sheetvote keeps | wrong pairs | OneSheet keeps | wrong pairs |
 |---|---|---|---|---|
