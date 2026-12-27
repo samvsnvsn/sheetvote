@@ -164,6 +164,11 @@ Added on 27 December 2026, 05:34 UTC. Known by then: everything above, and nothi
 - **In CMVF the strips go in as patches only; what the fit is told stays as in CMV.** With pieces and strips numbered together the count seems to contradict itself 17 times on every ray (2.2 times without the strips), and the rays are cut to bits. The reason is where the strips lie. Those that run along the winding are 0.8 voxels (8 µm) further out than our patch of the same number, in the median, and 85 % of them are within 4 voxels of it. Those that run up the scroll are 3.4 voxels (33 µm) further out, one in ten 8.5 or more: they follow the fibres on the back of the sheet. A ray takes two pieces with one number for two sheets when they are more than 8 voxels apart.
 - **Upright strips are moved 4 voxels towards the middle of the scroll** (06:23 UTC, still before the fit). villa knows about the two faces: its setting for fibres that run up the scroll (`pcl_vertical_fiber_radial_offset_voxels`, off by default) says 4 voxels, and that number is used here. An upright strip is one with at least 0.8 of its length in z, villa's own rule. After the move 72 % of them lie within 4 voxels of our patch of the same number, before it 50 %. The same in all three windows.
 
+Added on 27 December 2026, 07:15 UTC. Known by then: CMV in one window of Paris 4 (z 8000: 77.6 %, 4.1 points more than CM4, 95 % interval 1.7 to 7.1); PHerc. 800 with the team's middle line and one count for all (ours 85.9 %, sheetstack's input 85.2: +0.7, -1.4 to +2.9, so they are level). Not known: CMV in the other two windows, CMVF, any fit of PHerc. 1447 with votes.
+
+- **PHerc. 1447, z 8500 to 10000, gets a count with votes of the winding model as well**, 1,500 cubes, weight 2, like z 7000 to 8500. Both windows are fitted with and without the votes, and all four fits are reported. Two questions: does more of the area of ATLAS-15k and ATLAS-30K lie on one winding, and do the numbers of the two windows drift apart less where they meet, at z 8500? The second one needs no judge. Without votes the counts there step by six windings between the inner and the outer part.
+- PHerc. 1447, z 14500 to 16000, is fitted with the automatic middle line only. Its count with the older line exists and is not fitted.
+
 ## All differences
 
 <!-- differences -->
