@@ -155,6 +155,10 @@ Added on 27 December 2026, 05:10 UTC. Known by then: everything above; the comma
 
 - **The votes of the winding model in the other two windows of Paris 4 too.** 1,100 cubes at random places in z 9900 to 10900 and in z 13400 to 14400, weight 2, the count on our own tracks, all as at z 8000. Both windows are fitted whatever the first one shows. The rule is the one of 03:56, now over all three windows: the votes come into the command if CMV is ahead of CM4 with its whole 95 % interval.
 
+Added on 27 December 2026, 05:34 UTC. Known by then: everything above, and nothing about a fit with votes of the winding model.
+
+- **The team's fibre strips and our patches as one input (CMVF).** CMV already joins our patches and the winding model. The other published input is the fibre traces. The strips of FS, every fourth node of them, are cut on the count of CMV, and pieces and strips are linked and numbered together, as OneSheet's patches and ours are in UL. All three windows of Paris 4 are fitted whatever the first one shows. The strips add something if CMVF is ahead of CMV with its whole 95 % interval over the three windows; every window is reported.
+
 ## All differences
 
 <!-- differences -->
