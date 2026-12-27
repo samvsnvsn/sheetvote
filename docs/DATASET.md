@@ -45,6 +45,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 | scroll | slices | pieces | area | told to the fit | of the area | turns | rays | right numbers (area judged) |
 |---|---|---|---|---|---|---|---|---|
 | PHerc. 125 | 1,557 to 20,798 | 24,666 | 3,683 cm² | 17,913 | 89 % | 90 | 130,000 | 97.5 % (71 cm²) |
+| PHerc. 211 | 1,445 to 19,369 | 14,474 | 2,327 cm² | 10,121 | 88 % | 80 | 120,000 | 98.0 % (9 cm²) |
 | PHerc. 358 | 1,146 to 14,070 | 16,911 | 2,216 cm² | 9,570 | 77 % | 126 | 100,000 | 97.2 % (7 cm²) |
 | PHerc. 800 | 1,269 to 23,477 | 34,822 | 5,413 cm² | 26,299 | 92 % | 133 | 160,000 | 99.1 % (168 cm²) |
 | PHerc. 813 | 1,669 to 16,924 | 13,017 | 1,676 cm² | 8,392 | 82 % | 98 | 110,000 | 98.0 % (27 cm²) |
@@ -55,7 +56,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 
 More scrolls follow today, as they are finished and judged.
 
-27 December, 14:51 UTC: all files are being made again with version 1.9.1, one after the other. New already: PHerc. 800 and 813. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813).
+27 December, 14:51 UTC: all files are being made again with version 1.9.1, one after the other. New already: PHerc. 211, 800 and 813. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813).
 
 *Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll.
 
