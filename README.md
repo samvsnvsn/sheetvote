@@ -27,7 +27,7 @@ The team wants winding constraints that are "precise and fast enough to use wide
 | **accurate, or able to say how sure it is** | Along a patch that somebody else traced all our numbers should be the same. 98.2 % are, on 606 cm² of ATLAS-15k, and 98.6 % on 551 cm² of ATLAS-30K ([every scroll, and what this cannot see](docs/DATASET.md#whole-scrolls-ready-for-the-spiral-fit)). Each piece states which share of it lies on its winding, and the fit is told only the numbers of the sure ones: 95 % or more of the piece, which is 88 % of the area. |
 | **fast enough for whole scrolls** | All 13 prize scrolls are done, in 7 to 17 minutes each on 12 cores. That counts from traced patches and sheetwalk's finished windings; tracing the patches of a scroll takes under two hours on 27 cores. |
 | **easy to verify** | Patches are tifxyz folders and numbers are point collections, both in VC3D's own formats. The judges are [public](docs/SPIRAL.md#repeat-the-tests). |
-| **general enough for a global fit** | One count from end to end of a scroll, with manifests for `fit_spiral.py` of today and of before November 2026. Fitted so far: 16 windows of 7 scrolls. |
+| **general enough for a global fit** | One count from end to end of a scroll, with manifests for `fit_spiral.py` of today and of before November 2026. Fitted so far: 17 windows of 8 scrolls. |
 
 ![The middle slice of all 13 prize scrolls with the counted windings](docs/prize_scrolls.jpg)
 
@@ -70,12 +70,13 @@ Then the fit runs with villa's own `fit_spiral.py`; the command prints the lines
 |---|---|---|---|---|
 | PHerc. 1447, 2,500 to 14,500 | 133 cm² in seven windows | 21 and 25 %, two windows | **90 %** | |
 | PHerc. 800, 11,000 to 12,500 | 79 cm² | 35 % | **86 %** | **88 %** |
+| PHerc. 358, 3,500 to 5,000 | 7 cm² |  |  | **79 %** |
 | PHerc. 813, 6,000 to 7,500 | 16 cm² |  |  | **56 %** |
 | PHerc. 826, 6,000 to 7,500 | 11 cm² |  |  | **62 %** |
 | PHerc. 1203, 6,000 to 7,500 | 16 cm² |  |  | **77 %** |
 | PHerc. 1545, 8,000 to 9,500 | 14 cm² |  |  | **74 %** |
 
-*Every window we fitted is in this table, whatever it showed; [two more judges](docs/SPIRAL.md#the-same-fits-by-two-more-judges) on that page. PHerc. 813 and 826 are broken and folded at this height. In the four scrolls with one window (PHerc. 813, 826, 1203, 1545) the finished windings of sheetwalk hold more: by [one measure for both](docs/SPIRAL.md#next-to-sheetwalk-and-with-it) 71, 76, 85 and 83 % of the area lies on one of them, 49, 60, 78 and 75 % on one of our fits.*
+*Every window we fitted is in this table, whatever it showed; [two more judges](docs/SPIRAL.md#the-same-fits-by-two-more-judges) on that page. PHerc. 813 and 826 are broken and folded at this height. In the five scrolls with one window (PHerc. 358, 813, 826, 1203, 1545) the finished windings of sheetwalk hold more: by [one measure for both](docs/SPIRAL.md#next-to-sheetwalk-and-with-it) 89, 71, 76, 85 and 83 % of the area lies on one of them, 84, 49, 60, 78 and 75 % on one of our fits.*
 
 ![The middle slice of one window in each fitted prize scroll, with every tenth winding of the fit](docs/prize_slices.jpg)
 

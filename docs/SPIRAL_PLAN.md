@@ -206,7 +206,7 @@ Added on 27 December 2026, 14:22 UTC. Known by then: everything above, and PHerc
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 19:19 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
+State of 27 December 2026, 19:32 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -227,7 +227,7 @@ State of 27 December 2026, 19:19 UTC. Three numbers are the shares of hidden poi
 | 12:18 | PHerc. 1447, z 2500 to 16000 | 8 of nine windows, missing: z 14500 ([all of them](SPIRAL.md#prize-scrolls)). Not fitted for z 14500: the hours went into WK, WS and JN |
 | 13:15 | SOM, SOX | **SOM** 69.4 / 80.8 / 71.0, **SOX** 67.2 / 80.9 / 71.8. SOX on PHerc. 800: 83.4 %, SOM not |
 | 13:55 | CM4 | **CM4** 62.1 / 78.3 / 73.5 |
-| 15:10, 27 Dec 09:35 | one window on five more prize scrolls | PHerc. 125: not fitted; PHerc. 358: not fitted; PHerc. 1203: ours not fitted, ours, numbered by sheetwalk 76.6 %; PHerc. 1218: not fitted; PHerc. 1545: ours not fitted, ours, numbered by sheetwalk 74.3 %. No fits without patches there |
+| 15:10, 27 Dec 09:35 | one window on five more prize scrolls | PHerc. 125: not fitted; PHerc. 358: ours not fitted, ours, numbered by sheetwalk 78.7 %; PHerc. 1203: ours not fitted, ours, numbered by sheetwalk 76.6 %; PHerc. 1218: not fitted; PHerc. 1545: ours not fitted, ours, numbered by sheetwalk 74.3 %. No fits without patches there |
 | 17:24 | SOCRW, SOCRV, CM5, CM6 | **SOCRW** – / – / 66.1, **SOCRV** – / – / 68.1, **CM5** 62.5 / – / –, **CM6** 61.9 / – / –. Together no better than the old rule, so they went no further |
 | 18:34, 21:07 | the density map put right | PHerc. 800: no patches 33.5 %, ours, whole 83.4 %, ours 85.4 %. PHerc. 1447, z 13000: no patches 27.6 %, ours not fitted |
 | 22:15 | whole patches vote in the count | the count did not get better, so no fit |
