@@ -70,7 +70,7 @@ More scrolls follow today, as they are finished and judged.
 
 The numbers go through the whole height of the scroll, so fits of slices on top of each other get the same ones. (With a count for every window they [drift apart](SPIRAL.md#where-two-windows-meet).) Slab by slab the program numbers the slices around a border twice, and it stops if the two do not agree.
 
-In three windows of Paris 4 an input made this way put 75.4 % of people's hidden marks on the right winding, the patches that people checked 68.3 % ([the test](SPIRAL.md)). Nobody has fitted one of these files over its whole height yet. The team's sheet normals are not in them. `README.txt` says how to fetch them for the slices you fit, and how to start villa's fitter.
+In three windows of Paris 4 an input made this way put 75.4 % of people's hidden marks on the right winding, the patches that people checked 68.3 % ([the test](SPIRAL.md)). One window was fitted from a file as it is ([announced before](SPIRAL_PLAN.md), 13:37): PHerc. 800, slices 11,000 to 12,500. 85.8 % of the area of the hidden ATLAS-15k patches lies on one winding, 34.7 % without patches; with an input made for this window alone, from new tracings, it is 87.8 %. Nobody has fitted one of these files over its whole height yet. The team's sheet normals are not in them. `README.txt` says how to fetch them for the slices you fit, and how to start villa's fitter.
 
 To make one yourself takes 8 to 25 minutes on 12 cores, without a graphics card: `python bench/whole_input.py PHerc0358 --out PHerc0358_spiral`.
 

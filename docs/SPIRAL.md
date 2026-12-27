@@ -219,6 +219,7 @@ Other inputs in these windows:
 | window | input | patches | on one winding |
 |---|---|---|---|
 | PHerc. 1447, z 13000 | **SOCR**: ours, cut where the count changes, only the pieces that agree with the count | 7,337 | 88.2 % |
+| PHerc. 800, z 11000 | **WZ**: the [published file of the whole scroll](DATASET.md#whole-scrolls-ready-for-the-spiral-fit) as it is | 34,822 | 85.8 % |
 
 Does the cut help? In PHerc. 800, with the same told windings and the density map put right in both fits, whole patches (SOX) reach 83.4 % and cut ones (SOCRX) 85.4 %: -2.0 points for the whole ones (95 % interval -3.1 to -1.0). In the three windows of Paris 4 no difference can be shown (+0.6 points, -4.3 to +3.8). So the command cuts.
 
