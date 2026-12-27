@@ -6,7 +6,7 @@ On PHerc. Paris 4 the team's spiral fit puts **76.5 %** of the points that peopl
 
 [![PHerc. 1447, a prize scroll: 8.2 m of papyrus laid flat](docs/pherc1447_strip.jpg)](https://samvsnvsn.github.io/sheetvote/)
 
-*PHerc. 1447, a prize scroll, windings 115 to 10 laid flat: 8.2 m of papyrus, 5.2 cm high, plain CT, nothing touched up. These are four fits, one above the other, each with the input that one command made, and no fit knew of its neighbours. 267 patches of other people cross the three borders; 254 of them run on in the same column. The dark bands at the start are the torn outside of the scroll.*
+*PHerc. 1447, a prize scroll, windings 115 to 10 laid flat: 8.2 m of papyrus, 7.8 cm high, plain CT, nothing touched up. These are six fits, one above the other, each with the input that one command made, and no fit knew of its neighbours. 417 patches of other people cross the five borders; 402 of them run on in the same column. The dark bands at the start are the torn outside of the scroll.*
 
 ![One slice of PHerc. 1447 with every numbered piece](docs/turns1447.jpg)
 
@@ -72,7 +72,7 @@ Then the fit runs with villa's own `fit_spiral.py`; the command prints the lines
 
 | scroll and slices | hidden patches | without our patches | **our patches, our count** | **our patches, numbered by sheetwalk** |
 |---|---|---|---|---|
-| PHerc. 1447, 2,500 to 14,500 | 133 cm² in seven windows | 21 and 25 %, two windows | **90 %** | **90 %**, four windows |
+| PHerc. 1447, 2,500 to 14,500 | 133 cm² in seven windows | 21 and 25 %, two windows | **90 %** | **90 %**, five windows |
 | PHerc. 800, 11,000 to 12,500 | 79 cm² | 35 % | **86 %** | **88 %** |
 | PHerc. 125, 8,000 to 9,500 | 16 cm² |  |  | **64 %** |
 | PHerc. 358, 3,500 to 5,000 | 7 cm² |  |  | **79 %** |
@@ -104,15 +104,15 @@ In PHerc. 800 the same fitter also got two inputs of others: with 17,493 patches
 
 ## What comes out, laid flat
 
-The strip at the top is four windows of PHerc. 1447, slices 4,000 to 10,000, 3,661 cm² of papyrus. The team publishes neither surface tracks nor checked patches for this scroll. ATLAS-15k has patches in four of them, 93 cm² in all, and 90 % of that area lies on one winding. Without our patches it was 21 and 25 % in the two windows where we tried.
+The strip at the top is six windows of PHerc. 1447, slices 2,500 to 11,500, 5,631 cm² of surface. The team publishes neither surface tracks nor checked patches for this scroll. ATLAS-15k has patches in five of them, 108 cm² in all, and 90 % of that area lies on one winding. Without our patches it was 21 and 25 % in the two windows where we tried.
 
 **[Look at the strip in the browser](https://samvsnvsn.github.io/sheetvote/)**, down to single fibres, and see where each point lies in the scan. One window of each of the eight other fitted scrolls is there too.
 
-![A piece of winding 62 through all four windows](docs/pherc1447_winding.jpg)
+![A piece of winding 62 through all six windows](docs/pherc1447_winding.jpg)
 
-*6.9 cm of winding 62 through all four windows. The marks at the edge show where one fit ends and the next begins. The piece was chosen by hand.*
+*6.9 cm of winding 62 through all six windows. The marks at the edge show where one fit ends and the next begins. The piece was chosen by hand.*
 
-**One count for all windows.** A window can look good by itself and still not go on in the next one. When each of our eight windows had a count of its own, 59 % of other people's patches kept their number across the seven borders: at slice 8,500 two neighbours differed by two or three windings on one side of the scroll and by nine or ten on the other, and no shift joins that. sheetwalk's windings are numbered over the whole height. When the same tracings are cut and numbered by them, 96 % of 267 patches keep their number ([border by border](docs/SPIRAL.md#where-two-windows-meet)). Before the first two fits we had written down 90 % as the mark.
+**One count for all windows.** A window can look good by itself and still not go on in the next one. When each of our eight windows had a count of its own, 59 % of other people's patches kept their number across the seven borders: at slice 8,500 two neighbours differed by two or three windings on one side of the scroll and by nine or ten on the other, and no shift joins that. sheetwalk's windings are numbered over the whole height. When the same tracings are cut and numbered by them, 97 % of 417 patches keep their number ([border by border](docs/SPIRAL.md#where-two-windows-meet)). Before the first two fits we had written down 90 % as the mark.
 
 **Can one read on it?** Two sheets of this scroll were traced by hand and their text is public. In a fit without patches 7 and 10 % of that text lie on a single winding, with ours 65 and 89 %, and [argus-v3](https://huggingface.co/ruiconte/argus-v3) finds it there as well as on the sheet traced by hand, on the same pixels (average precision 0.73 and 0.70 against 0.74 and 0.69):
 
