@@ -182,7 +182,7 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **SS**: the spiral input that [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1 publishes |  | 0.7 % / 100 % / 9.4 |  |
 | **CMV**: what it writes with `--model-votes`: the team's winding model has a say in the count | 3.8 % / 82 % / 9.1 | 0.0 % / 100 % / 8.8 | 2.9 % / 96 % / 7.9 |
 | **WK**: our patches, cut and told by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) in place of a count | 7.3 % / 85 % / 12.7 | 2.1 % / 98 % / 9.9 | 2.0 % / 97 % / 11.1 |
-| **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 8.5 % / 84 % / 12.7 | 0.7 % / 99 % / 10.0 |  |
+| **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 8.5 % / 84 % / 12.7 | 0.7 % / 99 % / 10.0 | 2.0 % / 96 % / 11.0 |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: ... with counted windings* | 7.1 % / 83 % / 10.5 | 0.7 % / 100 % / 8.9 | 2.5 % / 96 % / 8.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 7.9 % / 84 % / 10.8 | 0.0 % / 100 % / 9.1 | 2.9 % / 95 % / 8.8 |
@@ -203,7 +203,7 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 1447, z 10000 to 11500 | 173 patches, 14 cm² |  |  |  | **93.1 %** |  | 7,413 |
 | PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** |  | 10,486 |
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
-| PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** |  | 18,066 |
+| PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** | **87.8 %** | 18,066 |
 
 Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
 
@@ -230,7 +230,7 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 | PHerc. 1447, z 10000 |  |  |  | **96 / 95 / 96** |  |  |  |  | **93** |  |
 | PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  |  | **96** |  |
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
-| PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** |  | 27 | 70 | 68 | **80** |  |
+| PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** | 92 / 90 / 96 | 27 | 70 | 68 | **80** | 81 |
 
 ### The density map, as it is and put right
 

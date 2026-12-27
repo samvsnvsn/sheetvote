@@ -202,7 +202,7 @@ Added on 27 December 2026, 13:37 UTC. Known by then: everything above, WK and WS
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 13:10 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out.
+State of 27 December 2026, 14:01 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out.
 
 | named | what | what became of it |
 |---|---|---|
@@ -234,12 +234,13 @@ State of 27 December 2026, 13:10 UTC. Three numbers are the shares of hidden poi
 | 05:34 | CMVF | **CMVF** not fitted |
 | 07:41 | VL | **VL** not fitted. OneSheet has [published](https://github.com/praysimanjuntak/onesheet/blob/0147132f66068e2928b7fad8dbc8d1a2735affbb/docs/unwrapping.md#evidence-from-fits) the same test with its own count: 66.7 / 77.6 / 79.9 |
 | 09:25 | WK, JN | **WK** 70.6 / 80.8 / 78.0, **JN** not fitted |
-| 09:35 | WS | **WS** 67.9 / 79.4 / 78.9 |
-| 09:35 | PHerc. 800 with the numbers of sheetwalk | ours 85.9 %, ours, numbered by sheetwalk not fitted |
+| 09:35 | WS | **WS** 67.9 / 79.4 / 78.9. Ahead of V with its whole interval (5.0 to 9.5), so such inputs for whole prize scrolls are [published](DATASET.md#whole-scrolls-ready-for-the-spiral-fit) |
+| 09:35 | PHerc. 800 with the numbers of sheetwalk | ours 85.9 %, ours, numbered by sheetwalk 87.8 % |
 | 09:25 | PHerc. 1447 above z 16,000 | given up, see there |
 | 11:13 | one count through two windows of PHerc. 1447 | z 5500: not fitted, z 7000: not fitted (with counts of their own 90.1 % and 82.8 %) |
 | 11:48 | WW | **WW** not fitted |
 | 11:48 | PHerc. 1447, the other six windows with one count | z 2500: not fitted; z 4000: not fitted; z 8500: not fitted; z 10000: not fitted; z 11500: not fitted; z 13000: not fitted |
+| 13:37 | WZ: PHerc. 800 from the published file | not fitted, the input for the window alone (WK) 87.8 % |
 <!-- /ledger -->
 
 ## All differences
@@ -338,12 +339,14 @@ State of 27 December 2026, 13:10 UTC. Three numbers are the shares of hidden poi
 | WK against SOCRX | +3.8 | +0.3 to +6.8 | 3 |
 | WK against SOM | +2.7 | +0.5 to +5.4 | 3 |
 | WK against CM4 | +5.2 | +2.9 to +7.5 | 3 |
+| WK against SS | +5.0 | +1.3 to +10.9 | 1 |
 | WK against CMV | +2.9 | +1.2 to +4.7 | 3 |
 | WS against A | +42.4 | +37.4 to +46.2 | 3 |
 | WS against FS | +14.8 | +12.1 to +17.8 | 3 |
 | WS against V | +7.1 | +5.0 to +9.5 | 3 |
 | WS against S | +10.8 | +8.7 to +13.2 | 3 |
 | WS against CM4 | +4.1 | +1.8 to +6.5 | 3 |
+| WS against SS | +3.6 | -0.0 to +9.3 | 1 |
 | WS against CMV | +1.9 | +0.1 to +3.7 | 3 |
 | WS against WK | -1.1 | -2.2 to -0.0 | 3 |
 <!-- /differences -->
