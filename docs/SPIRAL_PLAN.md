@@ -169,6 +169,10 @@ Added on 27 December 2026, 07:15 UTC. Known by then: CMV in one window of Paris 
 - **PHerc. 1447, z 8500 to 10000, gets a count with votes of the winding model as well**, 1,500 cubes, weight 2, like z 7000 to 8500. Both windows are fitted with and without the votes, and all four fits are reported. Two questions: does more of the area of ATLAS-15k and ATLAS-30K lie on one winding, and do the numbers of the two windows drift apart less where they meet, at z 8500? The second one needs no judge. Without votes the counts there step by six windings between the inner and the outer part.
 - PHerc. 1447, z 14500 to 16000, is fitted with the automatic middle line only. Its count with the older line exists and is not fitted.
 
+Added on 27 December 2026, 07:41 UTC. Known by then: everything above, and OneSheet's patches and ours together at z 13400 (UL: 81.3 %, ours alone 81.5). Of the arm of this entry nothing is known:
+
+- **The checked patches with the same help (VL).** Our arms differ from V in two things: the patches, and the windings that the fitter is told. Nobody has given the checked patches the second one, so our lead over them may come from the count alone. An AI model that was asked to read this repository like a judge found that gap. VL has the checked patches, whole, as people left them, and 30,000 rays of windings told through them, by the link step and the rule for rays of `sheetvote spiral`, on the count of CMV, the best count we have. All three windows of Paris 4 are fitted whatever the first one shows. Two questions: does the count help patches that people checked (VL against V)? And do patches that nobody looked at keep up when both get the same help (CMV against VL)? Both differences are reported with their intervals. We expect VL to be ahead of V.
+
 ## All differences
 
 <!-- differences -->
