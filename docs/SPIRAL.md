@@ -6,14 +6,14 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 **Yes.** `sheetvote spiral` makes the whole input of a fit from public data, without a hand-set point or a checked patch.
 
-- **PHerc. Paris 4, three windows.** Hidden marks of people that lie on the right winding of the fit: **76.5 %** with our patches and the winding numbers of sheetwalk (`--windings`), **73.5 %** with a count of our own in which the team's winding model votes (`--model-votes`), 68.3 % with the patches that people checked, 60.5 % with the fibre strips of the team's networks, 33.0 % with the winding inference alone. Against the checked patches the first is 8.2 points ahead (95 % interval +6.1 to +10.5), the second 5.3 (+3.2 to +7.4), and both are ahead in each of the three windows. A second judge, which looks at the finished surfaces, puts the second ahead of the checked patches in all nine cells of [its table](#the-finished-surfaces-by-a-second-judge), and the first in slips and in pairs of marks, but not in jumps along the fibres.
+- **PHerc. Paris 4, three windows.** Hidden marks of people that lie on the right winding of the fit, the mean of three kinds of marks and three windows: **76.5 %** with our patches and the winding numbers of sheetwalk (`--windings`), **73.5 %** with a count of our own in which the team's winding model votes (`--model-votes`), 68.3 % with the patches that people checked, 60.5 % with the fibre strips of the team's networks, 33.0 % with the winding inference alone. Against the checked patches the first is 8.2 points ahead (95 % interval +6.1 to +10.5), the second 5.3 (+3.2 to +7.4), and both are ahead in each of the three windows. A second judge, which looks at the finished surfaces, puts the second ahead of the checked patches in all nine cells of [its table](#the-finished-surfaces-by-a-second-judge), and the first in slips and in pairs of marks, but not in jumps along the fibres.
 - **Where the winding numbers come from.** [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has numbered the sheets of 21 whole scrolls with rays and minimum cuts. It shares the surface prediction with us and nothing else. Cut and numbered by its windings our patches reach 5.2 points more than with our own count (+2.9 to +7.5), in minutes and without a graphics card. The patches count too: with sheetwalk's own patches and the same numbers (WW) it is 72.2 %, 4.3 points less than with ours (+2.8 to +6.0).
 - **Our own count needs nobody's windings.** It reaches 71.3 %, still 3.0 points more than checked patches (+1.2 to +5.0). When the team's winding model votes in it, in about 1,100 random cubes for 1,000 slices, that is worth 2.2 points more (+0.6 to +4.0).
-- **What decides is the count, not who looked at the patches.** [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/bcd32d2a878bc2111a65d4cd122cd54badf231a7/docs/unwrapping.md#evidence-from-fits) was the first to show that unchecked patches with counted windings beat checked ones. It has now given the checked patches a count as well, and then they are level with its own.
-- **PHerc. 800, a window of a prize scroll, five inputs:** 87.8 % of the area of the hidden ATLAS-15k patches lies on one winding with our patches and sheetwalk's numbers, 85.9 % with our own count, 85.2 % with the input of sheetstack, 75.9 % with 20,000 patches of OneSheet, 34.7 % without patches. The first is ahead of each of the others with its whole 95 % interval, of sheetstack's only just (+2.6, +0.1 to +5.4).
+- **The count matters more than who looked at the patches.** [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/bcd32d2a878bc2111a65d4cd122cd54badf231a7/docs/unwrapping.md#evidence-from-fits) was the first to show that unchecked patches with counted windings beat checked ones. It has now given the checked patches a count as well, and then they are level with its own.
+- **PHerc. 800, a window of a prize scroll, five inputs:** 87.8 % of the area of the hidden ATLAS-15k patches lies on one winding with our patches and sheetwalk's numbers, 85.9 % with our own count, 85.2 % with the input of sheetstack, 75.9 % with 17,493 patches that OneSheet grew and checked, 34.7 % without patches. The first is ahead of each of the others with its whole 95 % interval, of sheetstack's only just (+2.6, +0.1 to +5.4).
 - **PHerc. 1447, z 2,500 to 14,500**, for which the team publishes neither surface tracks nor checked patches: 90 % (133 cm² in seven of the eight windows), without our patches 21 and 25 % in the two windows where we tried.
 
-![Share of the hidden marks on the right winding, for every input](spiral_bars.png)
+![Share of the hidden marks on the right winding, for the main inputs](spiral_bars.png)
 
 What does not hold, or is not certain, stands on this page as well: a window where the count of the windings failed at first, leads that are smaller without one kind of mark, and seams between windows where the winding numbers drift. Where other tools are ahead stands in the [README](../README.md#where-others-are-ahead).
 
@@ -22,7 +22,7 @@ What does not hold, or is not certain, stands on this page as well: a window whe
 Each point with the test behind it. Points are those of the main score on Paris 4, with the 95 % interval.
 
 1. **Patches that nobody has checked can take the place of checked ones.** Made from the surface prediction, the sheet normals and a middle line they are 5.3 points ahead over the three windows (+3.2 to +7.4). OneSheet was the first to show this, with patches grown from the team's surface tracks.
-2. **The count of the windings is what decides, and it is the weak place too.** The same patches gain 5.8 points from it (+2.0 to +8.4), and OneSheet's test says the same of checked patches (+6.7, +4.6 to +9.1). It fails in spots, not everywhere: at z 8000 nearly the whole loss of our first fits comes from two sheets that lie 90 voxels apart and carry one number. The same patches with the numbers of a better count, sheetwalk's, gain 5.2 points more (+2.9 to +7.5).
+2. **The count of the windings is worth most, and it is the weak place too.** The same patches gain 5.8 points from it (+2.0 to +8.4), and OneSheet's test says the same of checked patches (+6.7, +4.6 to +9.1). It fails in spots, not everywhere: at z 8000 nearly the whole loss of our first fits comes from two sheets that lie 90 voxels apart and carry one number. The same patches with the numbers of a better count, sheetwalk's, gain 5.2 points more (+2.9 to +7.5).
 3. **The team's winding model can mend that.** In about 1,100 random cubes it numbers the sheets, also across a wide gap, and pairs of track pieces in a cube vote for the number of windings between them. By the marks of people the count then has 95.5 % of the pairs right instead of 86.1 at z 8000 (+9.5, +4.1 to +16.5), 84.7 instead of 82.4 at z 9900 (+2.3, -0.5 to +6.0), and at z 13400, where it was right everywhere, it stays so. The fits follow: +4.1 points at z 8000 (+1.7 to +7.1), +2.2 over the three windows (+0.6 to +4.0). We have not tried it in a prize scroll yet.
 4. **Cut a patch that slips, do not leave it out.** Where the count of the windings changes on a patch, a cut is worth 5.0 points more than dropping the patch (+3.0 to +7.4, two windows). What is dropped leaves a hole.
 5. **Fewer wrong numbers do not help if the rays get shorter.** Two stricter rules for what the fit is told about the number of windings between patches told far fewer wrong numbers, by the marks of people. The four fits with them gave +0.4, -0.2, +0.3 and -1.7 points. The rules had also made the rays shorter: 9 instead of 70 windings in the median.
@@ -31,7 +31,7 @@ Each point with the test behind it. Points are those of the main score on Paris 
 8. **The density maps show 1.1 to 1.6 windings for each one there is.** [sheetstack](https://github.com/brilliantnodes/sheetstack) found this and the formula that puts it right. Between sheets that touch, a fit without patches then has 1.00 and 1.07 windings instead of 1.20 and 1.28 (PHerc. 1447 and 800). With our patches ATLAS-15k stays where it was, 85.4 %, in the one window where we tried both maps.
 9. **The middle line of the scroll counts as well.** At z 8500 of PHerc. 1447 the line we used first lies 610 to 750 voxels beside the one we use now. The same command with the better line gives 91.1 instead of 88.3 % ([both lines](#the-middle-line)).
 10. **A fit is worst at its ends.** In the last 25 slices of a window 73 % of the ATLAS-15k area lies on one winding, more than 400 slices away 93 % (two windows of PHerc. 1447). Windows that shall be joined should overlap.
-11. **Counts of neighbouring windows part, and no judge of a single window sees it.** Each of our eight windows of PHerc. 1447 has a count of its own. Of the patches of other people that cross a border only 59 % keep their number, and at two borders the difference depends on the side of the scroll. In windings that were counted over the whole height 98 % keep it. So a whole scroll needs one count for all windows ([border by border](#where-two-windows-meet)).
+11. **Counts of neighbouring windows part, and no judge of a single window sees it.** Each of our eight windows of PHerc. 1447 was fitted with a count of its own. Of the patches of other people that cross a border only 59 % keep their number, and at two borders the difference depends on the side of the scroll. In windings that were counted over the whole height 98 % keep it. So a whole scroll needs one count for all windows ([border by border](#where-two-windows-meet)).
 
 ## The test
 
@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 18:50 UTC.
+Written on 27 December 2026, 19:20 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -65,7 +65,7 @@ Written on 27 December 2026, 18:50 UTC.
 
 In brackets the 95 % interval. What stands behind the means:
 
-- **Window by window** the input with sheetwalk's numbers is +14.0 (+9.4 to +18.7), +7.3 (+3.5 to +11.5) and +3.3 (+1.1 to +6.2) points ahead of the checked patches. The [plan](SPIRAL_PLAN.md) named this input and all three windows before the first of them was fitted. But sheetwalk's weights [were chosen](https://github.com/musicowololo-source/sheetwalk/blob/4cabdeae7466ac54f4e6006963312a2b8b83cc1e/docs/how_right.md#is-the-number-right) on slices 8,448 to 11,520 of this scroll. That takes in the window at z 9900 and half of the one at z 8000, but not z 13400. The command with votes is +6.3 (+2.3 to +10.3), +6.5 (+2.6 to +10.6) and +3.0 (+0.6 to +6.0) points ahead. z 9900 picked how patches are cut and kept, and the votes were first tried at z 8000, because the count had failed there. The window at z 13400 had no say in anything. That the votes come into the command if they help over all three windows stood in the [plan](SPIRAL_PLAN.md) before the other two were fitted.
+- **Window by window** the input with sheetwalk's numbers is +14.0 (+9.4 to +18.7), +7.3 (+3.5 to +11.5) and +3.3 (+1.1 to +6.2) points ahead of the checked patches, with our published patches +11.3 (+6.5 to +16.3), +5.9 (+2.2 to +9.7) and +4.2 (+1.9 to +7.2). The [plan](SPIRAL_PLAN.md) named both inputs and all three windows before the first of them was fitted. But sheetwalk's weights [were chosen](https://github.com/musicowololo-source/sheetwalk/blob/4cabdeae7466ac54f4e6006963312a2b8b83cc1e/docs/how_right.md#is-the-number-right) on slices 8,448 to 11,520 of this scroll. That takes in the window at z 9900 and half of the one at z 8000, but not z 13400. The command with votes is +6.3 (+2.3 to +10.3), +6.5 (+2.6 to +10.6) and +3.0 (+0.6 to +6.0) points ahead. z 9900 picked how patches are cut and kept, and the votes were first tried at z 8000, because the count had failed there. The window at z 13400 had no say in how patches are cut, kept or told, nor in the weight of the votes. It had one in whether the votes come into the command: they had to help over all three windows, and that rule stood in the [plan](SPIRAL_PLAN.md) before the other two were fitted.
 - **Without the winding marks** the lead is smaller. These marks helped us to choose what the fit is told. By the arcs and the fibres alone the input with sheetwalk's numbers is 6.1 points ahead (+3.7 to +8.5): 11.6 and 8.2 in the first two windows, but 1.6 behind at z 8000 (-3.6 to +0.9). From published files alone it is 4.4 ahead (+2.0 to +6.9), and 1.7 behind at z 8000 (-3.6 to +0.6). The command with votes is 3.3 points ahead (+1.1 to +5.7): 5.8 and 7.0 in the first two windows, but 2.9 behind at z 8000 (-4.9 to -0.4). Without the votes it is +1.8 (-0.3 to +4.0), for SOX +3.1 (-1.1 to +6.4), SOCRX +1.3 (-3.8 to +7.3), SOM +3.3 (-0.7 to +6.9).
 - **OneSheet was the first** to show that unchecked patches can beat checked ones, by 6.4 points over the same windows (4.2 to 8.6), with patches grown from the team's surface tracks. Its best input reaches 74.5 in the mean by its own run, more than ours with our own count. It has also given the checked patches a count: then they reach 74.7. So the lead over checked patches is a lead of counted windings, and in its test it is gone when both are counted.
 - **One fit each.** The intervals cover which marks people happened to draw, not the luck of a single fit. Two inputs were fitted twice, both at z 9900: V gave 57.3 and 55.9 %, S 53.0 and 53.9 %.
@@ -75,7 +75,7 @@ In brackets the 95 % interval. What stands behind the means:
 
 *That arc. The scan is cut along it over its whole length, 970 slices; up is towards the middle of the scroll. Dots: the 61 points that people set on this sheet, green on the winding that holds most of them, orange off it. Thick: that winding. Thin: the other windings of the same fit. In the middle of the picture the sheet runs through an empty space, so nothing beside it says how many windings are missing. With the team's tracks the count takes it for the next sheet inwards, and between the two the winding leaves the papyrus. By the score 61, 18, 54 and 56 of the 61 points are right.*
 
-**The team's fibres and winding model.** The prize page asks for this comparison. The winding inference is in every fit of this scroll; alone (A) it reaches 33 %. The fibres that people followed by hand do not help it in the first window, where 52 of them run (F, 28.3 %, without them 30.9, -2.6 points, -6.9 to +1.7). The strips that the team's networks laid along fibres by themselves, 35,498 to 40,541 in a window, bring it to 60.5 % (FS). The command is 13.0 points ahead of that (+9.8 to +16.2), and by the arcs and fibres alone 4.7 (+0.9 to +9.0). On the fibres alone the strips are ahead of everything: 48, 57 and 58 %, with ours 38, 49 and 47.
+**The team's fibres and winding model.** The prize page asks for this comparison. The winding inference is in every fit of this scroll; alone (A) it reaches 33 %. The fibres that people followed by hand do not help it in the first window, where 52 of them run (F, 28.3 %, without them 30.9, -2.6 points, -6.9 to +1.7). The strips that the team's networks laid along fibres by themselves, 35,498 to 40,541 in a window, bring it to 60.5 % (FS). The command is 13.0 points ahead of that (+9.8 to +16.2), and by the arcs and fibres alone 4.7 (+0.9 to +9.0). On the fibres alone the strips are ahead of everything: 48, 57 and 58 %, with `--model-votes` 38, 49 and 47.
 
 The team's newer [winding surface model](https://huggingface.co/scrollprize/winding_surface_model_v3) is what votes in our count. In about 1,100 random cubes of 192 voxels, a fifth of the window, it numbers the sheets, also across a gap where our tracks see no neighbour. Every pair of track pieces with a clear number in a cube votes for the windings between them, with a quarter of the weight of two tracks that cross. A graphics card needs half an hour for it.
 
@@ -109,9 +109,10 @@ Between sheetstack's input and the patches that people checked no difference can
 | PHerc. 800, z 11000 | 88 % / 3.7 % | 89 % / 5.0 % | 91 % / 5.4 % | 80 % / 7.2 % | 81 % / 9.7 % | 85 % / 9.5 % | 95 / 94 / 94 | 93 / 91 / 94 |
 | PHerc. 813, z 6000 |  | 49 % / 20.7 % | 71 % / 10.1 % |  | 70 % / 4.9 % | 86 % / 2.6 % |  |  |
 | PHerc. 826, z 6000 |  | 60 % / 17.3 % | 76 % / 16.8 % |  |  |  |  |  |
+| PHerc. 1203, z 6000 |  | 78 % / 12.9 % | 85 % / 10.9 % |  | 95 % / 2.7 % | 97 % / 1.7 % |  |  |
 | PHerc. 1545, z 8000 |  | 75 % / 12.3 % | 83 % / 9.5 % |  | 78 % / 6.1 % | 81 % / 6.2 % |  |  |
 | **all windows with a count of our own** | **88 % / 3.4 %** |  | **93 % / 4.4 %** | **88 % / 3.9 %** |  | **90 % / 4.9 %** | | |
-| **all windows with sheetwalk's numbers in our fit** |  | **84 % / 6.7 %** | **89 % / 6.4 %** |  | **83 % / 7.8 %** | **87 % / 7.5 %** | | |
+| **all windows with sheetwalk's numbers in our fit** |  | **84 % / 7.2 %** | **88 % / 6.7 %** |  | **84 % / 7.7 %** | **87 % / 7.4 %** | | |
 
 *Cells: share of the area that lies within 6 voxels of one winding / share of what is met at all that lies on another winding than the rest of its patch ([bench/windings_judge.py](../bench/windings_judge.py)). KOLLEMA: right pairs on one sheet inside a crop / over two crops / on sheets that touch, in %. All measured on the finished surfaces.*
 
@@ -129,7 +130,7 @@ So we asked whether the two can help each other. By the marks of people sheetwal
 
 That is 5.2 points more than with our own count (+2.9 to +7.5), and 2.9 more than with the votes (+1.2 to +4.7).
 
-**Do the numbers do it all?** For WW the fitter got sheetwalk's own published patches, about 1,000 in a window, with the same numbers. We had written down before these fits ([plan](SPIRAL_PLAN.md), 11:48) that our patches add something if the whole interval of WK minus WW lies above zero. It does: +4.3 points (+2.8 to +6.0). By window it is +8.5, +2.9 and +1.5; the last one is not certain by itself (-0.6 to +4.1). WW is 3.9 points ahead of the checked patches (+1.4 to +6.5), and that lead lies in the marks that count windings. By arcs and fibres alone it is level with them (−0.1, −2.8 to +2.7), where ours are 6.1 ahead (+3.7 to +8.5). So the numbers put the windings in order, and it is the patches that hold a winding on its sheet.
+**Do the numbers do it all?** For WW the fitter got sheetwalk's own published patches, about 1,000 in a window, with the same numbers. We had written down before these fits ([plan](SPIRAL_PLAN.md), 11:48) that our patches add something if the whole interval of WK minus WW lies above zero. It does: +4.3 points (+2.8 to +6.0). By window it is +8.5, +2.9 and +1.5; the last one is not certain by itself (-0.6 to +4.1). WW is 3.9 points ahead of the checked patches (+1.4 to +6.5), and that lead lies in the marks that count windings. By arcs and fibres alone it is level with them (−0.1, −2.8 to +2.7), where ours are 6.1 ahead (+3.7 to +8.5). So the numbers put the windings in order, and it is the patches that hold a winding on its sheet. The two sets differ in how they were made and in how many they are: about 1,000 against 11,300 to 12,500, which lie several deep. With our published patches, 2,300 to 2,600 in a window, it is still +3.2 (+1.6 to +5.0).
 
 In PHerc. 800 it is 87.8 % of the ATLAS-15k area on one winding with sheetwalk's numbers and 85.9 % with ours (+1.9, +0.3 to +3.4). The two other judges do not see that gain: by ATLAS-30K it is 81 against 80 %, by KOLLEMA 92 / 90 / 96 against 94 / 93 / 92 % right pairs (near / far / on sheets that touch).
 
@@ -145,7 +146,7 @@ In PHerc. 800 it is 87.8 % of the ATLAS-15k area on one winding with sheetwalk's
 
 ### Where two windows meet
 
-The eight windows of PHerc. 1447 lie one above the other, slices 2,500 to 14,500. Each has a fit and a count of its own and knows nothing of its neighbours. One sheet may have another number in the next window, but the difference has to be the same everywhere, or the two cannot be laid together. ATLAS-15k and ATLAS-30K have patches that cross the borders, 25 slices or more to both sides. This is how many keep their number (the most frequent difference at a border counts as the right one):
+The eight windows of PHerc. 1447 lie one above the other, slices 2,500 to 14,500. Each was fitted with a count of its own and knows nothing of its neighbours. One sheet may have another number in the next window, but the difference has to be the same everywhere, or the two cannot be laid together. ATLAS-15k and ATLAS-30K have patches that cross the borders, 25 slices or more to both sides. This is how many keep their number, when every border may have one shift of its own (the most frequent difference counts as the right one):
 
 | border | patches that cross it | with our eight counts | in sheetwalk's windings |
 |---|---|---|---|
@@ -321,7 +322,7 @@ VOLUTA leaves more of the papyrus out: 16, 20, 5 % of the points on hidden fibre
 
 Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fit has read, that lies on one winding of the fit, by villa's own measure: within 0.45 windings and 6 voxels (52 to 56 µm) of it. villa takes one vertex off every edge of a patch before it scores it; a scrap that is gone after that is not judged (20 of 856 in PHerc. 800).
 
-| window | judged on | no patches (A) | OneSheet's patches (OL) | sheetstack's input (SS) | **ours (SOCRX)** | **ours, numbered by sheetwalk (WK)** | our patches |
+| window | judged on | no patches (A) | OneSheet's patches (OL) | sheetstack's input (SS) | **ours, our own count** | **ours, numbered by sheetwalk (WK)** | our patches |
 |---|---|---|---|---|---|---|---|
 | PHerc. 1447, z 4000 to 5500 | 198 patches, 20 cm² |  |  |  | **92.8 %** |  | 12,997 |
 | PHerc. 1447, z 5500 to 7000 | 357 patches, 39 cm² | 21.2 % |  |  | **90.1 %** | **90.3 %** | 11,888 |
@@ -333,6 +334,7 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** | **87.8 %** | 18,066 |
 | PHerc. 813, z 6000 to 7500 | 136 patches, 16 cm² |  |  |  |  | **56.2 %** | 5,061 |
 | PHerc. 826, z 6000 to 7500 | 92 patches, 11 cm² |  |  |  |  | **62.3 %** | 9,708 |
+| PHerc. 1203, z 6000 to 7500 | 150 patches, 16 cm² |  |  |  |  | **76.6 %** | 10,485 |
 | PHerc. 1545, z 8000 to 9500 | 124 patches, 14 cm² |  |  |  |  | **74.3 %** | 7,897 |
 
 Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). With sheetwalk's numbers it is ahead of our own count there by 1.9 (0.3 to 3.4) and of sheetstack's input by 2.6 (0.1 to 5.4). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
@@ -363,6 +365,7 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
 | PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** | 92 / 90 / 96 | 27 | 70 | 68 | **80** | 81 |
 | PHerc. 813, z 6000 |  |  |  |  | 92 / 90 / 91 |  |  |  |  | 76 |
+| PHerc. 1203, z 6000 |  |  |  |  |  |  |  |  |  | 93 |
 | PHerc. 1545, z 8000 |  |  |  |  | 92 / 89 / 87 |  |  |  |  | 78 |
 
 ### The density map, as it is and put right
@@ -421,7 +424,7 @@ And once more in a fit of its own, one window lower. The labels of w060 go on in
 
 Notes:
 
-- In the three windows of Paris 4 the windings are counted on the team's surface tracks, except in CM4 and what is built on it (CM5, CM6, CMV, CMVF, VL). `sheetvote spiral` counts on tracks of its own; CM4 is what it makes there, and so are the inputs of the prize scrolls. By the marks of people that count is as good near a place (table at the end of this page) and somewhat worse over a distance: of the pairs that the fit of z 9900 is told, 97, 89, 76, 79 and 100 % are right when the two sheets are 1, 2 to 3, 4 to 7, 8 to 15 and more windings apart, against 97, 92, 90, 93 and 100 % with the team's tracks. That costs 6.5 points in the first window and 3.3 in the second; in the third our own tracks bring 5.6 (CM4 in the table).
+- In the three windows of Paris 4 the windings are counted on the team's surface tracks, except in CM4 and what is built on it (CM5, CM6, CMV, CMVF, VL), and in WK, WS, WW and VW, which have the numbers of sheetwalk. `sheetvote spiral` counts on tracks of its own; CM4 is what it makes there, and so are the inputs of the prize scrolls with our own count. By the marks of people that count is as good near a place (table at the end of this page) and somewhat worse over a distance: of the pairs that the fit of z 9900 is told, 97, 89, 76, 79 and 100 % are right when the two sheets are 1, 2 to 3, 4 to 7, 8 to 15 and more windings apart, against 97, 92, 90, 93 and 100 % with the team's tracks. That costs 6.5 points in the first window and 3.3 in the second; in the third our own tracks bring 5.6 (CM4 in the table).
 - The numbers in italics are OneSheet's own, from its documentation. Our run of the checked patches and of the fit without patches comes out within 2.4 points of them.
 - A different seed moves the main score of a window by about one point.
 - PHerc. 332 is no such success. The team already has a good fit there, made from tens of thousands of small patches. With our 2,941 added, 55.4 % of the hidden fibre points lie within a quarter winding, without them 55.2 %.
