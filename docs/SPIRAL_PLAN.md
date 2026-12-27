@@ -195,6 +195,10 @@ Added on 27 December 2026, 11:48 UTC. Known by then: everything above, WK at z 1
 - **sheetwalk's own patches (WW), the control for WK.** If its numbers do so much, are our patches needed at all? sheetwalk publishes patches for the spiral fit too, cut from the sure parts of its windings: about 880, 700 and 850 of them reach into the three windows of Paris 4. WW has these in place of ours, told by the same numbers through 30,000 rays drawn in the same way. Nothing else differs, except that their grid is brought from 36 to 20 voxels, as all other patches here have it. All three windows. Our patches add something if the whole 95 % interval of WK minus WW lies above zero. If it lies below, sheetwalk's input alone is the better one, and we say so. These three fits come before the seven further scrolls.
 - **The other six windows of PHerc. 1447 with one count**, after the seven further scrolls and before JN, if the two windows announced at 11:13 pass their test. Every window is reported.
 
+Added on 27 December 2026, 13:37 UTC. Known by then: everything above, WK and WS in all three windows of Paris 4 (76.5 and 75.4 % in the mean, the checked patches 68.3). Not known: any fit with sheetwalk's own patches, and PHerc. 800 with WK, which is being fitted.
+
+- **A whole-scroll file as anybody gets it (WZ).** WS has passed its rule: it is 5.0 to 9.5 points ahead of the checked patches. So every prize scroll now gets such an input from end to end, in the release `spiral-v1`. These files have fewer rays than the inputs that were fitted, 10,000 for 1,500 slices in place of 30,000 for a window. Therefore one window is fitted from such a file: `PHerc0800_spiral.zip`, downloaded from the release, slices 11,000 to 12,500, with the settings and the judges of the other fits there. If it comes out more than 3 points below the same window with WK, all files are made again with three times as many rays. It is reported whatever comes out. It runs right after the control (WW).
+
 <!-- ledger -->
 ## What became of each
 
