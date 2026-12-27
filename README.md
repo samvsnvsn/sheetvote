@@ -104,16 +104,23 @@ Same random starts, same surface prediction, everything counted. *Wrong pairs*: 
 
 The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets.
 
-[OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces where they change the sheet, too. On its own published test (the 37 sheets) and on Paris 4, the scroll it was tuned on, sheetvote keeps 28 % and 47 % more area at the same rate of mistakes ([chart](docs/BENCHMARK.md#the-37-published-sheets-of-pherc-139-next-to-onesheet)).
+[OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces where they change the sheet, too. Its author published a test for that, the 37 sheets of PHerc. 139, and [reports our result beside his own](https://github.com/praysimanjuntak/onesheet/blob/ce98ad22864f1a80e3d0bfd6961d1015787b5532/docs/unwrapping.md#judged-by-someone-elses-unrolling):
+
+| | sheetvote keeps | wrong pairs | OneSheet keeps | wrong pairs |
+|---|---|---|---|---|
+| the 37 published sheets of PHerc. 139 (our tables were learned on this scroll) | **75.0 %**, strictness 3 | 4.8 % | 60.5 % | 5.5 % |
+| 4,793 unchecked traces of Paris 4 (OneSheet was tuned on this scroll) | **81.0 %**, the default | 1.4 % | 58.7 % | 1.5 % |
+
+*Share of the area; [both tests, all settings](docs/BENCHMARK.md#the-37-published-sheets-of-pherc-139-next-to-onesheet).*
 
 Other scrolls, larger distances, a control, and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
 ## What you can do with it
 
 - **Check the meshes you have**: `sheetvote clean` gives a second opinion about GrowPatch or hand-made traces. It moves no vertex. You get the confirmed pieces as tifxyz and the places where it cut as a point collection to look at in VC3D.
-- **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches. No seeds, no GPU, no hand work.
+- **Trace a whole scroll**: `sheetvote atlas` turns a published surface prediction into confirmed patches, from random starts and without a graphics card.
 - **Just take the patches**: [ready data](#the-data) for all 13 scrolls of the 2027 ink detection prize.
-- **Unroll a window**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any prize scroll: patches several deep, surface tracks, counted windings, normals. After the fit `sheetvote windings` makes one flat surface of every winding, ready for an ink model ([docs/SPIRAL.md](docs/SPIRAL.md)).
+- **Unroll a window**: `sheetvote spiral` makes a complete input for villa's `fit_spiral.py` from public data alone, for a window of any of the 13 prize scrolls: patches several deep, surface tracks, counted windings, normals. After the fit `sheetvote windings` makes one flat surface of every winding, ready for an ink model ([docs/SPIRAL.md](docs/SPIRAL.md)).
 - **Measure**: `sheetvote judge` scores any set of patches against hand-traced fibres or sheets, the same way as above.
 
 ## The data
@@ -143,15 +150,15 @@ Confirmed patches for the scrolls of the 2027 ink detection prize, traced withou
 | **all 13** | **171,042** | **34,758 cm²** | **24,087 cm²** | | |
 <!-- data:end -->
 
-*Not judged*: ATLAS-15k has 22 patches in PHerc. 268, in two places, and practically none of ours lie there. The inner turns of that scroll are pressed together; most of our patches are in the outer ones.
+*Mean patch* is taken over the area: how large is the patch that a random spot lies on. The totals are summed before rounding. *Not judged*: ATLAS-15k has 22 patches in PHerc. 268, in two places, and practically none of ours lie there. The inner turns of that scroll are pressed together; most of our patches are in the outer ones.
 
 The writing is on them:
 
 ![An ink model on one of the patches, on the hand-made mesh, and the known text](docs/reading.png)
 
-*PHerc. 1447, the patch with the most known text on it. Left: read by an ink model ([argus-v3](https://huggingface.co/ruiconte/argus-v3)). Middle: the hand-made mesh at the same place, read by the same model. Right: the [public hand labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). Nobody drew, chose or corrected the patch. Our patches cover 64 % of the labelled area, and there the model finds the known text on them as well as on the hand-made mesh: AUC 0.834 against 0.821 ([how it was measured](docs/BENCHMARK.md#can-one-read-on-the-patches)).*
+*PHerc. 1447, the patch with the most known text on it. Left: read by an ink model ([argus-v3](https://huggingface.co/ruiconte/argus-v3)). Middle: the hand-made mesh at the same place, read by the same model. Right: the [public hand labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces). Nobody drew or corrected the patch. Our patches cover 64 % of the labelled area; there the model scores an AUC of 0.834 on them and 0.821 on the hand-made mesh, no difference that we can show (-0.004 to +0.030, [how it was measured](docs/BENCHMARK.md#can-one-read-on-the-patches)).*
 
-Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Every patch shows the written side the same way as the published sheets ([how we know](docs/DATASET.md#which-way-a-patch-faces)); the files of 25 December did not, please take the new ones. Format, coordinates, how to load them and how to move them to the reconstructions of 23 December 2026: [docs/DATASET.md](docs/DATASET.md).
+Files are in the [release](https://github.com/samvsnvsn/sheetvote/releases): `SCROLL_s2.zip` is this table, `SCROLL_s4.zip` the strict version with fewer mistakes and less area. Every patch is laid out with the written side as in the published sheets; of 986 that could be checked on PHerc. 139 none is the wrong way round ([how we know](docs/DATASET.md#which-way-a-patch-faces)). Files from before 26 December, 02:35 UTC, were not, please take the new ones. Format, coordinates, how to load them and how to move them to the reconstructions of 23 December 2026: [docs/DATASET.md](docs/DATASET.md).
 
 ## Use
 
@@ -183,13 +190,13 @@ sheetvote atlas PHerc1447 --out atlas/PHerc1447 --slabs 0
 sheetvote export atlas/PHerc1447/*_s2.npz --out PHerc1447.zip --least 1
 
 # your own scan: any surface prediction as Zarr, with or without sheet normals
-sheetvote atlas MyScroll --surface https://.../surface.zarr/0 --um 9.4 --out atlas/MyScroll
+sheetvote atlas MyScroll --surface https://.../surface.zarr --um 9.4 --out atlas/MyScroll
 
-# input for a spiral fit, here a scroll that has no published surface tracks
-sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447
+# input for villa's spiral fit, here a scroll that has no published surface tracks; prints the commands for the fit
+sheetvote spiral PHerc1447 --z 5500 7000 --out spiral/PHerc1447_z05500
 
 # and after the fit: one flat surface for every winding, for an ink model
-sheetvote windings PHerc1447 spiral/PHerc1447/fit/meshes/fitted --spiral spiral/PHerc1447 --out spiral/PHerc1447/windings
+sheetvote windings PHerc1447 spiral/PHerc1447_z05500/fit/meshes/fitted --spiral spiral/PHerc1447_z05500 --out spiral/PHerc1447_z05500/windings
 
 # measure
 sheetvote judge atlas/PHercParis4/*_s2.npz --fibres eval_fibers
@@ -197,7 +204,7 @@ sheetvote judge atlas/PHercParis4/*_s2.npz --fibres eval_fibers
 sheetvote scrolls      # the 36 scrolls whose published predictions it knows by name
 ```
 
-`clean` writes `NAME_p00`, `NAME_p01`, ... (pieces, vertices untouched), `NAME.report.json` (area, tracings and agreement of each piece) and `NAME.cuts.json` (load it in VC3D as a point collection to see where it cut). Four traces of 2 to 3 cm² take a minute and a half on 14 cores.
+`clean` writes `NAME_p00`, `NAME_p01`, ... (pieces, vertices untouched), `NAME.report.json` (how many tracings lie on the trace, how much of it is confirmed, the area of each piece) and `NAME.cuts.json` (load it in VC3D as a point collection to see where it cut). Four traces of 2 to 3 cm² take a minute and a half on 14 cores.
 
 `atlas` needs 5 to 13 minutes and up to 60 GB of memory for a slab of 3 cm height with 27 cores, less than two hours for a whole scroll; `--rows 4` makes thinner slabs for a smaller machine. `--strictness 3` or `4` gives fewer mistakes and less area. `--overlap` keeps every confirmed piece, also where another one lies already: that is the better input for a [spiral fit](docs/SPIRAL.md).
 
@@ -206,9 +213,9 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 1. **Trace** ([tracer.py](sheetvote/tracer.py)). A net grows from a random spot of the surface prediction, always on the side that is easiest to continue, with springs that keep it even and smooth. Starts go where few tracings lie so far, until every place has about five.
 2. **Vote** ([votes.py](sheetvote/votes.py)). For two spots of a mesh, 36 to 216 voxels apart: every other tracing that lies on the mesh at both says *yes*; one that lies on it at the first and on another sheet at the second says *no*. A mesh never votes about itself.
 3. **Second witness** ([fields.py](sheetvote/fields.py)). A mesh that crosses to the next sheet runs at an angle to the sheets for a while. The team's Lasagna fields know the direction of the sheets; the two detectors of [OneSheet](https://github.com/praysimanjuntak/onesheet) measure how far the mesh climbed. Where a scan has no such fields, the votes decide alone.
-4. **Cut** ([cut.py](sheetvote/cut.py)). Votes and climbs become one number per pair of spots: how much more likely than not are they on one sheet. Groups join by the *sum* of the evidence between them, so a single lucky link cannot tie two sheets together.
+4. **Cut** ([cut.py](sheetvote/cut.py)). Votes and climbs become one number per pair of spots: how much more likely than not are they on one sheet. Groups join by the *sum* of the evidence between them, the strongest first, so a link that slipped is weighed against all the others between the same two groups.
 5. **Choose** ([atlas.py](sheetvote/atlas.py)). The biggest confirmed piece first, others only where nothing lies yet.
-6. **Turn** ([facing.py](sheetvote/facing.py)). Every patch is laid out with the written side the same way as in the published sheets, so a render is not mirrored, not back to front and not upside down. The scan, the shape of the scroll and the patches around decide.
+6. **Turn** ([facing.py](sheetvote/facing.py)). Every patch is laid out with the written side the same way as in the published sheets, so that a render is neither mirrored nor back to front. The scan, the shape of the scroll and the patches around decide. The first row is the top of the scroll, where the team's catalogue says which end that is (not for PHerc. 125 and 1203).
 
 ## What it cannot do
 

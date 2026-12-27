@@ -173,12 +173,47 @@ Added on 27 December 2026, 07:41 UTC. Known by then: everything above, and OneSh
 
 - **The checked patches with the same help (VL).** Our arms differ from V in two things: the patches, and the windings that the fitter is told. Nobody has given the checked patches the second one, so our lead over them may come from the count alone. An AI model that was asked to read this repository like a judge found that gap. VL has the checked patches, whole, as people left them, and 30,000 rays of windings told through them, by the link step and the rule for rays of `sheetvote spiral`, on the count of CMV, the best count we have. All three windows of Paris 4 are fitted whatever the first one shows. Two questions: does the count help patches that people checked (VL against V)? And do patches that nobody looked at keep up when both get the same help (CMV against VL)? Both differences are reported with their intervals. We expect VL to be ahead of V.
 
+<!-- ledger -->
+## What became of each
+
+State of 27 December 2026, 08:33 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out.
+
+| named | what | what became of it |
+|---|---|---|
+| 26 Dec 00:28 | S, V, SL | **S** 53.4 / 72.4 / 67.8, **V** 56.6 / 73.5 / 74.6, **SL** 58.4 / – / –. SOL took the place of SL |
+|  | seeds 2 and 3 | a second seed for S and V at z 9900 (the cells hold the mean), no third one. Everything else has one seed in a window |
+| 01:30 | SO, SOL | **SO** 59.4 / 70.5 / 72.7, **SOL** 63.7 / 75.6 / 69.1 |
+| 02:41 | SK, SOK | **SK** 62.7 / – / –, **SOK** 67.2 / – / –. SOCRK did better at z 9900 and went on |
+|  | PHerc. 800 | no patches 32.0 %, OneSheet's 4,000 68.4 %, OneSheet's 20,000 74.8 %, SOCRK 85.2 %, ours 85.4 %. Not fitted: the team's tracks alone, OneSheet's patches without counted windings |
+| 03:56 | F, VSO | **F** 28.3 / – / –, **VSO** not fitted. F is no better than no patches at all (30.9 at z 9900), so it stopped there |
+| 04:44 to 06:30 | SOCL, SOCR, SOCRK | **SOCL** 68.1 / 81.3 / –, **SOCR** 67.6 / – / –, **SOCRK** 68.9 / 81.0 / 66.4. SOCRK, the best of them at z 9900, went on to the other window and to PHerc. 800 |
+| 05:24, 06:30 | PHerc. 1447, z 5500 and 13000 | with SOCRX, which had taken the place of SOCL and SOCR: 90.1 % and 88.5 %, no patches 21.2 % and 25.3 %. The known text was read at z 13000 and 11500 ([here](SPIRAL.md#can-one-read-on-it)) |
+| 08:43 | CMD | not fitted. CM4 is the same with the next version of the command |
+|  | GL, GCL | not fitted, though the input lay ready. So it stays open whether our cut helps OneSheet's patches too |
+|  | UL | **UL** 70.6 / – / – |
+| 09:54, 27 Dec 00:17 | PHerc. 813 and 826 | PHerc. 813: not fitted; PHerc. 826: not fitted |
+| 11:13 | SOCRX | **SOCRX** 68.6 / 81.5 / 67.9 |
+| 11:57 | FS | **FS** 53.3 / 62.8 / 65.5 |
+| 12:18 | PHerc. 1447, z 2500 to 16000 | 7 of nine windows, missing: z 10000, 14500 ([all of them](PHERC1447.md)) |
+| 13:15 | SOM, SOX | **SOM** 69.4 / 80.8 / 71.0, **SOX** 67.2 / 80.9 / 71.8. SOX on PHerc. 800: 83.4 %, SOM not |
+| 13:55 | CM4 | **CM4** 62.1 / 78.3 / 73.5 |
+| 15:10 | one window on five more prize scrolls | PHerc. 125: not fitted; PHerc. 358: not fitted; PHerc. 1203: not fitted; PHerc. 1218: not fitted; PHerc. 1545: not fitted |
+| 17:24 | SOCRW, SOCRV, CM5, CM6 | **SOCRW** – / – / 66.1, **SOCRV** – / – / 68.1, **CM5** 62.5 / – / –, **CM6** 61.9 / – / –. Together no better than the old rule, so they went no further |
+| 18:34, 21:07 | the density map put right | PHerc. 800: no patches 33.5 %, ours, whole 83.4 %, ours 85.4 %. PHerc. 1447, z 13000: no patches 27.6 %, ours not fitted |
+| 22:15 | whole patches vote in the count | the count did not get better, so no fit |
+| 23:43 | better middle lines | PHerc. 1447, z 8500: with the old line 88.3 %, with the new one not fitted. PHerc. 800 with the team's line: no patches 34.7 %, OneSheet's 20,000 not fitted, ours 85.9 % |
+| 27 Dec 03:10 | SS, SU | **SS** – / 75.8 / –, **SU** not fitted. On PHerc. 800: SS 85.2 %, SU not fitted |
+| 03:56, 05:10 | CMV | **CMV** – / – / 77.6 |
+| 03:56, 07:15 | PHerc. 1447 with votes in the count | z 7000: with not fitted, without not fitted; z 8500: with not fitted, without not fitted |
+| 05:34 | CMVF | **CMVF** not fitted |
+| 07:41 | VL | **VL** not fitted |
+<!-- /ledger -->
+
 ## All differences
 
 <!-- differences -->
 | | points | 95 % interval | windows |
 |---|---|---|---|
-| A against V | -35.3 | -39.7 to -29.5 | 3 |
 | F against A | -2.6 | -6.9 to +1.7 | 1 |
 | FS against A | +27.6 | +21.5 to +32.2 | 3 |
 | V against A | +35.3 | +29.6 to +39.8 | 3 |
@@ -255,4 +290,11 @@ Added on 27 December 2026, 07:41 UTC. Known by then: everything above, and OneSh
 | SS against A | +47.4 | +35.5 to +55.8 | 1 |
 | SS against FS | +13.0 | +8.1 to +18.4 | 1 |
 | SS against V | +2.3 | -4.6 to +7.6 | 1 |
+| CMV against A | +38.1 | +27.0 to +46.0 | 1 |
+| CMV against FS | +12.2 | +7.8 to +16.2 | 1 |
+| CMV against V | +3.0 | +0.6 to +5.9 | 1 |
+| CMV against SOCRX | +9.8 | +1.0 to +18.0 | 1 |
+| CMV against SOM | +6.6 | +1.5 to +13.6 | 1 |
+| CMV against SOX | +5.9 | +2.1 to +13.6 | 1 |
+| CMV against CM4 | +4.1 | +1.7 to +7.1 | 1 |
 <!-- /differences -->

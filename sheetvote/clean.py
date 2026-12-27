@@ -127,6 +127,8 @@ def clean(folders, scroll: Scroll, out, *, level=0, tracings=5.0, strictness=2.0
     ``level`` = level of the scan whose voxels the traces are in (0 = the full scan)
     """
     begin, factor = time.time(), 2.0 ** (scroll.level - level)   # voxels of the trace in one voxel of the prediction
+    if len({os.path.basename(os.path.normpath(folder)) for folder in folders}) < len(folders):
+        raise SystemExit("two of the traces have the same name, so their pieces would overwrite each other")
     traces = []
     for folder in folders:
         net, meta = tifxyz.read_tifxyz(folder)

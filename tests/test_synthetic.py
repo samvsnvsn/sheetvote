@@ -3,13 +3,15 @@
 A tracer that walks through the glued spot may come out on the wrong sheet.  Votes must find exactly those places.
 """
 import json
+import re
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 import tifffile
 from numcodecs import get_codec
 
-from sheetvote import atlas, clean, cut, facing, links, scrolls, spiral, surface, tifxyz, tracer, tracks, volume, windings
+from sheetvote import atlas, clean, cli, cut, facing, judge, links, scrolls, spiral, surface, tifxyz, tracer, tracks, volume, windings
 from sheetvote.fields import THIN, UNKNOWN, Fields
 from sheetvote.scrolls import Scroll
 from sheetvote.surface import Surface, Walls
@@ -307,6 +309,22 @@ def test_only_the_density_is_put_right(tmp_path):
     assert (np.diff(real[np.argsort(shown, kind="stable")].astype(int)) >= 0).all() and (real[shown > 9] < shown[shown > 9]).all()
 
 
+def test_both_forms_of_the_fit_input(monkeypatch, tmp_path):
+    """villa's fitter wants the three kinds of points all on or all off; the commands name files that are there; two windows never share a cache."""
+    monkeypatch.setattr(spiral, "Volume", lambda root, level: SimpleNamespace(shape=np.array([100, 200, 300])))
+    paris, there = scrolls.find("PHercParis4"), lambda name: json.loads((tmp_path / "a" / name).read_text())
+    text = spiral.recipe(paris, 0, 50, tmp_path / "a", 1, 3300, "HERE")
+    spiral.recipe(paris, 50, 100, tmp_path / "b", 1, 3300, "HERE")
+    new, old = there("overrides.json"), there("overrides_5a4388f.json")
+    roles = {k for k in new if "_pcl_" in k and k.startswith("input_use")}
+    assert len(roles) == 3 and all(new[k] and not old[k] for k in roles) and {k for k in new if new[k] != old.get(k)} == roles | {"input_use_patch_overlaps"}
+    assert there("dataset/spiral-inputs.json")["volume_uuid"] in text and there("dataset/spiral-inputs.json")["volume_uuid"].endswith("-level2")
+    made = {name for name in re.findall(r"HERE/([\w./-]+json)", text)}
+    assert made >= {"overrides.json", "overrides_5a4388f.json", "dataset/spiral-inputs.json"}
+    assert all((tmp_path / "a" / name).exists() for name in made - {"dataset/drawn_control_points.json"})
+    assert len({(tmp_path / k / "dataset/lasagna_inputs/window.lasagna.json").read_text() for k in "ab"}) == 2      # its hash is the name in the fitter's cache
+
+
 def test_middle_line(monkeypatch, tmp_path):
     """A published middle line is in full voxels of the scan, the patches of PHerc. Paris 4 are two levels deeper.  Your own file stays as it is."""
     line = json.dumps({"control_points": [dict(x=40, y=80, z=400), dict(x=4, y=8, z=0)]}).encode()
@@ -375,9 +393,10 @@ def test_rays_stop_where_the_count_contradicts_itself(tmp_path, monkeypatch):
     assert told()[2] > 3 * wrong
 
 
-@pytest.mark.parametrize("top_down", [True, False])
-def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypatch, top_down):
-    """Two windings as the fitter writes them: vertices 24 and 28 voxels apart, on into the empty scan above slice 640."""
+@pytest.mark.parametrize("top_down, level", [(True, 0), (False, 2)])
+def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypatch, top_down, level):
+    """Two windings as the fitter writes them: vertices 24 and 28 voxels apart, on into the empty scan above slice 640.
+    The fit is in voxels of the patches (level 2 of a fine scan); what is written is in full voxels of the scan."""
     place = lambda z, turn, winding: np.stack([z, 1000 + (500 + 40 * (winding + turn)) * np.sin(2 * np.pi * turn), 1000 + (500 + 40 * (winding + turn)) * np.cos(2 * np.pi * turn)], -1)
     for winding in (10, 11):
         z, turn = np.meshgrid(np.arange(103, 1300, 24.0), np.arange(0.95, 0, -28 / (2 * np.pi * (500 + 40 * winding))), indexing="ij")   # from the outside to the inside
@@ -396,11 +415,14 @@ def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypat
             return np.full((40, 40, 40), 100 * (k[0] == 0), "u1")
 
     monkeypatch.setattr(surface, "Volume", Volume)               # voxels of 16: slices 0 to 639 hold papyrus
-    windings.windings(Scroll("made-up", "", 0, 10.0, "", scan="scan", scan_level=4, top_down=top_down), tmp_path / "fit", tmp_path / "made", tmp_path / "out", add=5, name="x")
+    made_up = Scroll("made-up", "", level, 10.0, "", scan="scan", scan_level=4 + level, top_down=top_down)
+    windings.windings(made_up, tmp_path / "fit", tmp_path / "made", tmp_path / "out", add=5, name="x")
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["windings.csv", "x_w015", "x_w016"]
     for winding in (10, 11):
         net, meta = tifxyz.read_tifxyz(tmp_path / f"out/x_w{winding + 5:03d}")
-        assert meta["winding"] == winding + 5 and meta["winding_in_the_fit"] == winding
+        assert meta["winding"] == winding + 5 and meta["winding_in_the_fit"] == winding and meta["scale"][0] == 1 / (20 * 2 ** level)
+        assert abs(meta["area_cm2"] - np.isfinite(net[..., 0]).sum() * 4e-4) < 1e-3
+        net /= 2 ** level
         assert 600 < np.nanmax(net[..., 0]) < 640 and np.nanmin(net[..., 0]) < 104
         for axis in (0, 1):
             assert abs(np.nanmedian(np.linalg.norm(np.diff(net, axis=axis), axis=-1)) - 20) < 0.2
@@ -412,3 +434,44 @@ def test_windings_of_a_fit_are_flat_and_end_with_the_papyrus(tmp_path, monkeypat
         inside = (net[..., 0] < 390) & (turn > 0.21) & (turn < 0.49)
         assert support.shape == net.shape[:2] and not support[(net[..., 0] > 410) | (turn < 0.19) | (turn > 0.51)].any()
         assert support[inside].all() if winding == 10 else not support.any()
+    with pytest.raises(SystemExit, match="already"):             # nothing of two runs in one folder
+        windings.windings(made_up, tmp_path / "fit", tmp_path / "made", tmp_path / "out", name="x")
+
+
+def test_a_folder_is_for_one_window(tmp_path):
+    out, request = tmp_path / "out", dict(z=[0, 10])
+    spiral.begin(out, request)
+    for name in ("whole", "pieces", "dataset"):
+        (out / name).mkdir()
+    spiral.begin(out, request)                                   # stopped half way: the count stays, what comes after it is made again
+    assert (out / "whole").exists() and not (out / "pieces").exists() and not (out / "dataset").exists()
+    with pytest.raises(SystemExit, match="something else"):
+        spiral.begin(out, dict(z=[5, 10]))
+    (out / "overrides.json").touch()
+    with pytest.raises(SystemExit, match="ready"):
+        spiral.begin(out, request)
+    (tmp_path / "foreign/pieces").mkdir(parents=True)
+    with pytest.raises(SystemExit, match="another folder"):
+        spiral.begin(tmp_path / "foreign", request)
+    assert (tmp_path / "foreign/pieces").exists()
+
+
+def test_a_failed_export_keeps_the_old_zip(tmp_path):
+    (tmp_path / "good.zip").write_bytes(b"old")
+    for files in (["missing.npz"], ["a/run.npz", "b/run.npz"]):
+        with pytest.raises((OSError, SystemExit)):
+            cli.export(files, str(tmp_path / "good.zip"))
+        assert (tmp_path / "good.zip").read_bytes() == b"old"
+
+
+def test_folders_are_judged_in_the_voxels_of_their_scan(tmp_path):
+    """Patches name their scan: those of PHerc. 1447 are in its full voxels of 8.64 um, those of Paris 4 are looked at two levels deeper."""
+    z, x = np.meshgrid(np.arange(1, 400, 20.0), np.arange(1, 400, 20.0), indexing="ij")
+    for name, level in (("PHerc1447", 0), ("PHercParis4", 2)):
+        scan = scrolls.find(name)
+        assert scan.level == level
+        tifxyz.write_tifxyz(tmp_path / name, "patch", tifxyz.tifxyz_files(np.stack([z, z, x], -1), spacing=20, um=scan.um / 2 ** level, volume=scan.volume))
+        (net, spacing), *_ = (found := judge.read_patches(tmp_path / name, None, None))[0]
+        assert found[1:] == (level, scan.um) and spacing == 20 / 2 ** level and np.nanmax(net) == 381 / 2 ** level
+    tifxyz.pack(tmp_path / "nothing.npz", [], {})
+    assert judge.read_patches(tmp_path / "nothing.npz", None, None)[0] == []

@@ -20,7 +20,7 @@ import numpy as np
 from scipy.ndimage import uniform_filter1d
 from scipy.spatial import cKDTree
 
-from . import tifxyz
+from . import scrolls, tifxyz
 from .parallel import forked
 from .votes import Voters, normals
 
@@ -146,14 +146,16 @@ def _one_on_sheets(i):
 
 
 def read_patches(path, level, um):
-    """A file of the atlas (which knows its level and voxel size) or a folder of tifxyz patches
+    """A file of the atlas (which knows its level and voxel size) or a folder of tifxyz patches; ``level`` and ``um`` None = as scrolls.json has them for the scan that the patches name
     -> [(net in voxels of that level, spacing)], level, um"""
     if not os.path.isdir(path):
         patches, meta = tifxyz.unpack(path)
-        return [(net, meta["spacing"]) for net, *_ in patches], meta["level"], meta["um"]
-    nets = []
+        return [(net, meta["spacing"]) for net, *_ in patches], meta.get("level"), meta.get("um")      # a file without patches says nothing
+    nets, scans = [], {d["volume"]: d for d in scrolls.known().values()}
     for meta in sorted(glob.glob(os.path.join(path, "*", "meta.json"))):
         net, head = tifxyz.read_tifxyz(os.path.dirname(meta))
+        scan = scans.get(head.get("volume"), dict(level=2, um=9.6))
+        level, um = scan["level"] if level is None else level, um or scan["um"]
         nets.append((net / 2 ** level, 1.0 / float(np.ravel(head["scale"])[0]) / 2 ** level))
     return nets, level, um
 

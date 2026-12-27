@@ -1,8 +1,14 @@
 # How the numbers were made
 
-Everything here can be repeated with `sheetvote judge` and public data. Nothing was tuned on any other scroll than PHerc. 139; the two evidence tables (`sheetvote/evidence.npz`) were learned there once and then left alone.
+The two evidence tables (`sheetvote/evidence.npz`) were learned on PHerc. 139 once and then left alone; nothing of the vote was tuned on another scroll. Each table names its judge. To repeat them with public data:
 
-**Wrong pairs** is the measure everywhere: take two spots of one patch that the judge knows; how often are they on two different sheets? A patch that never leaves its sheet has 0 %. A patch that is half on one sheet and half on the next has 50 %.
+| judge | program |
+|---|---|
+| fibres; hand-made sheets; the unrolled scroll | `sheetvote judge` (`--fibres`, `--sheets`) |
+| the 37 sheets of PHerc. 139, next to OneSheet | [`bench/onesheet_judge.py`](../bench/onesheet_judge.py) and OneSheet's `wraps_check.py` |
+| ATLAS-15k | [`bench/atlas15k.py`](../bench/atlas15k.py), then [`bench/atlas15k_judge.py`](../bench/atlas15k_judge.py) |
+
+**Wrong pairs** is the measure everywhere: take two spots of one patch that the judge knows; how often are they on two different sheets? A patch that never leaves its sheet has 0 %. A patch that is half on one sheet and half on the next has 50 %. How far apart the two spots may lie is not the same for every judge and stands with the table: hand-made sheets and the unrolled scroll take all pairs of a patch, the fibres sort them by distance, ATLAS-15k takes those 0.4 to 6 mm apart.
 
 ## The judges
 
@@ -40,7 +46,7 @@ On Paris 4 and 814 the windings mostly measure their own noise: they give our pa
 | sheetvote, 4 | 661 | 1.44 | 0.7 % | 7.5 % |
 | sheetvote, 5 | 525 | 0.82 | 0.2 % | 4.7 % |
 
-Mean patch = mean over the area, so it answers "how big is the patch I am standing on". The unrolled scroll judges nearly all of the area, the hard places too, and has mistakes of its own; the truth lies between the two columns.
+Mean patch = mean over the area, so it answers "how big is the patch I am standing on". The unrolled scroll judges nearly all of the area, the hard places too, and has mistakes of its own. So the two columns are rates of disagreement with two references, over different parts of the patches; neither is the true rate.
 
 Time per start: GrowPatch 19.5 s (6 threads), our tracer 3 to 4 s of one core. The votes need about five tracings on every place, so 15 to 20 core seconds for each place in the end.
 
@@ -61,7 +67,7 @@ Time per start: GrowPatch 19.5 s (6 threads), our tracer 3 to 4 s of one core. T
 | sheetvote, 3 | 478 | 0.80 | 4.2 % | 8.1 % | 12.6 % |
 | sheetvote, 4 | 282 | 0.34 | 3.5 % | 6.7 % | 7.9 % |
 
-Uncut, both tracers are equally wrong here. After the vote ours keeps nearly twice the area; the GrowPatch pieces are smaller and, far apart, better.
+Uncut, both tracers are equally wrong here. After the vote ours keeps nearly twice the area; the GrowPatch pieces are smaller and, for spots far apart, better.
 
 One number to be careful with: far apart there are few fibres. Leaving out 300 of the 1,428 voting tracings at random moves "8 to 15 mm" of our tracer from 16.8 % to 13.5 %.
 
@@ -159,7 +165,7 @@ The tracings overlap about five times, so this is not the table of the finished 
 
 ## Patches for prize scrolls, next to OneSheet and sheetstack
 
-Since version 0.20 OneSheet makes patches for these scrolls too: it grows them from the team's surface tracks and drops those that do not agree with a count of the windings. Here are its 4,000 patches for a window of 1,500 slices, made with its own two commands and their defaults, for three of the scrolls also 20,000, and ours in the same slices. In PHerc. 813 and 826 the 20,000 were checked against our count of the windings, not against its own: its command looks for the middle of the scroll by itself and lands beside it there. In PHerc. 826 it stopped at 15,597, because our server ran out of memory. [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1.0 came out on 27 December 2026 with ready patches for the spiral fit; in PHerc. 800 they fill this window, elsewhere they are few. The judge is ATLAS-15k, for pairs of spots up to 6 mm apart. *Covered* is the share of the ATLAS-15k patches that has one of these patches on it. *Mean patch* is taken over the area: how large is the patch that a random spot lies on.
+Since version 0.20 OneSheet makes patches for these scrolls too: it grows them from the team's surface tracks and drops those that do not agree with a count of the windings. Here are its 4,000 patches for a window of 1,500 slices, made with its own two commands and their defaults, for three of the scrolls also 20,000, and ours in the same slices. In PHerc. 813 and 826 the 20,000 were checked against our count of the windings, not against its own: its command looks for the middle of the scroll by itself and lands beside it there. In PHerc. 826 it stopped at 15,597, because our server ran out of memory. [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1.0 came out on 27 December 2026 with ready patches for the spiral fit; in PHerc. 800 they fill this window, elsewhere they are few. The judge is ATLAS-15k, for pairs of spots up to 6 mm apart; a patch counts if 30 of its vertices or more lie in the window (of sheetstack's 2,936 patches 2,905). *Covered* is the share of the ATLAS-15k patches that has one of these patches on it. *Mean patch* is taken over the area: how large is the patch that a random spot lies on.
 
 <!-- grown:begin -->
 | | patches | area, every place once | covered | mean patch | wrong pairs |
@@ -195,7 +201,7 @@ Since version 0.20 OneSheet makes patches for these scrolls too: it grows them f
 
 **The best patches of this table are those of sheetstack in PHerc. 800**: 66 % covered at 0.9 % wrong pairs, ours cover 52 % at 3.0 or 31 % at 1.4 (strictness 4).
 
-Next to OneSheet ours are larger and fewer. In PHerc. 800 the two tools are level: 49 % covered at 2.1 % wrong pairs with 20,000 of its patches, ours 52 % at 3.0 or 43 % at 2.0. In PHerc. 125 ours cover as much as 4,000 grown ones at half the rate of mistakes. In PHerc. 813 and 826 OneSheet's 20,000 cover half as much again as ours, at 1.4 to 2 times the rate of mistakes.
+Next to OneSheet ours are larger and fewer. In PHerc. 800 the two tools are level: 49 % covered at 2.1 % wrong pairs with 20,000 of its patches, ours 52 % at 3.0 or 43 % at 2.0. In PHerc. 125 ours cover as much as 4,000 grown ones at half the rate of mistakes. In PHerc. 813 and 826 OneSheet's 20,000, grown and checked, cover half as much again as ours (47 and 53 % against 31 and 36 %), at 1.5 and 1.4 times the rate of wrong pairs.
 
 The tools are made for different things, though. OneSheet's patches lie three to eight deep, because overlapping patches hold each other in a spiral fit. Ours are chosen for reading, so every place is there once; `sheetvote atlas --overlap` keeps them all. Which ones make the better fit is a question of its own, and it has its own page: [SPIRAL.md](SPIRAL.md).
 
@@ -205,11 +211,11 @@ PHerc. 1447 has two windings (w058 and w060) with [public hand labels of the ink
 
 | surface | average precision | AUC |
 |---|---|---|
-| **our patches, traced without a human** | **0.700** | **0.834 (0.80 to 0.86)** |
+| **our patches, traced without anybody looking** | **0.700** | **0.834 (0.80 to 0.86)** |
 | the hand-made meshes | 0.692 | 0.821 (0.79 to 0.85) |
 | difference | +0.008 (-0.013 to +0.028) | +0.013 (-0.004 to +0.030) |
 
-So a reader loses nothing on our patches. The labels were drawn on the hand-made meshes, so if anything the comparison favours those.
+The interval of the difference holds zero: on these two windings no difference between the surfaces can be shown. The labels were drawn on the hand-made meshes, so if anything the comparison favours those.
 
 ![The three patches with the most labelled text](reading_all.png)
 

@@ -30,6 +30,8 @@ def even(net, wide=None, step=tifxyz.SPACING):
         gap = np.linalg.norm(np.diff(q, axis=axis), axis=-1)
         gap = gap if axis == 0 else gap.T
         known, i = np.isfinite(gap).sum(1) >= 5, np.arange(len(gap))
+        if not known.any():
+            return None                                          # a scrap, too small to measure
         middle = np.interp(i, i[known], np.nanmedian(gap[known], axis=1))
         at = np.r_[0, np.cumsum(uniform_filter1d(middle, 7, mode="nearest"))]
         places.append(np.interp(np.arange(0, at[-1], step), at, np.arange(len(at))))
@@ -47,7 +49,7 @@ class Patches:
         self.tree = cKDTree(self.place)
 
     def on(self, points):
-        distance, k = self.tree.query(points, k=8, distance_upper_bound=tifxyz.SPACING, workers=-1)
+        distance, k = self.tree.query(points, k=32, distance_upper_bound=tifxyz.SPACING, workers=-1)
         k = np.minimum(k, len(self.place) - 1)
         off = np.abs(((points[:, None] - self.place[k]) * self.side[k]).sum(-1))
         return ((off <= NEAR) & np.isfinite(distance)).any(1)
@@ -59,10 +61,15 @@ def windings(scroll, fit, made, out, *, add=0, name=None, say=print):
     nets = {int(p.name[1:4]): tifxyz.read_tifxyz(p)[0] for p in sorted(Path(fit).glob("w[0-9][0-9][0-9]_spliced"))}
     if not nets:
         raise SystemExit(f"{fit}: no wNNN_spliced in it; the fitter writes them at the end, to RUN/meshes/")
-    data, out = Path(made) / "dataset", Path(out)
+    data, out, factor = Path(made) / "dataset", Path(out), 2 ** scroll.level      # the fit is in voxels of the patches; files are in full voxels of the scan
+    folders = sorted(p.parent for p in (data / "verified_patches").glob("*/meta.json"))
+    if not folders:
+        raise SystemExit(f"{data}: no patches; --spiral is the folder that `sheetvote spiral` made for this window")
+    if next(out.glob("*_w[0-9]*"), None):
+        raise SystemExit(f"{out} holds windings already; take another folder")
     wide = np.concatenate(list(nets.values()), 1)
     scan = Scan(scroll.scan, scroll.scan_level, 2 ** (scroll.scan_level - scroll.level), np.nanmin(wide, (0, 1)) - 8, np.nanmax(wide, (0, 1)) + 9)
-    patches = Patches(sorted(p.parent for p in (data / "verified_patches").glob("*/meta.json")))
+    patches = Patches(folders)
     # the first row is the top of the scroll, and the normal points away from the middle, which the written side faces
     rising = np.nanmedian(np.diff(wide[..., 0], axis=0)) > 0
     down = 1 if rising == (scroll.top_down is not False) else -1
@@ -70,11 +77,14 @@ def windings(scroll, fit, made, out, *, add=0, name=None, say=print):
     ok = np.isfinite(place[..., 0])
     distance = lambda p: polar(data / "umbilicus.json", p)[1]
     along = 1 if np.median(distance(place[ok] + side[ok]) - distance(place[ok])) > 0 else -1
-    name, square = name or f"{scroll.name}_z{np.nanmin(wide[..., 0]):05.0f}", (tifxyz.SPACING * scroll.um * 1e-4) ** 2
+    name, square = name or f"{scroll.name}_z{np.nanmin(wide[..., 0]) * factor:05.0f}", (tifxyz.SPACING * scroll.um * 1e-4) ** 2
     table, total, sure = "name,area_cm2,with_a_patch,z_low,z_high\n", 0.0, 0.0
     out.mkdir(parents=True, exist_ok=True)
     for number, net in nets.items():
-        net = even(net, wide)[::down, ::along]
+        net = even(net, wide)
+        if net is None:
+            continue
+        net = net[::down, ::along]
         ok = np.isfinite(net[..., 0])
         ok[ok] = scan.at(net[ok]) > 0
         if ok.sum() * square < LEAST:
@@ -84,11 +94,11 @@ def windings(scroll, fit, made, out, *, add=0, name=None, say=print):
         support = np.zeros(ok.shape, "u1")
         support[ok] = patches.on(net[ok])
         title = f"{name}_w{number + add:03d}"
-        tifxyz.write_tifxyz(out, title, tifxyz.tifxyz_files(net, spacing=tifxyz.SPACING, um=scroll.um, uuid=title, volume=scroll.volume,
+        tifxyz.write_tifxyz(out, title, tifxyz.tifxyz_files(net * factor, spacing=tifxyz.SPACING * factor, um=scroll.um / factor, uuid=title, volume=scroll.volume,
                                                             source="sheetvote + villa fit_spiral", winding=number + add, winding_in_the_fit=number))
         tifffile.imwrite(out / title / "support.tif", support, compression="adobe_deflate")
         area, share = ok.sum() * square, support.sum() / ok.sum()
-        table += f"{title},{area:.2f},{share:.2f},{np.nanmin(net[..., 0]):.0f},{np.nanmax(net[..., 0]):.0f}\n"
+        table += f"{title},{area:.2f},{share:.2f},{np.nanmin(net[..., 0]) * factor:.0f},{np.nanmax(net[..., 0]) * factor:.0f}\n"
         total, sure = total + area, sure + area * share
     (out / "windings.csv").write_text(table)
     say(f"{table.count(chr(10)) - 1} windings, {total:.0f} cm2 of papyrus, a patch lies on {sure:.0f} cm2 of it -> {out}")

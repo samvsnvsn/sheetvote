@@ -65,8 +65,8 @@ The 2027 ink detection prize reserves the third of each of the 13 scrolls with t
 
 ## How good are they
 
-*Wrong pairs*: take two spots of one patch, up to 6 mm apart; how often do they lie on two different sheets? The judge is [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k): patches of the writing side that somebody else traced on the same scans, with other tools. Where the two disagree, either can be wrong, so this counts their mistakes too. A patch that never leaves its sheet has 0 %. *Not judged*: less than 0.5 cm² of ours lies on patches of ATLAS-15k.
+*Wrong pairs*: take two spots of one patch, 0.4 to 6 mm apart, beside the same patch of the judge and at least one of them on it; how often is the other one on a different sheet? The judge is [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k): patches of the writing side that somebody else traced on the same scans, with other tools. Where the two disagree, either can be wrong, so this counts their mistakes too. A patch that never leaves its sheet has 0 %. *Not judged*: less than 0.5 cm² of ours lies on patches of ATLAS-15k.
 
 Scrolls with truth made by hand (fibres, unrolled sheets) are in [BENCHMARK.md](BENCHMARK.md).
 
-To repeat it: [`bench/atlas15k.py`](../bench/atlas15k.py) turns ATLAS-15k into tifxyz folders, `sheetvote judge --sheets` does the rest.
+To repeat it: [`bench/atlas15k.py`](../bench/atlas15k.py) turns ATLAS-15k into tifxyz folders, [`bench/atlas15k_judge.py`](../bench/atlas15k_judge.py) prints the numbers of the table. (The area there counts vertices, 2 to 6 % more than the sum of `area_cm2`, which counts whole squares between them.)

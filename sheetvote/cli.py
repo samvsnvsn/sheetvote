@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import math
 import os
 import zipfile
@@ -16,15 +17,15 @@ from .parallel import usable_cores
 def _scroll(args) -> scrolls.Scroll:
     if not args.surface:
         return scrolls.find(args.scroll)
-    if not args.um:
-        raise SystemExit("--surface needs --um, the voxel size of that volume")
+    if not args.um:                                              # a better prediction of a scroll that is known: the rest as published
+        return dataclasses.replace(scrolls.find(args.scroll), surface=args.surface)
     return scrolls.Scroll(args.scroll, args.volume or "", 0, args.um, args.surface, args.fields or [], 0)
 
 
 def _source(parser):
     parser.add_argument("scroll", help="name in scrolls.json, for example PHerc0332")
-    parser.add_argument("--surface", help="your own surface prediction instead: Zarr v2 of bytes (folder or URL), surface > 127")
-    parser.add_argument("--um", type=float, help="voxel size of --surface")
+    parser.add_argument("--surface", help="your own surface prediction instead: Zarr v2 of bytes (folder or URL) with the array in its subfolder 0, surface > 127.  In the voxels of the published one the rest of this scroll stays as it is; for a volume of your own give --um")
+    parser.add_argument("--um", type=float, help="voxel size of --surface, when it is a volume of your own")
     parser.add_argument("--volume", help="name of the scan, only written into the results")
     parser.add_argument("--fields", nargs=3, metavar=("NX", "NY", "GRAD_MAG"), help="sheet normals for --surface; without them only the votes decide")
     parser.add_argument("--tracings", type=float, default=5, help="tracings wanted on every place (5)")
@@ -65,8 +66,8 @@ def main(argv=None):
     p.add_argument("patches", nargs="+", help="files of the atlas or folders with tifxyz patches")
     p.add_argument("--fibres", help="folder of vc3d_fiber json files of the same scan, in full voxels")
     p.add_argument("--sheets", help="folder with tifxyz folders of hand-made sheets of the same scan, in full voxels")
-    p.add_argument("--level", type=int, default=2, help="for folders: level at which to judge, the one with voxels of about 9 um (2); files of the atlas know theirs")
-    p.add_argument("--um", type=float, default=9.6, help="for folders: voxel size at that level (9.6)")
+    p.add_argument("--level", type=int, help="for folders: level at which to judge, the one with voxels of about 9 um; without it what scrolls.json says about the scan that the patches name, else 2")
+    p.add_argument("--um", type=float, help="for folders: voxel size at that level, found the same way, else 9.6")
     p.add_argument("--jobs", type=int, default=usable_cores())
 
     p = commands.add_parser("tracks", help="surface tracks of a window of a scroll, for a winding count or a spiral fit")
@@ -93,6 +94,10 @@ def main(argv=None):
     commands.add_parser("scrolls", help="scrolls with public surface predictions")
     args = parser.parse_args(argv)
     os.environ.setdefault("OMP_NUM_THREADS", "1")
+    if "z" in args and not 0 <= args.z[0] < args.z[1]:
+        parser.error("--z LOW HIGH: LOW has to be smaller than HIGH")
+    if min(getattr(args, "rows", 1), getattr(args, "jobs", 1)) < 1:
+        parser.error("--rows and --jobs start at 1")
 
     if args.command == "scrolls":
         for name, d in scrolls.known().items():
@@ -133,7 +138,9 @@ def main(argv=None):
 
 
 def export(files, out, least=0.0):
-    target = zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) if out.endswith(".zip") else out
+    if len({os.path.basename(file) for file in files}) < len(files):
+        raise SystemExit("two of these files have the same name, so their patches would overwrite each other")
+    target = zipfile.ZipFile(out + ".part", "w", zipfile.ZIP_STORED) if out.endswith(".zip") else out
     count, total, table = 0, 0.0, "name,area_cm2,z_low,z_high,votes_median,agreement,side\n"
     for file in files:
         patches, meta = tifxyz.unpack(file)
@@ -152,6 +159,7 @@ def export(files, out, least=0.0):
     if isinstance(target, zipfile.ZipFile):
         target.writestr("patches.csv", table)
         target.close()
+        os.replace(out + ".part", out)                           # an older zip stays until the new one is whole
     else:
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "patches.csv"), "w") as file:

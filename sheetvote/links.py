@@ -111,6 +111,8 @@ def tell(folder, sense, *, rays=30000, jobs=8):
     """FOLDER/patches with their numbers in FOLDER/linked/patches.csv -> FOLDER/linked/drawn_control_points.json for fit_spiral.py"""
     with open(folder / "linked/patches.csv", newline="") as file:
         numbers = {row["patch"]: int(row["winding"]) for row in csv.DictReader(file) if row["used"] == "1"}
+    if not numbers:
+        raise SystemExit("not one patch agrees with the count of the windings, so nothing can be told")
     with ThreadPoolExecutor(8) as pool:
         nets = list(pool.map(lambda name: tifxyz.read_tifxyz(folder / "patches" / name)[0].astype("f4"), numbers))
     nets = [net[np.isfinite(net[..., 0])] for net in nets]
@@ -139,7 +141,9 @@ def tell(folder, sense, *, rays=30000, jobs=8):
         chosen = random.permutation(stretches[random.choice(len(stretches), p=share / share.sum())])[:MOST]     # near and far, in any order
         told[str(len(told))] = dict(
             name=f"lattice_{len(told):06d}", color=[0.2, 0.6, 1.0], metadata=dict(winding_is_absolute=False),
-            points={str(i): dict(p=points[vertex[s]][::-1].tolist(), wind_a=float(number[s]), creation_time=now) for i, s in enumerate(chosen)})
+            points={str(MOST * len(told) + i): dict(p=points[vertex[s]][::-1].tolist(), wind_a=float(number[s]), creation_time=now) for i, s in enumerate(chosen)})
+    if not told:
+        raise SystemExit("no ray meets two patches; the window is too low or holds too few patches to tell the fit anything")
     (folder / "linked/drawn_control_points.json").write_text(json.dumps(dict(vc_pointcollections_json_version="1", collections=told)))
     print(f"{len(told)} rays through {len(numbers)} pieces; the count contradicts itself "
           f"{len(broken) / max(sum(len(part[0]) for part in parts), 1):.2f} times a ray, {100 * cut / max(seen, 1):.0f} % of the rays were cut there", flush=True)
