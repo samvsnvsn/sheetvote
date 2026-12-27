@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 19:32 UTC.
+Written on 27 December 2026, 19:52 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -227,7 +227,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **WK**: our patches, cut and told by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) in place of a count | 11,318 / 12,533 / 11,355 | 70.6<br><sub>86 / 41 / 85</sub> | 80.8<br><sub>97 / 51 / 94</sub> | 78.0<br><sub>96 / 49 / 88</sub> | 76.5 |
 | **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 2,397 / 2,609 / 2,344 | 67.9<br><sub>81 / 39 / 84</sub> | 79.4<br><sub>97 / 49 / 92</sub> | 78.9<br><sub>97 / 48 / 91</sub> | 75.4 |
 | **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 936 / 1,051 / 1,018 | 62.1<br><sub>74 / 31 / 82</sub> | 78.0<br><sub>95 / 46 / 93</sub> | 76.5<br><sub>95 / 44 / 90</sub> | 72.2 |
-| **VW**: V, cut and told by the same windings in the same way as WK | 9,321 / 14,926 / 12,513 | 66.0<br><sub>71 / 40 / 87</sub> | not run | not run |  |
+| **VW**: V, cut and told by the same windings in the same way as WK | 9,321 / 14,926 / 12,513 | 66.0<br><sub>71 / 40 / 87</sub> | 79.1<br><sub>90 / 52 / 95</sub> | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.9<br><sub>88 / 44 / 89</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.1 |
 | *published by OneSheet: ... with counted windings* | | 66.7<br><sub>76 / 40 / 84</sub> | 77.6<br><sub>87 / 54 / 92</sub> | 79.9<br><sub>100 / 48 / 92</sub> | 74.7 |
@@ -264,9 +264,9 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | WS against S | +10.8 | +8.7 to +13.2 | 3 |
 | WK against WW | +4.3 | +2.8 to +6.0 | 3 |
 | WW against V | +3.9 | +1.4 to +6.5 | 3 |
-| WK against VW | +4.5 | +0.1 to +9.1 | 1 |
-| VW against V | +9.4 | +5.5 to +13.7 | 1 |
-| VW against WW | +4.0 | -1.6 to +9.3 | 1 |
+| WK against VW | +3.1 | +0.5 to +5.7 | 2 |
+| VW against V | +7.5 | +4.7 to +10.4 | 2 |
+| VW against WW | +2.5 | -0.6 to +5.8 | 2 |
 | SOCRX against SS | +5.8 | +1.6 to +12.8 | 1 |
 | CM4 against SS | +2.5 | -3.7 to +10.7 | 1 |
 | SS against V | +2.3 | -4.6 to +7.6 | 1 |

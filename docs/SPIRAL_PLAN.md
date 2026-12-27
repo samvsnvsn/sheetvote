@@ -206,7 +206,7 @@ Added on 27 December 2026, 14:22 UTC. Known by then: everything above, and PHerc
 <!-- ledger -->
 ## What became of each
 
-State of 27 December 2026, 19:32 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
+State of 27 December 2026, 19:51 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -245,7 +245,7 @@ State of 27 December 2026, 19:32 UTC. Three numbers are the shares of hidden poi
 | 11:48 | WW | **WW** 62.1 / 78.0 / 76.5. WK is ahead of it by 4.3 points, the whole interval (2.8 to 6.0) above zero, so our patches add something. By arcs and fibres alone WW is level with the checked patches (0.1 behind, 2.8 behind to 2.7 ahead) |
 | 11:48 | PHerc. 1447, the other six windows with one count | z 2500: not fitted; z 4000: not fitted; z 8500: not fitted; z 10000: not fitted; z 11500: not fitted; z 13000: not fitted |
 | 13:37 | WZ: PHerc. 800 from the published file | 85.8 %, the input for the window alone (WK) 87.8 %. 2.0 points behind (1.2 to 3.0), less than the 3 of the rule, so the files stay as they are |
-| 14:22 | VW | **VW** 66.0 / – / –. At 18:02 UTC, before any score of it, it was put ahead of the scrolls and windows that had not begun. |
+| 14:22 | VW | **VW** 66.0 / 79.1 / –. At 18:02 UTC, before any score of it, it was put ahead of the scrolls and windows that had not begun. |
 <!-- /ledger -->
 
 ## All differences
@@ -347,7 +347,7 @@ State of 27 December 2026, 19:32 UTC. Three numbers are the shares of hidden poi
 | WK against SS | +5.0 | +1.3 to +10.9 | 1 |
 | WK against CMV | +2.9 | +1.2 to +4.7 | 3 |
 | WK against WW | +4.3 | +2.8 to +6.0 | 3 |
-| WK against VW | +4.5 | +0.1 to +9.1 | 1 |
+| WK against VW | +3.1 | +0.5 to +5.7 | 2 |
 | WS against A | +42.4 | +37.4 to +46.2 | 3 |
 | WS against FS | +14.8 | +12.1 to +17.8 | 3 |
 | WS against V | +7.1 | +5.0 to +9.5 | 3 |
@@ -357,18 +357,18 @@ State of 27 December 2026, 19:32 UTC. Three numbers are the shares of hidden poi
 | WS against CMV | +1.9 | +0.1 to +3.7 | 3 |
 | WS against WK | -1.1 | -2.2 to -0.0 | 3 |
 | WS against WW | +3.2 | +1.6 to +5.0 | 3 |
-| WS against VW | +1.9 | -2.5 to +6.4 | 1 |
+| WS against VW | +1.1 | -1.7 to +3.8 | 2 |
 | WW against A | +39.2 | +33.8 to +43.2 | 3 |
 | WW against FS | +11.6 | +8.6 to +14.6 | 3 |
 | WW against V | +3.9 | +1.4 to +6.5 | 3 |
 | WW against SOM | -1.6 | -4.0 to +0.8 | 3 |
 | WW against CM4 | +0.9 | -2.0 to +3.6 | 3 |
 | WW against CMV | -1.4 | -3.8 to +1.0 | 3 |
-| VW against A | +35.1 | +30.0 to +39.9 | 1 |
-| VW against FS | +12.7 | +6.1 to +19.4 | 1 |
-| VW against V | +9.4 | +5.5 to +13.7 | 1 |
-| VW against SOM | -3.3 | -8.2 to +1.4 | 1 |
-| VW against CM4 | +4.0 | -1.3 to +9.3 | 1 |
-| VW against CMV | +3.2 | -2.1 to +8.6 | 1 |
-| VW against WW | +4.0 | -1.6 to +9.3 | 1 |
+| VW against A | +42.9 | +38.3 to +46.9 | 2 |
+| VW against FS | +14.5 | +9.9 to +19.8 | 2 |
+| VW against V | +7.5 | +4.7 to +10.4 | 2 |
+| VW against SOM | -2.6 | -5.3 to +0.2 | 2 |
+| VW against CM4 | +2.4 | -1.2 to +5.9 | 2 |
+| VW against CMV | +1.1 | -2.0 to +4.3 | 2 |
+| VW against WW | +2.5 | -0.6 to +5.8 | 2 |
 <!-- /differences -->
