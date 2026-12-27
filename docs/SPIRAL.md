@@ -298,6 +298,12 @@ Notes:
 - A different seed moves the main score of a window by about one point.
 - PHerc. 332 is no such success. The team already has a good fit there, made from tens of thousands of small patches. With our 2,941 added, 55.4 % of the hidden fibre points lie within a quarter winding, without them 55.2 %.
 
+## Repeat the tests
+
+- **Paris 4.** [PHercParis4_windows.zip](https://github.com/samvsnvsn/sheetvote/releases/download/spiral-v1/PHercParis4_windows.zip) (232 MB) holds the inputs WK and WS of all three windows exactly as they were fitted, with the settings of each fit. The rest of the test is [OneSheet's](https://github.com/praysimanjuntak/windcon/tree/f8f20418da602dd1c4a83c181fef6c6ebc5c5018/experiments/spiral_fit): it fetches the team's part of the input, hides the marks of people and scores a fit by them. Four fits side by side take about 1.6 hours on one RTX 4090.
+- **Prize scrolls, by villa's own measure.** [bench/atlas15k.py](../bench/atlas15k.py) writes the ATLAS-15k patches of a scroll as tifxyz, with `--z` cut to a window. Take a copy of the `dataset` folder, put them in the place of `verified_patches`, leave out `drawn_control_points.json`, and start the same fit once more with `FIT_SPIRAL_RESUME_PATH` set to its last checkpoint. It has no steps left to do, and writes to `satisfied_fitted.json` how much of each patch lies on one winding.
+- **Finished windings of anybody.** [bench/windings_judge.py](../bench/windings_judge.py) asks the same of a folder with one surface a winding: of a fit, of sheetwalk's release, of your own unrolling. It takes 15 seconds a window on 12 cores, and no graphics card.
+
 ## The plan
 
 What would be compared, and what a result must look like to count, was written down before the first fit with our patches. More experiments came in as results did. Each addition carries its time and says which scores were known then, and a table at the end says what became of each. The fitter never reads the marks it is scored on, but we did see the scores of two windows while we worked on the rules; the third (z 13400) had no say in how patches are cut. [The plan, with all inputs and all differences](SPIRAL_PLAN.md)
