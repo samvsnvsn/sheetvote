@@ -151,6 +151,10 @@ Added on 27 December 2026, 03:56 UTC. Known by then: everything above, and two f
 - **The team's winding model votes in the count** (arm CMV, Paris 4, z 8000 to 9000, the window where our patches fail in one place). So far the count of the windings hears nothing but the traced lines of papyrus: lines that cross, lines that touch, and rays outwards from line to line. The team's [winding model, version 3](https://huggingface.co/scrollprize/winding_surface_model_v3), numbers the sheets inside a cube of 192 voxels by itself. 1,000 cubes at random places, which hold a fifth of the traced points of the window, give 1.55 million votes of the kind "these two pieces of line lie two windings apart"; each weighs 2, a crossing weighs 8. By the marks set by people, which neither side has seen, the count is then right for 95.5 % of the pairs instead of 86.1; fibres 74.7 and 75.2 %, arcs 100 and 100 %. A better count need not make a better fit: the strict rule for told windings did not. So the same patches are cut and linked on this count, and CMV is held against CM4, the command as it is. The votes come into the command if CMV is ahead with its whole 95 % interval; if not, the result is reported and they stay out.
 - **PHerc. 1447, z 7000 to 8500.** Here the count drifts away from those of its neighbours by several windings. If there is time, this window gets a count with votes and a second fit, whatever CMV shows, and both fits are reported. ATLAS-15k and ATLAS-30K judge it. KOLLEMA takes its numbers from the same winding model, so with votes it is no longer an independent judge.
 
+Added on 27 December 2026, 05:10 UTC. Known by then: everything above; the command alone (CM4), 73.5 % at z 8000 and so 3.0 points ahead of the checked patches over the three windows (1.2 to 5.0); the fibre strips (FS), 65.5 % there; sheetstack's input (SS), 75.8 % on Paris 4 and 85.2 % on PHerc. 800. No fit with votes of the winding model has a score.
+
+- **The votes of the winding model in the other two windows of Paris 4 too.** 1,100 cubes at random places in z 9900 to 10900 and in z 13400 to 14400, weight 2, the count on our own tracks, all as at z 8000. Both windows are fitted whatever the first one shows. The rule is the one of 03:56, now over all three windows: the votes come into the command if CMV is ahead of CM4 with its whole 95 % interval.
+
 ## All differences
 
 <!-- differences -->
@@ -158,14 +162,14 @@ Added on 27 December 2026, 03:56 UTC. Known by then: everything above, and two f
 |---|---|---|---|
 | A against V | -35.3 | -39.7 to -29.5 | 3 |
 | F against A | -2.6 | -6.9 to +1.7 | 1 |
-| FS against A | +28.4 | +21.7 to +33.9 | 2 |
+| FS against A | +27.6 | +21.5 to +32.2 | 3 |
 | V against A | +35.3 | +29.6 to +39.8 | 3 |
-| V against FS | +7.0 | +2.6 to +12.0 | 2 |
+| V against FS | +7.7 | +4.2 to +11.3 | 3 |
 | S against A | +31.6 | +26.7 to +35.3 | 3 |
-| S against FS | +4.8 | -0.1 to +10.0 | 2 |
+| S against FS | +4.0 | +0.0 to +7.9 | 3 |
 | S against V | -3.7 | -6.3 to -1.2 | 3 |
 | SO against A | +34.6 | +30.1 to +38.3 | 3 |
-| SO against FS | +6.9 | +2.1 to +12.2 | 2 |
+| SO against FS | +7.0 | +3.5 to +10.9 | 3 |
 | SO against V | -0.7 | -3.5 to +2.4 | 3 |
 | SO against S | +3.0 | +0.6 to +6.0 | 3 |
 | SOL against V | +1.2 | -2.9 to +4.4 | 3 |
@@ -185,22 +189,25 @@ Added on 27 December 2026, 03:56 UTC. Known by then: everything above, and two f
 | SOCRK against SOK | +1.7 | +0.2 to +3.3 | 1 |
 | SOCRX against A | +39.7 | +35.7 to +44.1 | 3 |
 | SOCRX against F | +40.3 | +35.3 to +44.9 | 1 |
-| SOCRX against FS | +17.0 | +13.5 to +21.1 | 2 |
+| SOCRX against FS | +12.1 | +8.3 to +16.9 | 3 |
 | SOCRX against V | +4.4 | +0.7 to +8.8 | 3 |
 | SOCRX against S | +8.1 | +4.7 to +12.6 | 3 |
 | SOCRX against SO | +5.1 | +1.9 to +8.9 | 3 |
 | SOCRX against SOCRK | +0.6 | -0.3 to +1.6 | 3 |
+| SOCRX against SS | +5.8 | +1.6 to +12.8 | 1 |
 | SOM against A | +40.8 | +36.2 to +44.3 | 3 |
-| SOM against FS | +17.0 | +13.6 to +21.1 | 2 |
+| SOM against FS | +13.2 | +9.3 to +16.9 | 3 |
 | SOM against V | +5.5 | +2.6 to +8.4 | 3 |
 | SOM against SOCRK | +1.6 | -3.0 to +4.5 | 3 |
 | SOM against SOCRX | +1.1 | -3.4 to +3.8 | 3 |
 | SOM against SOX | +0.4 | -0.5 to +1.6 | 3 |
+| SOM against SS | +5.0 | +1.4 to +11.3 | 1 |
 | SOX against A | +40.3 | +35.3 to +44.1 | 3 |
-| SOX against FS | +16.0 | +12.5 to +20.3 | 2 |
+| SOX against FS | +12.8 | +8.7 to +16.4 | 3 |
 | SOX against V | +5.1 | +1.9 to +7.8 | 3 |
 | SOX against SO | +5.8 | +2.0 to +8.4 | 3 |
 | SOX against SOCRX | +0.6 | -4.3 to +3.8 | 3 |
+| SOX against SS | +5.1 | +1.0 to +12.1 | 1 |
 | SK against SL | +4.2 | +1.1 to +7.5 | 1 |
 | SOK against SOL | +3.5 | +1.4 to +5.7 | 1 |
 | SOCRW against A | +26.6 | +18.7 to +37.9 | 1 |
@@ -209,11 +216,14 @@ Added on 27 December 2026, 03:56 UTC. Known by then: everything above, and two f
 | SOCRV against V | -6.5 | -13.4 to +2.0 | 1 |
 | SOCRV against SOCRX | +0.3 | -10.7 to +5.5 | 1 |
 | SOCRV against SOCRW | +2.0 | -8.8 to +7.5 | 1 |
-| CM4 against A | +40.5 | +34.6 to +45.6 | 2 |
-| CM4 against FS | +12.1 | +7.2 to +17.6 | 2 |
-| CM4 against V | +5.1 | +2.6 to +7.7 | 2 |
-| CM4 against S | +7.2 | +3.6 to +10.9 | 2 |
-| CM4 against SOCRX | -4.9 | -7.8 to -2.2 | 2 |
+| CM4 against A | +38.3 | +32.9 to +42.6 | 3 |
+| CM4 against FS | +10.7 | +7.0 to +14.6 | 3 |
+| CM4 against V | +3.0 | +1.2 to +5.0 | 3 |
+| CM4 against S | +6.7 | +4.1 to +9.4 | 3 |
+| CM4 against SOCRX | -1.4 | -5.2 to +1.7 | 3 |
+| CM4 against SOM | -2.5 | -4.9 to +0.3 | 3 |
+| CM4 against SOX | -2.0 | -4.4 to +1.1 | 3 |
+| CM4 against SS | +2.5 | -3.7 to +10.7 | 1 |
 | CM5 against V | +5.9 | +1.5 to +10.8 | 1 |
 | CM5 against SOCRX | -6.1 | -9.9 to -2.5 | 1 |
 | CM5 against CM4 | +0.4 | -2.3 to +3.7 | 1 |
@@ -224,4 +234,7 @@ Added on 27 December 2026, 03:56 UTC. Known by then: everything above, and two f
 | UL against SOCL | +2.5 | +0.0 to +5.3 | 1 |
 | UL against SOCRK | +1.8 | -0.5 to +4.2 | 1 |
 | UL against SOCRX | +2.0 | -0.1 to +4.2 | 1 |
+| SS against A | +47.4 | +35.5 to +55.8 | 1 |
+| SS against FS | +13.0 | +8.1 to +18.4 | 1 |
+| SS against V | +2.3 | -4.6 to +7.6 | 1 |
 <!-- /differences -->

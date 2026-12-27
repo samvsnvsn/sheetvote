@@ -14,7 +14,7 @@ In short:
 
 - **171,042 confirmed patches, 34,758 cm², in all 13 scrolls** of the 2027 ink detection prize, [ready to load](#the-data). No seeds, no hand work.
 - **3 wrong pairs in 100 instead of 23** with GrowPatch from the same starts, on four times the area, judged by sheets that people traced by hand ([how much better](#how-much-better)).
-- **Windows of two prize scrolls unrolled without any hand work**, from public data. In both, 85 % or more of the area of hidden check patches lies on one winding, without patches 32 % or less; and in one of them the known text can be read ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
+- **Windows of two prize scrolls unrolled without any hand work**, from public data. In both, 85 % or more of the area of hidden check patches lies on one winding, without patches 35 % or less; and in one of them the known text can be read ([next section](#a-window-of-a-prize-scroll-unrolled-without-hand-work)).
 - On Paris 4 a spiral fit does better with these patches than with those that people checked: in two windows of three, and over all three 73 to 74 against 68 % ([more](#on-paris-4-next-to-patches-that-people-checked)).
 
 ## A window of a prize scroll, unrolled without hand work
@@ -46,13 +46,15 @@ sheetvote spiral PHerc1447 --z 13000 14500 --out spiral/PHerc1447
 
 *The winding through the largest of these patches, laid flat, 5.2 x 1.2 cm of plain CT. Without patches it runs through many sheets; with ours the fibres run on.*
 
-The same on PHerc. 800, z 11000 to 12500, where a second tool can be put beside it:
+The same on PHerc. 800, z 11000 to 12500, where two other tools can be put beside it:
 
-| PHerc. 800, z 11000 to 12500 | no patches | OneSheet's patches | **with sheetvote** |
-|---|---|---|---|
-| area of ATLAS-15k patches, which no fit has read, that lies on one winding | 32 % | 75 % | **85 %** |
+| PHerc. 800, z 11000 to 12500 | no patches | OneSheet's patches | sheetstack's input | **with sheetvote** |
+|---|---|---|---|---|
+| area of ATLAS-15k patches, which no fit has read, that lies on one winding | 32 % | 75 % | **85 %** | **85 %** |
+| area of ATLAS-30K patches, by the same rule | 22 % | 68 % | 68 % | **79 %** |
+| pairs of points numbered right, sheets that touch ([KOLLEMA](https://github.com/AndreasHad04/kollema)) | 73 % | **93 %** | 86 % | 92 % |
 
-*OneSheet v0.20 grew 20,000 patches here from the team's surface tracks and counted their windings itself. With 4,000 it is 68 %. For ours the windings were counted on the same tracks. Two more judges say the same as ATLAS-15k: [docs/SPIRAL.md](docs/SPIRAL.md#the-same-fits-by-two-more-judges).*
+*OneSheet v0.20 grew 20,000 patches here from the team's surface tracks and counted their windings itself; for ours the windings were counted on the same tracks. [sheetstack](https://github.com/brilliantnodes/sheetstack) 1.1 publishes its input ready made. Same fitter, same settings; everything else about these fits: [docs/SPIRAL.md](docs/SPIRAL.md).*
 
 ## On Paris 4, next to patches that people checked
 
@@ -65,10 +67,12 @@ Here people have marked how the sheets run, so every fit can be scored on points
 | hidden points on the right winding, % | z 9900 | z 13400 | z 8000 | mean |
 |---|---|---|---|---|
 | the team's winding inference alone, no patches | 31 | 28 | 40 | 33 |
-| ... and the team's automatic fibre traces | 53 | 63 | | |
+| ... and the team's automatic fibre traces | 53 | 63 | 65 | 61 |
 | patches checked by people | 57 | 74 | 75 | 68 |
 | OneSheet v0.21, as published | 66 | 80 | 78 | 74 |
-| **sheetvote** | 67 | 81 | 72 | **73** |
+| sheetstack's published input | | 76 | | |
+| **what `sheetvote spiral` makes alone** | 62 | 78 | 74 | **71** |
+| **our patches, windings counted on the team's tracks** | 67 | 81 | 72 | **73** |
 | **... cut where the count of the windings changes** | 69 | **82** | 68 | **73** |
 | **... and mended where neighbouring sheets are cut at the same place** | **69** | 81 | 71 | **74** |
 
@@ -76,7 +80,7 @@ Over the three windows that is 5.1 points more than with the checked patches (95
 
 The patches themselves can be judged there as well, by 645 fibres that the team followed by hand. Of the pairs of places 2 to 4 mm apart on one patch, 1.5 % lie on different sheets in ours and 1.8 % in the patches that people checked; at 4 to 8 mm it is 2.1 against 3.1 % ([table](docs/SPIRAL.md#the-patches-themselves-by-645-fibres)).
 
-The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged, and its page now [lists our run beside its own](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#somebody-else-repeated-the-test). OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here. For scrolls without any, `sheetvote spiral` draws its own; what the command makes by itself is 5.1 points ahead of the checked patches in the first two windows (2.6 to 7.7), the third is still to come. Fits of prize scrolls are running. Every number so far: [docs/SPIRAL.md](docs/SPIRAL.md). The plan, written before the first fit: [docs/SPIRAL_PLAN.md](docs/SPIRAL_PLAN.md).
+The test is [OneSheet's](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits), with villa's fitter unchanged, and its page now [lists our run beside its own](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#somebody-else-repeated-the-test). OneSheet was also the first to show that patches nobody has checked can beat checked ones, with patches grown from the team's surface tracks. Ours come from the surface prediction alone. The windings were counted on the team's tracks here. `sheetvote spiral` draws its own, for scrolls without any; what the command makes by itself is 3.0 points ahead of the checked patches (1.2 to 5.0). Fits of prize scrolls are running. Every number so far: [docs/SPIRAL.md](docs/SPIRAL.md). The plan, written before the first fit: [docs/SPIRAL_PLAN.md](docs/SPIRAL_PLAN.md).
 
 ## What a slip does to the text
 
@@ -100,7 +104,7 @@ Same random starts, same surface prediction, everything counted. *Wrong pairs*: 
 
 The judge is always the work of somebody else: hand-made sheets for the starts on PHerc. 139, 303 hand-traced fibres for PHerc. 332 (spots 2 to 4 mm apart), the unrolled scroll for the published sheets.
 
-[OneSheet](https://github.com/praysimanjuntak/onesheet) is the other tool that cuts traces where they change the sheet. On its own published test (the 37 sheets) and on Paris 4, the scroll it was tuned on, sheetvote keeps 28 % and 47 % more area at the same rate of mistakes ([chart](docs/BENCHMARK.md#the-37-published-sheets-of-pherc-139-next-to-onesheet)).
+[OneSheet](https://github.com/praysimanjuntak/onesheet) cuts traces where they change the sheet, too. On its own published test (the 37 sheets) and on Paris 4, the scroll it was tuned on, sheetvote keeps 28 % and 47 % more area at the same rate of mistakes ([chart](docs/BENCHMARK.md#the-37-published-sheets-of-pherc-139-next-to-onesheet)).
 
 Other scrolls, larger distances, a control, and what the judges themselves get wrong: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
