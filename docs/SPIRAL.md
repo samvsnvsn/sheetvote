@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 20:46 UTC.
+Written on 27 December 2026, 21:37 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -108,13 +108,15 @@ Between sheetstack's input and the patches that people checked no difference can
 | PHerc. 1447, z 11500 | 88 % / 3.7 % |  | 95 % / 3.2 % | 97 % / 0.9 % |  | 97 % / 0.9 % | 99 / 99 / 98 | 99 / 98 / 98 |
 | PHerc. 1447, z 13000 | 86 % / 3.6 % |  | 93 % / 3.7 % | 95 % / 1.6 % |  | 93 % / 1.4 % | 97 / 96 / 97 | 97 / 96 / 96 |
 | PHerc. 800, z 11000 | 88 % / 3.7 % | 89 % / 5.0 % | 91 % / 5.4 % | 80 % / 7.2 % | 81 % / 9.7 % | 85 % / 9.5 % | 95 / 94 / 94 | 93 / 91 / 94 |
+| PHerc. 125, z 8000 |  | 66 % / 15.3 % | 84 % / 10.7 % |  | 82 % / 7.2 % | 85 % / 6.8 % |  |  |
 | PHerc. 358, z 3500 |  | 84 % / 7.8 % | 89 % / 6.4 % |  | 86 % / 8.6 % | 90 % / 7.0 % |  |  |
 | PHerc. 813, z 6000 |  | 49 % / 20.7 % | 71 % / 10.1 % |  | 70 % / 4.9 % | 86 % / 2.6 % |  |  |
 | PHerc. 826, z 6000 |  | 60 % / 17.3 % | 76 % / 16.8 % |  |  |  |  |  |
 | PHerc. 1203, z 6000 |  | 78 % / 12.9 % | 85 % / 10.9 % |  | 95 % / 2.7 % | 97 % / 1.7 % |  |  |
+| PHerc. 1218, z 11000 |  | 63 % / 14.8 % | 77 % / 13.1 % |  | 80 % / 10.7 % | 82 % / 7.7 % |  |  |
 | PHerc. 1545, z 8000 |  | 75 % / 12.3 % | 83 % / 9.5 % |  | 78 % / 6.1 % | 81 % / 6.2 % |  |  |
 | **all windows with a count of our own** | **88 % / 3.4 %** |  | **93 % / 4.4 %** | **88 % / 3.9 %** |  | **90 % / 4.9 %** | | |
-| **all windows with sheetwalk's numbers in our fit** |  | **84 % / 7.2 %** | **88 % / 6.7 %** |  | **84 % / 7.8 %** | **87 % / 7.4 %** | | |
+| **all windows with sheetwalk's numbers in our fit** |  | **81 % / 8.0 %** | **87 % / 7.3 %** |  | **83 % / 7.9 %** | **86 % / 7.4 %** | | |
 
 *Cells: share of the area that lies within 6 voxels of one winding / share of what is met at all that lies on another winding than the rest of its patch ([bench/windings_judge.py](../bench/windings_judge.py)). KOLLEMA: right pairs on one sheet inside a crop / over two crops / on sheets that touch, in %. All measured on the finished surfaces.*
 
@@ -337,10 +339,12 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** |  | 10,486 |
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** | **87.8 %** | 18,066 |
+| PHerc. 125, z 8000 to 9500 | 158 patches, 16 cm² |  |  |  |  | **63.9 %** | 11,028 |
 | PHerc. 358, z 3500 to 5000 | 59 patches, 7 cm² |  |  |  |  | **78.7 %** | 18,961 |
 | PHerc. 813, z 6000 to 7500 | 136 patches, 16 cm² |  |  |  |  | **56.2 %** | 5,061 |
 | PHerc. 826, z 6000 to 7500 | 92 patches, 11 cm² |  |  |  |  | **62.3 %** | 9,708 |
 | PHerc. 1203, z 6000 to 7500 | 150 patches, 16 cm² |  |  |  |  | **76.6 %** | 10,485 |
+| PHerc. 1218, z 11000 to 12500 | 136 patches, 12 cm² |  |  |  |  | **66.3 %** | 12,040 |
 | PHerc. 1545, z 8000 to 9500 | 124 patches, 14 cm² |  |  |  |  | **74.3 %** | 7,897 |
 
 Ours is ahead of OneSheet's in PHerc. 800 by 10.0 points (95 % interval 7.4 to 13.2). With sheetwalk's numbers it is ahead of our own count there by 1.9 (0.3 to 3.4) and of sheetstack's input by 2.6 (0.1 to 5.4). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
@@ -370,9 +374,11 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 | PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  |  | **96** |  |
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
 | PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** | 92 / 90 / 96 | 27 | 70 | 68 | **80** | 81 |
+| PHerc. 125, z 8000 |  |  |  |  | 92 / 88 / 94 |  |  |  |  | 80 |
 | PHerc. 358, z 3500 |  |  |  |  | 89 / 83 / 93 |  |  |  |  | 84 |
 | PHerc. 813, z 6000 |  |  |  |  | 92 / 90 / 91 |  |  |  |  | 76 |
 | PHerc. 1203, z 6000 |  |  |  |  |  |  |  |  |  | 93 |
+| PHerc. 1218, z 11000 |  |  |  |  | 94 / 91 / 92 |  |  |  |  | 78 |
 | PHerc. 1545, z 8000 |  |  |  |  | 92 / 89 / 87 |  |  |  |  | 78 |
 
 ### The density map, as it is and put right

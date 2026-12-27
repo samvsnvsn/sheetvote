@@ -2,7 +2,7 @@
 
 **Trace a scroll many times, keep what the tracings agree on, and give that to the spiral fit.**
 
-On PHerc. Paris 4 the team's spiral fit puts **76.5 %** of the points that people marked on the right winding when it is fed with our patches, cut and numbered with the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk). With the patches that people checked it is **68.3 %**. (A winding is one turn of the papyrus. The fit never reads these points; the number is the mean over three kinds of them and three windows.) Nobody checks a patch on the way, and one command makes the same input for any of the 13 prize scrolls.
+On PHerc. Paris 4 the team's spiral fit puts **76.5 %** of the points that people marked on the right winding when it is fed with our patches, cut and numbered with the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk). With the patches that people checked it is **68.3 %**. (A winding is one turn of the papyrus. The fit never reads these points; the number is the mean over three kinds of them and three windows.) Nobody checks a patch on the way, and one command makes the same input for any of the 13 prize scrolls. What comes out can be [looked at in the browser](https://samvsnvsn.github.io/sheetvote/): whole windings laid flat, down to single fibres.
 
 ![One slice of PHerc. 1447 with every numbered piece](docs/turns1447.jpg)
 
@@ -27,7 +27,7 @@ The team wants winding constraints that are "precise and fast enough to use wide
 | **accurate, or able to say how sure it is** | Along a patch that somebody else traced all our numbers should be the same. 98.2 % are, on 606 cm² of ATLAS-15k, and 98.6 % on 551 cm² of ATLAS-30K ([every scroll, and what this cannot see](docs/DATASET.md#whole-scrolls-ready-for-the-spiral-fit)). Each piece states which share of it lies on its winding, and the fit is told only the numbers of the sure ones: 95 % or more of the piece, which is 88 % of the area. |
 | **fast enough for whole scrolls** | All 13 prize scrolls are done, in 7 to 17 minutes each on 12 cores. That counts from traced patches and sheetwalk's finished windings; tracing the patches of a scroll takes under two hours on 27 cores. |
 | **easy to verify** | Patches are tifxyz folders and numbers are point collections, both in VC3D's own formats. The judges are [public](docs/SPIRAL.md#repeat-the-tests). |
-| **general enough for a global fit** | One count from end to end of a scroll, with manifests for `fit_spiral.py` of today and of before November 2026. Fitted so far: 17 windows of 8 scrolls. |
+| **general enough for a global fit** | One count from end to end of a scroll, with manifests for `fit_spiral.py` of today and of before November 2026. Fitted so far: 19 windows of 10 scrolls. |
 
 ![The middle slice of all 13 prize scrolls with the counted windings](docs/prize_scrolls.jpg)
 
@@ -70,21 +70,23 @@ Then the fit runs with villa's own `fit_spiral.py`; the command prints the lines
 |---|---|---|---|---|
 | PHerc. 1447, 2,500 to 14,500 | 133 cm² in seven windows | 21 and 25 %, two windows | **90 %** | |
 | PHerc. 800, 11,000 to 12,500 | 79 cm² | 35 % | **86 %** | **88 %** |
+| PHerc. 125, 8,000 to 9,500 | 16 cm² |  |  | **64 %** |
 | PHerc. 358, 3,500 to 5,000 | 7 cm² |  |  | **79 %** |
 | PHerc. 813, 6,000 to 7,500 | 16 cm² |  |  | **56 %** |
 | PHerc. 826, 6,000 to 7,500 | 11 cm² |  |  | **62 %** |
 | PHerc. 1203, 6,000 to 7,500 | 16 cm² |  |  | **77 %** |
+| PHerc. 1218, 11,000 to 12,500 | 12 cm² |  |  | **66 %** |
 | PHerc. 1545, 8,000 to 9,500 | 14 cm² |  |  | **74 %** |
 
-*Every window we fitted is in this table, whatever it showed; [two more judges](docs/SPIRAL.md#the-same-fits-by-two-more-judges) on that page. PHerc. 813 and 826 are broken and folded at this height. In the five scrolls with one window (PHerc. 358, 813, 826, 1203, 1545) the finished windings of sheetwalk hold more: by [one measure for both](docs/SPIRAL.md#next-to-sheetwalk-and-with-it) 89, 71, 76, 85 and 83 % of the area lies on one of them, 84, 49, 60, 78 and 75 % on one of our fits.*
+*Every window we fitted is in this table, whatever it showed; [two more judges](docs/SPIRAL.md#the-same-fits-by-two-more-judges) on that page. PHerc. 813 and 826 are broken and folded at this height. In the seven scrolls with one window (PHerc. 125, 358, 813, 826, 1203, 1218, 1545) the finished windings of sheetwalk hold more: by [one measure for both](docs/SPIRAL.md#next-to-sheetwalk-and-with-it) 84, 89, 71, 76, 85, 77 and 83 % of the area lies on one of them, 66, 84, 49, 60, 78, 63 and 75 % on one of our fits.*
 
 ![The middle slice of one window in each fitted prize scroll, with every tenth winding of the fit](docs/prize_slices.jpg)
 
 *The middle slice of one window in each scroll, with every tenth winding of the fit. The percentages are those of the table. Where a scroll is whole, the windings run along its sheets. PHerc. 813 and 826 are broken and folded here, and the windings of a fit, which are smooth, cut across the folds.*
 
-![One winding of each of these fits, laid flat](docs/prize_gallery.jpg)
+[![Neighbouring windings of each of these fits, laid flat](docs/prize_rows.jpg)](https://samvsnvsn.github.io/sheetvote/)
 
-*One winding of each fit laid flat, 5.4 cm of it, plain CT. A rule chose it, not we: the winding through the middle of the largest ATLAS-15k patch of the window. Orange: where such patches lie on it, within 3 voxels. Where many thin lines run side by side, the surface cuts through a stack of sheets.*
+*Neighbouring windings of each fit laid flat, plain CT. An orange mark shows where a winding begins; the numbers count from the middle of the scroll outwards. A crack, a fold or a hole that runs through the scroll comes back on every winding, one turn further on. We did not choose the places: the middle of each row is the middle of the largest ATLAS-15k patch of the window. Where many thin lines run side by side, the surface cuts through a stack of sheets. [All windings of each fit, to zoom into](https://samvsnvsn.github.io/sheetvote/).*
 
 In PHerc. 800 the same fitter also got two inputs of others: with 17,493 patches that OneSheet grew and checked it reaches 75.9 %, with the input that sheetstack publishes 85.2 %. Ours is at 87.8 %, 2.6 points ahead of the better one (95 % interval +0.1 to +5.4).
 
@@ -100,7 +102,7 @@ In PHerc. 800 the same fitter also got two inputs of others: with 17,493 patches
 
 Eight windows of PHerc. 1447 are fitted, slices 2,500 to 14,500, each with an input that one command made. The team publishes neither surface tracks nor checked patches for this scroll. In the seven windows where ATLAS-15k has patches, 133 cm² of them, 90 % of that area lies on one winding. Without our patches it was 21 and 25 % in the two windows where we tried.
 
-**[Look at a strip in the browser](https://samvsnvsn.github.io/sheetvote/)**: all windings of two of these windows, 8.2 m of papyrus, down to single fibres, and where each point lies in the scan.
+**[Look at a strip in the browser](https://samvsnvsn.github.io/sheetvote/)**: all windings of two of these windows, 8.2 m of papyrus, down to single fibres, and where each point lies in the scan. One window of each of the eight other fitted scrolls is there too.
 
 ![Nineteen windings of PHerc. 1447 laid flat](docs/pherc1447_strip.jpg)
 
