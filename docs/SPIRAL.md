@@ -12,7 +12,7 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 ## Results so far
 
-Written on 27 December 2026, 00:42 UTC. The fits go on, and the tables grow with them.
+Written on 27 December 2026, 01:19 UTC. The fits go on, and the tables grow with them.
 
 **On the two prize scrolls fitted so far our patches put 85 % (PHerc. 800) and 88 % (PHerc. 1447) of the hidden ATLAS-15k area on one winding. Without patches it is 32 and 25 %. OneSheet's patches, tried on PHerc. 800, reach 75 %.** For that number OneSheet v0.20 grew 20,000 patches in the 1,500 slices, and its count of the windings kept 17,166 of them. With 4,000 grown it is 68 %. Two more judges, KOLLEMA's numbered sheets and ATLAS-30K, say the same (tables below).
 
@@ -154,6 +154,7 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 
 | window | judged on | no patches (A) | OneSheet's patches (OL) | **ours (SOCRX)** | our patches |
 |---|---|---|---|---|---|
+| PHerc. 1447, z 5500 to 7000 | 357 patches, 39 cm² |  |  | **90.1 %** | 11,888 |
 | PHerc. 1447, z 7000 to 8500 | 181 patches, 17 cm² |  |  | **82.8 %** | 12,864 |
 | PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  | **89.1 %** | 10,486 |
 | PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  | **88.5 %** | 8,186 |
@@ -161,7 +162,7 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 
 Ours is ahead of OneSheet's in PHerc. 800 by 10.6 points (95 % interval 8.0 to 13.8). For the interval the hidden patches are drawn again in blocks of 1,500 voxels (13 to 14 mm), because neighbours succeed and fail together.
 
-Counted with the older middle lines, which lie beside the middle in places ([why they were replaced](SPIRAL_PLAN.md)): PHerc. 1447, z 7000, 11500, 13000; PHerc. 800, z 11000.
+Counted with the older middle lines, which lie beside the middle in places ([why they were replaced](SPIRAL_PLAN.md)): PHerc. 1447, z 7000, 11500, 13000; PHerc. 800, z 11000. In the other windows of the table the old and the new line run close together, or the new one was used.
 
 Other inputs in these windows:
 
@@ -179,6 +180,7 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 
 | window | KOLLEMA: no patches | OneSheet's | **ours** | ATLAS-30K: no patches | OneSheet's | **ours** |
 |---|---|---|---|---|---|---|
+| PHerc. 1447, z 5500 |  |  | **98 / 96 / 96** |  |  | **95** |
 | PHerc. 1447, z 7000 |  |  | **97 / 96 / 92** |  |  | **88** |
 | PHerc. 1447, z 11500 |  |  | **98 / 98 / 97** |  |  | **96** |
 | PHerc. 1447, z 13000 | 67 / 45 / 91 |  | **96 / 94 / 97** | 42 |  | **94** |
