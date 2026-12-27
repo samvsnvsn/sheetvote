@@ -30,11 +30,16 @@ dataset/verified_patches            {pieces:,} pieces of papyrus surface as tifx
 dataset/drawn_control_points.json   how many windings lie between them: {rays:,} rays outwards from the middle line, never across a place where the count contradicts itself
 dataset/umbilicus.json              the middle line, from {middle}
 dataset/*.json, overrides*.json     manifests and settings for fit_spiral.py: spiral-inputs.json and overrides.json for villa since 9 November 2026,
-                                    spiral-scroll.json and overrides_5a4388f.json for villa before that day. Set z_begin and z_end to the slices you fit.
+                                    spiral-scroll.json and overrides_5a4388f.json for villa before that day. See below.
 windings.csv                        every piece: its turn counted from the middle of the scroll, how many of its vertices agree with that (agree), whether the rays
                                     tell the fit about it (used; {used:,} pieces), its area and its slices
 
-What is missing are the team's sheet normals, dataset/lasagna_inputs. For a window of a scroll one command makes this input together with them:
+To fit slices LOW to HIGH, fetch the team's sheet normals for them, the one thing that is missing here, and write LOW and HIGH as z_begin and z_end into the overrides file.
+HERE is this folder. For other slices take a fresh copy of it.
+  sheetvote normals {scroll} --z LOW HIGH --out HERE/dataset/lasagna_inputs
+{recipe}
+
+For a window of a scroll one command makes all of this, and puts 30,000 rays into the window alone:
   sheetvote spiral {scroll} --z LOW HIGH --patches --windings --out FOLDER
 How good such an input is, and where it was tested: https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md
 Nobody has fitted this whole file yet.
@@ -124,14 +129,14 @@ def main():
     tell(out, sense, rays=a.rays * slabs, jobs=a.jobs)
     bottom, top = min(f[5] for f in facts) // factor, max(f[6] for f in facts) // factor + 1
     bounds = max(3200, int(np.ceil(spiral.reach(scroll, axis, bottom, top) / 100)) * 100 + 100)
-    spiral.recipe(scroll, bottom, top, out, sense, bounds, "HERE")
+    recipe = spiral.recipe(scroll, bottom, top, out, sense, bounds, "HERE")
     told = len(json.loads((out / "linked/drawn_control_points.json").read_text())["collections"])
     (out / "linked/drawn_control_points.json").rename(data / "drawn_control_points.json")
     (out / "patches").rename(data / "verified_patches")
     axis.rename(data / "umbilicus.json")
     shutil.rmtree(out / "linked")
     (out / "README.txt").write_text(README.format(
-        name=scroll.name.replace("PHerc0", "PHerc. ").replace("PHerc1", "PHerc. 1"), scroll=scroll.name, low=bottom, high=top, pieces=len(facts), used=sum(f[3] for f in facts), rays=told, volume=scroll.volume,
+        name=scroll.name.replace("PHerc0", "PHerc. ").replace("PHerc1", "PHerc. 1"), scroll=scroll.name, low=bottom, high=top, pieces=len(facts), used=sum(f[3] for f in facts), rays=told, volume=scroll.volume, recipe=recipe,
         middle=scroll.middle if scroll.middle.startswith("http") else "the open data of the Vesuvius Challenge, " + scroll.middle, link=spiral.LINK, **{kind: url.format(scroll.name) for kind, url in RELEASES.items()}))
     shutil.make_archive(str(out), "zip", out)
     print(f"{sum(f[3] for f in facts)} of {len(facts)} pieces lie on one winding.  READY", flush=True)

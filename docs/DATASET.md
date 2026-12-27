@@ -8,6 +8,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 |---|---|
 | `SCROLL_s2.zip` | the default: every patch as a tifxyz folder, and `patches.csv`. Take this one. |
 | `SCROLL_s4.zip` | the strict version: fewer mistakes, less area, smaller patches |
+| `SCROLL_spiral.zip` | the whole scroll as an input for the spiral fit ([below](#whole-scrolls-ready-for-the-spiral-fit)) |
 
 `patches.csv` lists every patch with its area (cm²), its lowest and highest slice, how many other tracings lie on it (median), how far they agree, and how sure its [side](#which-way-a-patch-faces) is. Use it to take only what you need, for example patches of 1 cm² and more.
 
@@ -30,6 +31,37 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 <!-- data:end -->
 
 *Confirmed* is the share of everything traced in the scroll that passed the vote. It is high where a scroll is easy to follow and falls where sheets are pressed together. *Wrong pairs* is explained [below](#how-good-are-they).
+
+## Whole scrolls, ready for the spiral fit
+
+`SCROLL_spiral.zip` in the release [`spiral-v1`](https://github.com/samvsnvsn/sheetvote/releases/tag/spiral-v1) is what `sheetvote spiral --patches --windings` makes for a window, but for a scroll from end to end:
+
+- the patches of `SCROLL_s2.zip`, cut where the number of their winding changes,
+- the number of the winding of every piece, read off the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk),
+- rays that tell the fit how many windings lie between the pieces,
+- the middle line, and manifests and settings for villa of today and of before November 2026.
+
+<!-- spiral:begin -->
+| scroll | slices | pieces | area | told to the fit | of the area | turns | rays | right numbers (area judged) |
+|---|---|---|---|---|---|---|---|---|
+| PHerc. 358 | 1,146 to 14,070 | 16,911 | 2,216 cm² | 9,570 | 77 % | 126 | 100,000 | 97.2 % (7 cm²) |
+| PHerc. 800 | 1,269 to 23,477 | 34,825 | 5,413 cm² | 26,311 | 92 % | 132 | 160,000 | 99.1 % (168 cm²) |
+| PHerc. 1447 | 1,424 to 23,350 | 24,648 | 5,164 cm² | 18,904 | 94 % | 104 | 150,000 | 98.6 % (142 cm²) |
+<!-- spiral:end -->
+
+More scrolls follow today, as they are finished and judged.
+
+*Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll.
+
+![One slice of PHerc. 1447 with every numbered piece](turns1447.jpg)
+
+*Slice 5,000 of PHerc. 1447 with the 877 pieces of its file that cross it. Every second turn has the other colour: along a sheet the colour stays, from sheet to sheet it changes. (To the right of the middle, where a turn begins, the two swap.) Grey: pieces without a number. Below, the white frame three times as large. Nobody has set a point or checked a patch here. Bars: 1 cm and 2 mm.*
+
+The numbers go through the whole height of the scroll, so fits of slices on top of each other get the same ones. (With a count for every window they [drift apart](SPIRAL.md#where-two-windows-meet).) Slab by slab the program numbers the slices around a border twice, and it stops if the two do not agree.
+
+In three windows of Paris 4 an input made this way put 75.4 % of people's hidden marks on the right winding, the patches that people checked 68.3 % ([the test](SPIRAL.md)). Nobody has fitted one of these files over its whole height yet. The team's sheet normals are not in them. `README.txt` says how to fetch them for the slices you fit, and how to start villa's fitter.
+
+To make one yourself takes 8 to 25 minutes on 12 cores, without a graphics card: `python bench/whole_input.py PHerc0358 --out PHerc0358_spiral`.
 
 ## One patch
 
