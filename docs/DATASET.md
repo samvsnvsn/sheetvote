@@ -46,7 +46,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 |---|---|---|---|---|---|---|---|---|
 | PHerc. 125 | 1,557 to 20,798 | 24,666 | 3,683 cm² | 17,913 | 89 % | 90 | 130,000 | 97.5 % (71 cm²) |
 | PHerc. 358 | 1,146 to 14,070 | 16,911 | 2,216 cm² | 9,570 | 77 % | 126 | 100,000 | 97.2 % (7 cm²) |
-| PHerc. 800 | 1,269 to 23,477 | 34,825 | 5,413 cm² | 26,311 | 92 % | 132 | 160,000 | 99.1 % (168 cm²) |
+| PHerc. 800 | 1,269 to 23,477 | 34,822 | 5,413 cm² | 26,299 | 92 % | 133 | 160,000 | 99.1 % (168 cm²) |
 | PHerc. 826 | 1,217 to 16,753 | 16,191 | 2,566 cm² | 11,951 | 90 % | 65 | 120,000 | 96.4 % (51 cm²) |
 | PHerc. 1203 | 1,533 to 18,932 | 17,101 | 2,437 cm² | 11,869 | 86 % | 90 | 120,000 | 98.0 % (58 cm²) |
 | PHerc. 1447 | 1,424 to 23,350 | 24,648 | 5,164 cm² | 18,904 | 94 % | 104 | 150,000 | 98.6 % (142 cm²) |
@@ -54,7 +54,7 @@ Confirmed patches of papyrus surface, made by `sheetvote atlas` from the publish
 
 More scrolls follow today, as they are finished and judged.
 
-27 December, 14:51 UTC: all files are being made again with version 1.9.1, one after the other. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813).
+27 December, 14:51 UTC: all files are being made again with version 1.9.1, one after the other. New already: PHerc. 800. Up to 1.9.0 the innermost windings of a scroll could get a number one too small (in PHerc. 800 the first four, half a percent of the points), and so could parts of a winding that lie side by side in sheetwalk's file (PHerc. 813).
 
 *Told to the fit*: at least 95 % of the vertices of the piece agree with one winding, so the rays give it a number. The other pieces are in the file without one. *Turns*: from the innermost to the outermost number, without 0.2 % at both ends. *Right numbers*: the judge is ATLAS-15k. Every vertex of its patches takes the number of our nearest told piece within 6 voxels; right are those with the most frequent number of their patch. That finds a wrong step between neighbours, not a count that is wrong for a whole side of the scroll.
 
