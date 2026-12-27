@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrolls laid flat with sheetvote</title>
+<meta name="description" content="Papyrus of closed Herculaneum scrolls, unrolled by the Vesuvius Challenge team's spiral fit from patches that no person has checked. Zoom in to the fibres.">
+<style>
+:root { --ink: #191919; --soft: #595959; --mark: #f47230; --rule: #d4d4d4 }
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0 }
+body { display: flex; flex-direction: column; font: 15px/1.45 "Segoe UI", "Helvetica Neue", system-ui, sans-serif; color: var(--ink); background: #fff }
+header { padding: 12px 16px 10px }
+h1 { margin: 0 0 2px; font-size: 20px; line-height: 1.25; font-weight: 600 }
+p { margin: 0; max-width: 46em; color: var(--soft) }
+a { color: var(--ink) }
+nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0 }
+nav a { padding: 3px 0; text-decoration: none; border-bottom: 2px solid transparent }
+nav a:hover { border-color: var(--rule) }
+nav a[aria-current] { border-color: var(--mark); font-weight: 600 }
+canvas { display: block; width: 100%; touch-action: none }
+#whole { height: 48px; cursor: pointer; border-top: 1px solid var(--rule) }
+#stage { position: relative; flex: 1; min-height: 220px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule) }
+#view { position: absolute; inset: 0; height: 100%; cursor: grab }
+#view:active { cursor: grabbing }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: -2px }
+#zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px }
+button { min-width: 40px; height: 40px; padding: 0 10px; font: inherit; font-size: 18px; color: var(--ink); background: #fff; border: 1px solid #8a8a8a; border-radius: 4px; cursor: pointer }
+button:hover { border-color: var(--ink) }
+footer { padding: 8px 16px 10px; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums }
+@media (max-width: 640px) { body { font-size: 14px } h1 { font-size: 18px } header { padding: 10px 12px 8px } footer { padding: 6px 12px 8px; font-size: 13px } }
+</style>
+<header>
+  <h1 id="title">Scrolls laid flat</h1>
+  <p id="note"></p>
+  <nav id="scrolls" aria-label="Scrolls"></nav>
+</header>
+<canvas id="whole" aria-label="The whole strip. Click to go to a place."></canvas>
+<div id="stage">
+  <canvas id="view" tabindex="0" aria-label="The strip, enlarged. Drag to move, scroll or pinch to zoom, or use the arrow keys, plus and minus."></canvas>
+  <div id="zoom"><button id="out" aria-label="Zoom out">&minus;</button><button id="in" aria-label="Zoom in">+</button></div>
+</div>
+<footer>
+  <div id="at" aria-live="off">Drag to move, scroll or pinch to zoom.</div>
+  <div>Made with <a href="https://github.com/samvsnvsn/sheetvote">sheetvote</a> (<a href="https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md">how, and how well</a>). Scans: Vesuvius Challenge open data; scans and these pictures are CC BY-NC 4.0.</div>
+</footer>
+<script type="module">
+const $ = id => document.getElementById(id), view = $('view'), whole = $('whole'), g = view.getContext('2d'), w = whole.getContext('2d');
+const list = await (await fetch('strips.json', {cache: 'no-cache'})).json();
+const query = new URLSearchParams(location.search), one = list.find(s => s.id === query.get('scroll')) ?? list[0];
+const M = await (await fetch(one.id + '/meta.json', {cache: 'no-cache'})).json(), T = M.tile, L = M.levels, cm = M.um / 1e4;
+const number = (n, digits = 0) => n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+document.title = `${one.name} laid flat`;
+$('title').textContent = `${one.name}: ${number(M.width * cm / 100, 1)} m of papyrus, ${number(M.high, 1)} cm high, laid flat`;
+$('note').textContent = one.note;
+for (const s of list) { const a = document.createElement('a'); a.href = '?scroll=' + s.id; a.textContent = s.name; if (s === one) a.setAttribute('aria-current', 'page'); $('scrolls').append(a) }
+if (list.length < 2) $('scrolls').remove();
+
+// place.bin: where every 40th pixel lies in the scan, z y x as int16, -1 = nothing there
+let P; fetch(one.id + '/place.bin').then(r => r.arrayBuffer()).then(b => P = new Int16Array(b));
+function place(x, y) {
+  if (!P) return; const { rows, cols, step } = M.place, c = x / step - .5, r = y / step - .5, c0 = Math.floor(c), r0 = Math.floor(r), sum = [0, 0, 0]; let weight = 0;
+  for (const [i, u] of [[r0, 1 - r + r0], [r0 + 1, r - r0]]) for (const [j, v] of [[c0, 1 - c + c0], [c0 + 1, c - c0]]) { const k = 3 * (i * cols + j); if (i >= 0 && i < rows && j >= 0 && j < cols && P[k] >= 0) { weight += u * v; for (let a = 0; a < 3; a++) sum[a] += u * v * P[k + a] } }
+  if (weight > .2) return sum.map(s => Math.round(s / weight));
+}
+
+// at = the strip's pixel in the upper left corner, zoom = screen pixels for one pixel of the strip
+let at = { x: 0, y: 0 }, zoom = 1, due = 0; const tiles = new Map();
+function tile(l, c, r, ask) {
+  const k = `${one.id}/${l}/${c}_${r}.avif`; let t = tiles.get(k);
+  if (t) { tiles.delete(k); tiles.set(k, t) } else if (ask) { t = new Image(); t.onload = draw; t.src = k; tiles.set(k, t); if (tiles.size > 500) tiles.delete(tiles.keys().next().value) }
+  return t?.naturalWidth ? t : null;
+}
+const draw = () => due ||= requestAnimationFrame(paint);
+function fit(c, k) { const d = devicePixelRatio, a = c.clientWidth, b = c.clientHeight; if (c.width !== Math.round(a * d) || c.height !== Math.round(b * d)) { c.width = Math.round(a * d); c.height = Math.round(b * d) } k.setTransform(d, 0, 0, d, 0, 0); k.clearRect(0, 0, a, b); return [a, b] }
+function layer(k, l, x, y, s, a, b, ask) {
+  const q = T * 2 ** l; for (let r = Math.max(0, Math.floor(y / q)); r * q < Math.min(M.height, y + b / s); r++) for (let c = Math.max(0, Math.floor(x / q)); c * q < Math.min(M.width, x + a / s); c++) { const t = tile(l, c, r, ask); if (t) k.drawImage(t, (c * q - x) * s, (r * q - y) * s, t.naturalWidth * 2 ** l * s + .4, t.naturalHeight * 2 ** l * s + .4) }
+}
+const start = () => Math.min(16, whole.clientWidth * .02), overview = () => (whole.clientWidth - 2 * start()) / M.width;
+function paint() {
+  due = 0; const [a, b] = fit(view, g), low = Math.min(b / M.height, a / M.width), sharp = Math.max(0, Math.min(L, Math.floor(.3 - Math.log2(zoom * devicePixelRatio))));
+  zoom = Math.min(4, Math.max(low, zoom)); const wide = a / zoom, high = b / zoom;
+  at.x = wide > M.width ? (M.width - wide) / 2 : Math.min(M.width - wide, Math.max(0, at.x)); at.y = high > M.height ? (M.height - high) / 2 : Math.min(M.height - high, Math.max(0, at.y));
+  g.save(); g.beginPath(); g.rect(-at.x * zoom, (M.first - at.y) * zoom, M.width * zoom, M.rows * zoom); g.clip(); g.imageSmoothingEnabled = zoom < 3;
+  for (let l = L; l > sharp; l--) layer(g, l, at.x, at.y, zoom, a, b, l === L); layer(g, sharp, at.x, at.y, zoom, a, b, true); g.restore();
+  // where each winding begins, and a scale
+  g.font = '13px "Segoe UI", system-ui, sans-serif'; g.textBaseline = 'top'; const every = [1, 2, 5, 10, 20].find(n => n * M.width / M.windings.length * zoom > 76) ?? 50, top = Math.max(0, (M.first - at.y) * zoom - 22);
+  for (const [n, x] of M.windings) { const p = (x - at.x) * zoom; if (n % every || p < -90 || p > a) continue; const t = every === 1 && zoom * M.width / M.windings.length > 160 ? `winding ${n}` : `${n}`; g.fillStyle = '#ffffffe6'; g.fillRect(p, top, g.measureText(t).width + 9, 20); g.fillStyle = '#f47230'; g.fillRect(p, top, 2, 20); g.fillStyle = '#191919'; g.fillText(t, p + 5, top + 3) }
+  const mm = [.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].findLast(n => n / 10 / cm * zoom < Math.min(170, a / 3)) ?? .5, bar = mm / 10 / cm * zoom, label = mm < 10 ? `${mm} mm` : mm < 1000 ? `${mm / 10} cm` : `${mm / 1000} m`;
+  g.fillStyle = '#ffffffe6'; g.fillRect(12, b - 40, bar + 16, 30); g.fillStyle = '#191919'; g.fillRect(20, b - 18, bar, 3); g.fillText(label, 20, b - 36);
+  const [c] = fit(whole, w), s = overview(), h = Math.max(9, M.height * s), y = (48 - h) / 2, x0 = start(); w.save(); w.beginPath(); w.rect(x0, y, M.width * s, h); w.clip(); w.translate(x0, y); w.scale(1, h / (M.height * s)); layer(w, Math.min(L, Math.max(0, Math.floor(-Math.log2(s * devicePixelRatio)))), 0, 0, s, c, M.height * s, true); w.restore();
+  w.strokeStyle = '#f47230'; w.lineWidth = 2; const fw = Math.max(6, Math.min(M.width, wide) * s), fh = Math.max(h, 9) + 10; w.strokeRect(x0 + Math.max(0, at.x) * s - Math.max(0, 6 - Math.min(M.width, wide) * s) / 2, (48 - fh) / 2, fw, fh);
+}
+const inside = e => { const r = view.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
+function scale(f, x = view.clientWidth / 2, y = view.clientHeight / 2) { const old = zoom; zoom = Math.min(4, Math.max(Math.min(view.clientHeight / M.height, view.clientWidth / M.width), zoom * f)); at.x += x / old - x / zoom; at.y += y / old - y / zoom; moved() }
+let wait; function moved() { draw(); clearTimeout(wait); wait = setTimeout(() => history.replaceState(null, '', `${location.search}#${Math.round(at.x + view.clientWidth / zoom / 2)},${Math.round(at.y + view.clientHeight / zoom / 2)},${zoom.toFixed(3)}`), 400) }
+function tell(e) {
+  const [a, b] = inside(e), x = at.x + a / zoom, y = at.y + b / zoom; if (x < 0 || y < 0 || x >= M.width || y >= M.height) return; const n = M.windings.findLast(q => q[1] <= x)[0], p = place(x, y);
+  $('at').textContent = `Winding ${n}, ${number(x * cm / 100, 2)} m from the left end` + (p ? `. In the scan: x ${p[2]}, y ${p[1]}, slice ${p[0]}` : '. No papyrus here');
+}
+const down = new Map();
+view.addEventListener('pointerdown', e => { view.setPointerCapture(e.pointerId); down.set(e.pointerId, inside(e)); tell(e) });
+for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, e => down.delete(e.pointerId));
+view.addEventListener('pointermove', e => {
+  tell(e); const old = down.get(e.pointerId); if (!old) return; const now = inside(e), other = [...down].find(([id]) => id !== e.pointerId)?.[1]; down.set(e.pointerId, now);
+  if (other) { const d = p => Math.hypot(p[0] - other[0], p[1] - other[1]) || 1; at.x -= (now[0] - old[0]) / 2 / zoom; at.y -= (now[1] - old[1]) / 2 / zoom; scale(d(now) / d(old), (now[0] + other[0]) / 2, (now[1] + other[1]) / 2) } else { at.x -= (now[0] - old[0]) / zoom; at.y -= (now[1] - old[1]) / zoom; moved() }
+});
+view.addEventListener('wheel', e => { e.preventDefault(); if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { at.x += (e.deltaX || e.deltaY) / zoom; moved() } else scale(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), ...inside(e)) }, { passive: false });
+view.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (k) { at.x += k[0] * view.clientWidth * .2 / zoom; at.y += k[1] * view.clientHeight * .2 / zoom; moved() } else if (e.key === '+' || e.key === '=') scale(1.5); else if (e.key === '-') scale(1 / 1.5); else return; e.preventDefault() });
+$('in').onclick = () => scale(2); $('out').onclick = () => scale(.5);
+let held = false; const go = e => { at.x = (e.clientX - whole.getBoundingClientRect().left - start()) / overview() - view.clientWidth / zoom / 2; moved() };
+whole.addEventListener('pointerdown', e => { held = true; whole.setPointerCapture(e.pointerId); go(e) }); whole.addEventListener('pointermove', e => held && go(e)); whole.addEventListener('pointerup', () => held = false);
+// #w62 = winding 62, #x,y,zoom = a place; without either: the middle of the strip, as high as the window
+function open() {
+  const h = decodeURIComponent(location.hash.slice(1)), n = h.match(/^w(\d+)$/), p = h.split(',').map(Number), full = Math.min(1, view.clientHeight / M.rows); zoom = full; at = { x: M.width / 2, y: M.first - (view.clientHeight / zoom - M.rows) / 2 };
+  if (n) at.x = M.windings.find(q => q[0] === +n[1])?.[1] ?? at.x; else if (p.length === 3 && p.every(Number.isFinite)) { zoom = p[2]; at = { x: p[0] - view.clientWidth / zoom / 2, y: p[1] - view.clientHeight / zoom / 2 } } else if (one.open) at.x = M.windings.find(q => q[0] === one.open)?.[1] ?? at.x; draw();
+}
+addEventListener('hashchange', open); new ResizeObserver(draw).observe(view); open();
+const test = new Image(); test.onerror = () => $('at').textContent = 'This browser cannot show the pictures (AVIF). A browser from 2023 or later can.'; test.src = `${one.id}/${L}/0_0.avif`;
+</script>
+</html>
