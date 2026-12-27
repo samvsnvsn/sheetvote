@@ -100,6 +100,8 @@ In PHerc. 800 the same fitter also got two inputs of others: with 17,493 patches
 
 Eight windows of PHerc. 1447 are fitted, slices 2,500 to 14,500, each with an input that one command made. The team publishes neither surface tracks nor checked patches for this scroll. In the seven windows where ATLAS-15k has patches, 133 cm² of them, 90 % of that area lies on one winding. Without our patches it was 21 and 25 % in the two windows where we tried.
 
+**[Look at a strip in the browser](https://samvsnvsn.github.io/sheetvote/)**: all windings of two of these windows, 8.2 m of papyrus, down to single fibres, and where each point lies in the scan.
+
 ![Nineteen windings of PHerc. 1447 laid flat](docs/pherc1447_strip.jpg)
 
 *Windings 68 to 50 through the four lowest windows: 1.5 m of papyrus, 5.4 cm high (measured along the sheet; 5.2 cm of the scroll), plain CT. The same crack comes back once a turn and runs through all four. No fit knew of its neighbours. In these windings 128 patches of other people cross the three borders, and 127 of them run on in the same column. Further out that ends: beyond winding 80 the two counts at slice 5,500 are one winding apart, and none of the 21 patches there keeps its column.*
