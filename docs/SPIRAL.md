@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 28 December 2026, 02:16 UTC.
+Written on 28 December 2026, 04:11 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -518,5 +518,14 @@ sheetvote spiral PHerc0358 --z 3500 5000 --patches --windings --out spiral/PHerc
 `--patches` takes the patches of [our data set](DATASET.md) in place of new tracings. `--windings` takes finished windings in place of a count: those that [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has published for 21 scrolls, all 13 prize scrolls among them. The program fetches both. The cut and the links stay as they are. From a fresh installation this took 7 minutes for 1,500 slices, without a graphics card. The numbers of sheetwalk run through the whole height of a scroll, so windows on top of each other get the same ones. Since version 1.9.2 they are read off at one height, where a winding is one turn, and no longer along the rows of the file, because in a few windings of PHerc. 813 a row goes round the scroll twice. In the window of PHerc. 800 that changed 0.5 % of the points, all in the innermost windings, in the one of Paris 4 at z 13400 0.001 %.
 
 `--windings` alone traces new patches, more of them on top of each other than the data set holds, and leaves only the count to sheetwalk: 15 minutes for 1,500 slices of PHerc. 1447 on 12 cores, with 9 GB of memory (measured with version 1.9.2, installed afresh, downloads included). Both options also take a path: `--patches` a zip or a folder that `sheetvote export` made, `--windings` a folder with one tifxyz surface a winding, w001, w002 and so on outwards, each one turn from the first column to the last. The windings of an earlier fit are such a folder.
+
+**With other people's surfaces beside ours.** On Paris 4 the best input here is the one with the team's automatic fibre strips beside our patches (WKF in the tables above). [bench/add_strips.py](../bench/add_strips.py) lays them into a window that the command has made:
+
+```bash
+sheetvote spiral PHercParis4 --z 9900 10900 --windings --out spiral/Paris4
+python bench/add_strips.py spiral/Paris4 all_strips
+```
+
+`all_strips` is the unpacked file of [the team's strips](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) (29 GB). The strips take the winding numbers of the window and are cut where these change; a strip that runs up the scroll is moved 4 voxels inwards, from the back of the papyrus to its front; then the largest pieces go in until the fit draws one of them as often as one of ours. From our patches of WK at z 13400 to 14400 the script makes the input that was fitted, the same 14,533 pieces with every vertex in the same place. Any folder of tifxyz surfaces in the voxels of the window will do, but nothing else has been tried. The team has published no such strips for the 13 prize scrolls yet.
 
 The winding numbers hold between neighbours, not from the middle of the scroll outwards. We held those of our cut patches on Paris 4 (z 9900 to 10900) against what people drew there: 99 % of the points on their arcs along a sheet and 93 % of their marks that count windings lie on a patch with the right number, as far as they lie on one at all (79 and 74 %). But two counts of the same slices of PHerc. 800, one on the team's tracks and one on ours, drift apart by up to seven windings from one side of the scroll to the other.

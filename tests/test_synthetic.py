@@ -5,6 +5,7 @@ A tracer that walks through the glued spot may come out on the wrong sheet.  Vot
 import json
 import re
 import tarfile
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -387,6 +388,35 @@ def test_patches_are_cut_where_the_count_changes(tmp_path):
     for piece in found["bad"]:
         turns = np.arctan2(piece[:, 1] - 1000, piece[:, 2] - 1000) / 2 / np.pi % 1
         assert np.ptp(np.rint((np.hypot(*(piece[:, 1:] - 1000).T) - 400) / 40 - turns)) == 0
+
+
+def test_strips_beside_our_patches(tmp_path, monkeypatch):
+    """The same spiral sheet, a window with one patch of ours, and strips of other people: one runs round the scroll, one up the
+    scroll (it lies on the back of the papyrus), one is small, one lies above the window."""
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "bench"))
+    from add_strips import add
+    place = lambda z, turn, winding: np.stack([z, 1000 + (400 + 40 * (winding + turn)) * np.sin(2 * np.pi * turn), 1000 + (400 + 40 * (winding + turn)) * np.cos(2 * np.pi * turn)], -1)
+    grid = lambda low, high, start, end, step: np.meshgrid(np.arange(low, high, step), np.arange(start, end, step / 3260), indexing="ij")      # winding 3 is 3260 voxels long
+    z, turn, winding = np.meshgrid(np.arange(0, 600, 8.0), np.arange(-0.5, 0.5, 0.001), np.arange(8), indexing="ij")
+    (tmp_path / "window/whole/windings").mkdir(parents=True)
+    np.savez(tmp_path / "window/whole/windings/band_0_600.npz", zyx=place(z, turn, winding).reshape(-1, 3))
+    np.savez(tmp_path / "window/whole/windings/wind.npz", wind=winding.ravel().astype(int), sense=1)
+    (tmp_path / "window/whole/axis.json").write_text(json.dumps({"control_points": [dict(x=1000, y=1000, z=0)]}))
+    (tmp_path / "window/request.json").write_text(json.dumps(dict(z=[0, 600])))
+    (tmp_path / "window/overrides.json").write_text("{}")
+    tifxyz.write_tifxyz(tmp_path / "window/pieces/patches", "ours", tifxyz.tifxyz_files(place(*grid(20, 580, -0.2, 0.05, 20), 3.0), spacing=20, um=9.6))
+    for name, box in dict(round=(200, 320, -0.3, 0.3), up=(20, 580, 0.1, 0.14), small=(100, 280, 0.2, 0.23), above=(700, 900, -0.3, 0.3)).items():
+        tifxyz.write_tifxyz(tmp_path / "strips/fibres", name, tifxyz.tifxyz_files(place(*grid(*box, 5), 3.0), spacing=5, um=9.6))
+    add(tmp_path / "window", tmp_path / "strips", jobs=2)
+    off = {}
+    for folder in (tmp_path / "window/pieces/patches").iterdir():
+        p = tifxyz.read_tifxyz(folder)[0]
+        p = p[np.isfinite(p[..., 0])]
+        off[folder.name] = np.hypot(*(p[:, 1:] - 1000).T) - 520 - 40 * np.arctan2(p[:, 1] - 1000, p[:, 2] - 1000) / 2 / np.pi
+    assert sorted(off) == ["ours", "strip_round_00", "strip_up_00"]      # half of the draws are theirs without the small one
+    assert abs(off["strip_round_00"]).max() < 0.1 and np.allclose(off["strip_up_00"], -4, atol=0.1)
+    with pytest.raises(SystemExit, match="has its strips already"):
+        add(tmp_path / "window", tmp_path / "strips")
 
 
 def test_rays_stop_where_the_count_contradicts_itself(tmp_path, monkeypatch):
