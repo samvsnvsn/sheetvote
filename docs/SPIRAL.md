@@ -6,7 +6,7 @@ The team unrolls whole scrolls with a spiral fit. Its main input are surface pat
 
 **Yes.** `sheetvote spiral` makes the whole input of a fit from public data, without a hand-set point or a checked patch.
 
-- **PHerc. Paris 4, three windows.** Hidden marks of people that lie on the right winding of the fit, the mean of three kinds of marks and three windows: **76.5 %** with our patches and the winding numbers of sheetwalk (`--windings`), **73.5 %** with a count of our own in which the team's winding model votes (`--model-votes`), 68.3 % with the patches that people checked, 60.5 % with the fibre strips of the team's networks, 33.0 % with the winding inference alone. With the fibre strips beside our patches the first becomes **77.8 %** ([how](#results-one-by-one)). Against the checked patches the first is 8.2 points ahead (95 % interval +6.1 to +10.5), the second 5.3 (+3.2 to +7.4), and both are ahead in each of the three windows. A second judge, which looks at the finished surfaces, puts the second ahead of the checked patches in all nine cells of [its table](#the-finished-surfaces-by-a-second-judge), and the first in slips and in pairs of marks, but not in jumps along the fibres.
+- **PHerc. Paris 4, three windows.** Hidden marks of people that lie on the right winding of the fit, the mean of three kinds of marks and three windows: **76.5 %** with our patches and the winding numbers of sheetwalk (`--windings`), **73.5 %** with a count of our own in which the team's winding model votes (`--model-votes`), 68.3 % with the patches that people checked, 60.5 % with the fibre strips of the team's networks, 33.0 % with the winding inference alone. With the fibre strips beside our patches the first becomes **77.8 %**, with OneSheet's patches as well **79.0 %** ([how](#results-one-by-one)). Against the checked patches the first is 8.2 points ahead (95 % interval +6.1 to +10.5), the second 5.3 (+3.2 to +7.4), and both are ahead in each of the three windows. A second judge, which looks at the finished surfaces, puts the second ahead of the checked patches in all nine cells of [its table](#the-finished-surfaces-by-a-second-judge), and the first in slips and in pairs of marks, but not in jumps along the fibres.
 - **Where the winding numbers come from.** [sheetwalk](https://github.com/musicowololo-source/sheetwalk) has numbered the sheets of 21 whole scrolls with rays and minimum cuts. It shares the surface prediction with us and nothing else. Cut and numbered by its windings our patches reach 5.2 points more than with our own count (+2.9 to +7.5), in minutes and without a graphics card. The patches count too: with sheetwalk's own patches and the same numbers (WW) it is 72.2 %, 4.3 points less than with ours (+2.8 to +6.0).
 - **Our own count needs nobody's windings.** It reaches 71.3 %, still 3.0 points more than checked patches (+1.2 to +5.0). When the team's winding model votes in it, in about 1,100 random cubes for 1,000 slices, that is worth 2.2 points more (+0.6 to +4.0).
 - **The count matters more than who looked at the patches.** [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/bcd32d2a878bc2111a65d4cd122cd54badf231a7/docs/unwrapping.md#evidence-from-fits) was the first to show that unchecked patches with counted windings beat checked ones. It has now given the checked patches a count as well, and then they are level with its own. We tried it with sheetwalk's numbers (VW): they bring the checked patches 6.9 points (+4.8 to +9.0), and then they are level with ours (75.1 against 76.5 %, difference +1.3, -0.5 to +3.2).
@@ -38,14 +38,14 @@ Each point with the test behind it. Points are those of the main score on Paris 
 [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#evidence-from-fits) published a good test for this, and we use it unchanged, so the numbers can be put side by side:
 
 - PHerc. Paris 4, three windows of 1,000 slices: z 9900 to 10900, 13400 to 14400, 8000 to 9000.
-- villa's fitter at commit `5a4388f`, 30,000 steps. Every fit gets the umbilicus, the outer shell, the sheet normals and the winding inference. No surface tracks, no points set by people, and fibres only where it says so. People made the first two. The rays of the winding inference, as [OneSheet points out](https://github.com/praysimanjuntak/onesheet/blob/b4d7142dc733ce1ae481ed17e3192f85290c9e73/docs/unwrapping.md#evidence-from-fits), were placed by the team with a fit that had checked patches; the fitter reads only the rays and where they cross a sheet. That is the same for every row.
+- villa's fitter at commit `5a4388f`, 30,000 steps. Every fit gets the umbilicus, the outer shell, the sheet normals and the winding inference. No surface tracks, no points set by people, and fibres only where it says so. People made the first two. The rays of the winding inference, as [OneSheet points out](https://github.com/praysimanjuntak/onesheet/blob/b4d7142dc733ce1ae481ed17e3192f85290c9e73/docs/unwrapping.md#evidence-from-fits), were placed by the team with a fit that had checked patches; the fitter reads only the rays and where they cross a sheet. That is the same for every row but one: with sheetwalk's rays in their place (WR) our patches reach 76.9 % against 76.5 (difference +0.4, -0.3 to +1.2), so the result does not rest on them.
 - The score is taken on marks of people that the fit does not read: arcs drawn along one sheet (within a slice, at z 8000 up the scroll), fibres that run up the scroll, and marks that count windings. A point is right if it lies within 0.45 windings and 6 voxels of where the fit puts it. The main number is the mean of the three kinds.
 
 In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced and no fit has read. Two more judges follow below. There the fits have the settings that `sheetvote spiral` writes, which leave out the outer shell and the winding inference.
 
 ## Results, one by one
 
-Written on 28 December 2026, 04:11 UTC.
+Written on 28 December 2026, 08:50 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -54,6 +54,7 @@ Written on 28 December 2026, 04:11 UTC.
 | **`sheetvote spiral --windings`: our patches, cut and numbered by sheetwalk's windings (WK)** | **71 %** | **81 %** | **78 %** | **76.5 %** | **+8.2** (+6.1 to +10.5) |
 | ... the same with `--patches`: from what is published alone (WS) | 68 % | 79 % | 79 % | 75.4 % | +7.1 (+5.0 to +9.5) |
 | **the same as WK, with the team's fibre strips beside our patches (WKF)** | **71 %** | **84 %** | **78 %** | **77.8 %** | **+9.6** (+7.5 to +11.9) |
+| **the same as WKF, with the patches that OneSheet's program grew and checked as well (WKA)** | **73 %** | **84 %** | **80 %** | **79.0 %** | **+10.7** (+8.6 to +13.1) |
 | **`sheetvote spiral --model-votes`: our patches, windings counted with votes of the team's model (CMV)** | **63 %** | **80 %** | **78 %** | **73.5 %** | **+5.3** (+3.2 to +7.4) |
 | `sheetvote spiral`: the same without the votes, no graphics card (CM4) | 62 % | 78 % | 74 % | 71.3 % | +3.0 (+1.2 to +5.0) |
 | our patches, windings counted on the team's tracks, whole (SOX) | 67 % | 81 % | 72 % | 73.3 % | +5.1 (+1.9 to +7.8) |
@@ -78,6 +79,8 @@ In brackets the 95 % interval. What stands behind the means:
 *That arc. The scan is cut along it over its whole length, 970 slices; up is towards the middle of the scroll. Dots: the 61 points that people set on this sheet, green on the winding that holds most of them, orange off it. Thick: that winding. Thin: the other windings of the same fit. In the middle of the picture the sheet runs through an empty space, so nothing beside it says how many windings are missing. With the team's tracks the count takes it for the next sheet inwards, and between the two the winding leaves the papyrus. By the score 61, 18, 54 and 56 of the 61 points are right.*
 
 **The team's fibres and winding model.** The prize page asks for this comparison. The winding inference is in every fit of this scroll; alone (A) it reaches 33 %. The fibres that people followed by hand do not help it in the first window, where 52 of them run (F, 28.3 %, without them 30.9, -2.6 points, -6.9 to +1.7). The strips that the team's networks laid along fibres by themselves, 35,498 to 40,541 in a window, bring it to 60.5 % (FS). The command is 13.0 points ahead of that (+9.8 to +16.2), and by the arcs and fibres alone 4.7 (+0.9 to +9.0). On the fibres alone the strips are ahead of everything: 48, 57 and 58 %, with `--model-votes` 38, 49 and 47. So the two were put together (WKF): the strips cut where sheetwalk's windings change, those that run up the scroll moved 4 voxels inwards, and the largest of them laid beside the patches of WK until they are half of what the fitter draws. The [plan](SPIRAL_PLAN.md) named this arm and its rule before the first of the three fits ran, and by that rule it is better than WK: 1.4 points (+0.3 to +2.5), +0.6, +3.1 and +0.5 in the three windows. The gain is on the fibres, where it is now 46, 58 and 52 % in place of 41, 51 and 49. By the arcs and the winding marks alone nothing changes (-0.5, -2.1 to +1.2). OneSheet [found the same](https://github.com/praysimanjuntak/onesheet/blob/f657d0e37c21/docs/unwrapping.md#finished-windings-instead-of-a-count) on the same day with its own patches, sheetwalk's numbers and only the strips that run round the scroll: 75.8 in place of 74.5. The team has published such strips for none of the 13 prize scrolls yet.
+
+**Everything together (WKA).** Last, the patches that OneSheet's program grew and checked in the same windows (13,874, 13,957 and 13,931) were cut where sheetwalk's windings change, like ours, and laid beside the patches and strips of WKF, and the numbers were told anew over our pieces and OneSheet's. That gives 79.0 % in the mean, the highest we know of. Against WK it is 2.5 points (+1.4 to +3.6), against WKF +1.8, +0.1 and +1.6 in the three windows and +1.1 in the mean (-0.0 to +2.2). The [plan](SPIRAL_PLAN.md) had asked for an interval that lies above zero as a whole. This one begins at zero, so by that rule WKA is not better than WKF. The three inputs [can be loaded as they were fitted](https://github.com/samvsnvsn/sheetvote/releases/tag/spiral-v1): `PHercParis4_everything_z*.zip`.
 
 The team's newer [winding surface model](https://huggingface.co/scrollprize/winding_surface_model_v3) is what votes in our count. In about 1,100 random cubes of 192 voxels, a fifth of the window, it numbers the sheets, also across a gap where our tracks see no neighbour. Every pair of track pieces with a clear number in a cube votes for the windings between them, with a quarter of the weight of two tracks that cross. A graphics card needs half an hour for it.
 
@@ -248,6 +251,9 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 936 / 1,051 / 1,018 | 62.1<br><sub>74 / 31 / 82</sub> | 78.0<br><sub>95 / 46 / 93</sub> | 76.5<br><sub>95 / 44 / 90</sub> | 72.2 |
 | **VW**: V, cut and told by the same windings in the same way as WK | 9,321 / 14,926 / 12,513 | 66.0<br><sub>71 / 40 / 87</sub> | 79.1<br><sub>90 / 52 / 95</sub> | 80.2<br><sub>99 / 49 / 92</sub> | 75.1 |
 | **WKF**: WK and the team's automatic fibre strips together | 23,283 / 27,066 / 24,319 | 71.2<br><sub>83 / 46 / 84</sub> | 83.9<br><sub>99 / 58 / 95</sub> | 78.4<br><sub>93 / 52 / 90</sub> | 77.8 |
+| **WKA**: WKF and the patches that OneSheet grew and checked, all told by sheetwalk's windings | 39,035 / 42,577 / 40,100 | 73.0<br><sub>86 / 46 / 86</sub> | 84.0<br><sub>98 / 58 / 96</sub> | 80.0<br><sub>96 / 52 / 91</sub> | 79.0 |
+| **WR**: WK, with sheetwalk's rays in the place of the team's winding inference | 11,318 / 12,533 / 11,355 | 70.5<br><sub>85 / 41 / 86</sub> | 81.9<br><sub>97 / 53 / 96</sub> | 78.2<br><sub>96 / 49 / 89</sub> | 76.9 |
+| **WJ**: only what sheetwalk and [vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) agree on, in patches, told windings and rays | 13,415 / 14,613 / 13,327 | 62.8<br><sub>76 / 33 / 80</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.9<br><sub>88 / 44 / 89</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.1 |
 | *published by OneSheet: ... with counted windings* | | 66.7<br><sub>76 / 40 / 84</sub> | 77.6<br><sub>87 / 54 / 92</sub> | 79.9<br><sub>100 / 48 / 92</sub> | 74.7 |
@@ -292,6 +298,14 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | WKF against WK | +1.4 | +0.3 to +2.5 | 3 |
 | WKF against V | +9.6 | +7.5 to +11.9 | 3 |
 | WKF against FS | +17.3 | +14.4 to +20.5 | 3 |
+| WKA against WKF | +1.1 | -0.0 to +2.2 | 3 |
+| WKA against WK | +2.5 | +1.4 to +3.6 | 3 |
+| WKA against V | +10.7 | +8.6 to +13.1 | 3 |
+| WR against WK | +0.4 | -0.3 to +1.2 | 3 |
+| WJ against WK | -7.8 | -10.5 to -4.9 | 1 |
+| WJ against WR | -7.7 | -10.9 to -4.8 | 1 |
+| WR against V | +8.6 | +6.4 to +11.0 | 3 |
+| WJ against V | +6.2 | +2.3 to +10.1 | 1 |
 | SOCRX against SS | +5.8 | +1.6 to +12.8 | 1 |
 | CM4 against SS | +2.5 | -3.7 to +10.7 | 1 |
 | SS against V | +2.3 | -4.6 to +7.6 | 1 |
@@ -336,7 +350,10 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 8.5 % / 84 % / 12.7 | 0.7 % / 99 % / 10.0 | 2.0 % / 96 % / 11.0 |
 | **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 9.5 % / 80 % / 13.0 | 0.0 % / 100 % / 10.6 | 2.0 % / 97 % / 11.3 |
 | **VW**: V, cut and told by the same windings in the same way as WK | 10.0 % / 83 % / 12.4 | 1.4 % / 99 % / 9.4 | 2.3 % / 95 % / 10.8 |
-| **WKF**: WK and the team's automatic fibre strips together | 7.7 % / 85 % / 11.8 | 0.7 % / 100 % / 9.3 |  |
+| **WKF**: WK and the team's automatic fibre strips together | 7.7 % / 85 % / 11.8 | 0.7 % / 100 % / 9.3 | 2.3 % / 96 % / 10.5 |
+| **WKA**: WKF and the patches that OneSheet grew and checked, all told by sheetwalk's windings |  |  | 2.3 % / 96 % / 10.6 |
+| **WR**: WK, with sheetwalk's rays in the place of the team's winding inference | 8.0 % / 84 % / 12.4 |  | 2.9 % / 96 % / 10.7 |
+| **WJ**: only what sheetwalk and [vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) agree on, in patches, told windings and rays | 8.7 % / 85 % / 11.9 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: ... with counted windings* | 7.1 % / 83 % / 10.5 | 0.7 % / 100 % / 8.9 | 2.5 % / 96 % / 8.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 7.9 % / 84 % / 10.8 | 0.0 % / 100 % / 9.1 | 2.9 % / 95 % / 8.8 |
@@ -465,6 +482,7 @@ Notes:
 ## Repeat the tests
 
 - **Paris 4.** [PHercParis4_windows.zip](https://github.com/samvsnvsn/sheetvote/releases/download/spiral-v1/PHercParis4_windows.zip) (232 MB) holds the inputs WK and WS of all three windows exactly as they were fitted, with the settings of each fit. The rest of the test is [OneSheet's](https://github.com/praysimanjuntak/windcon/tree/f8f20418da602dd1c4a83c181fef6c6ebc5c5018/experiments/spiral_fit): it fetches the team's part of the input, hides the marks of people and scores a fit by them. Four fits side by side take about 1.6 hours on one RTX 4090.
+- **Paris 4, everything together (WKA, 79.0 %).** The same for the input with the highest mean, one file a window: [z 9900](https://github.com/samvsnvsn/sheetvote/releases/download/spiral-v1/PHercParis4_everything_z09900.zip) (196 MB), [z 13400](https://github.com/samvsnvsn/sheetvote/releases/download/spiral-v1/PHercParis4_everything_z13400.zip) (238 MB), [z 8000](https://github.com/samvsnvsn/sheetvote/releases/download/spiral-v1/PHercParis4_everything_z08000.zip) (216 MB). The name of a piece says where it comes from: `ss_` ours, `os_` OneSheet's, `fs_` the team's strips.
 - **Prize scrolls, by villa's own measure.** [bench/atlas15k.py](../bench/atlas15k.py) writes the ATLAS-15k patches of a scroll as tifxyz, with `--z` cut to a window. Take a copy of the `dataset` folder, put them in the place of `verified_patches`, leave out `drawn_control_points.json`, and start the same fit once more with `FIT_SPIRAL_RESUME_PATH` set to its last checkpoint. It has no steps left to do, and writes to `satisfied_fitted.json` how much of each patch lies on one winding.
 - **Finished windings of anybody.** [bench/windings_judge.py](../bench/windings_judge.py) asks the same of a folder with one surface a winding: of a fit, of sheetwalk's release, of your own unrolling. It takes 15 seconds a window on 12 cores, and no graphics card.
 - **The numbers of a whole scroll.** [bench/numbers_judge.py](../bench/numbers_judge.py) takes a [whole-scroll input](DATASET.md#whole-scrolls-ready-for-the-spiral-fit), unpacked, and says which share of its winding numbers is right, by the same patches: the last column of that table, a minute a scroll.
@@ -519,7 +537,7 @@ sheetvote spiral PHerc0358 --z 3500 5000 --patches --windings --out spiral/PHerc
 
 `--windings` alone traces new patches, more of them on top of each other than the data set holds, and leaves only the count to sheetwalk: 15 minutes for 1,500 slices of PHerc. 1447 on 12 cores, with 9 GB of memory (measured with version 1.9.2, installed afresh, downloads included). Both options also take a path: `--patches` a zip or a folder that `sheetvote export` made, `--windings` a folder with one tifxyz surface a winding, w001, w002 and so on outwards, each one turn from the first column to the last. The windings of an earlier fit are such a folder.
 
-**With other people's surfaces beside ours.** On Paris 4 the best input here is the one with the team's automatic fibre strips beside our patches (WKF in the tables above). [bench/add_strips.py](../bench/add_strips.py) lays them into a window that the command has made:
+**With other people's surfaces beside ours.** On Paris 4 the fit gets better still with the team's automatic fibre strips beside our patches (WKF in the tables above). [bench/add_strips.py](../bench/add_strips.py) lays them into a window that the command has made:
 
 ```bash
 sheetvote spiral PHercParis4 --z 9900 10900 --windings --out spiral/Paris4

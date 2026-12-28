@@ -223,7 +223,7 @@ Added on 28 December 2026, 02:15 UTC. Known by then: everything above, and WKF i
 <!-- ledger -->
 ## What became of each
 
-State of 28 December 2026, 02:16 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
+State of 28 December 2026, 08:41 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -254,7 +254,7 @@ State of 28 December 2026, 02:16 UTC. Three numbers are the shares of hidden poi
 | 03:56, 07:15 | PHerc. 1447 with votes in the count | z 7000: with not fitted, without not fitted; z 8500: with not fitted, without 91.1 %. The counts with votes for these two and for z 10000 were stopped at 09:27: the hours went into WK, WS and JN |
 | 05:34 | CMVF | **CMVF** not fitted |
 | 07:41 | VL | **VL** not fitted. OneSheet has [published](https://github.com/praysimanjuntak/onesheet/blob/0147132f66068e2928b7fad8dbc8d1a2735affbb/docs/unwrapping.md#evidence-from-fits) the same test with its own count: 66.7 / 77.6 / 79.9 |
-| 09:25 | WK, JN | **WK** 70.6 / 80.8 / 78.0, **JN** not fitted |
+| 09:25 | WK, JN | **WK** 70.6 / 80.8 / 78.0, **JN** not fitted. JN was put off on 28 December at 04:04: the graphics card went to other work |
 | 09:35 | WS | **WS** 67.9 / 79.4 / 78.9. Ahead of V with its whole interval (5.0 to 9.5), so such inputs for whole prize scrolls are [published](DATASET.md#whole-scrolls-ready-for-the-spiral-fit) |
 | 09:35 | PHerc. 800 with the numbers of sheetwalk | ours 85.9 %, ours, numbered by sheetwalk 87.8 % |
 | 09:25 | PHerc. 1447 above z 16,000 | given up, see there |
@@ -264,9 +264,9 @@ State of 28 December 2026, 02:16 UTC. Three numbers are the shares of hidden poi
 | 13:37 | WZ: PHerc. 800 from the published file | 85.8 %, the input for the window alone (WK) 87.8 %. 2.0 points behind (1.2 to 3.0), less than the 3 of the rule, so the files stay as they are |
 | 14:22 | VW | **VW** 66.0 / 79.1 / 80.2. WK is ahead by 1.3 points, 0.5 behind to 3.2 ahead: by the rule our patches are as good as the checked ones. In the last window the checked ones are ahead (by 2.2, 0.0 to 4.2). At 18:02 UTC, before any score of it, it was put ahead of the scrolls and windows that had not begun |
 | 21:26 | WKF | **WKF** 71.2 / 83.9 / 78.4. Ahead of WK by 1.4 points, the whole interval (0.3 to 2.5) above zero, so by the rule it is better. The gain is on the fibres: by arcs and winding marks alone the two are level (WKF 0.5 behind, 2.1 behind to 1.2 ahead) |
-| 21:45 | WK and V with a second seed | not fitted |
-| 28 Dec 00:01 | WR, WJ | **WR** not fitted, **WJ** not fitted |
-| 02:15 | WKA | **WKA** not fitted |
+| 21:45 | WK and V with a second seed | not fitted: on 28 December at 04:04 the graphics card went to other work |
+| 28 Dec 00:01 | WR, WJ | **WR** 70.5 / 81.9 / 78.2, **WJ** 62.8 / – / –. WR is level with WK: 0.4 points ahead, 0.3 behind to 1.2 ahead, so by the rule it is not better. But it needs nothing from the team's winding inference, whose rays were placed with the help of a fit that had checked patches. WJ was 7.8 points behind WK in its first window, so I stopped the other two |
+| 02:15 | WKA | **WKA** 73.0 / 84.0 / 80.0. The highest mean so far. Ahead of WKF by 1.1 points, but the interval begins at zero (0.0 behind to 2.2 ahead), so by the rule it is not better. Against WK it is 2.5 points (1.4 to 3.6) |
 <!-- /ledger -->
 
 ## All differences
@@ -395,7 +395,30 @@ State of 28 December 2026, 02:16 UTC. Three numbers are the shares of hidden poi
 | WKF against A | +44.9 | +40.3 to +48.4 | 3 |
 | WKF against FS | +17.3 | +14.4 to +20.5 | 3 |
 | WKF against V | +9.6 | +7.5 to +11.9 | 3 |
+| WKF against CMV | +4.3 | +2.6 to +6.3 | 3 |
 | WKF against WK | +1.4 | +0.3 to +2.5 | 3 |
 | WKF against WW | +5.7 | +4.1 to +7.4 | 3 |
 | WKF against VW | +2.7 | +1.0 to +4.5 | 3 |
+| WKA against A | +46.0 | +41.2 to +49.7 | 3 |
+| WKA against FS | +18.4 | +15.6 to +21.7 | 3 |
+| WKA against V | +10.7 | +8.6 to +13.1 | 3 |
+| WKA against WK | +2.5 | +1.4 to +3.6 | 3 |
+| WKA against WW | +6.8 | +5.1 to +8.6 | 3 |
+| WKA against VW | +3.9 | +2.3 to +5.5 | 3 |
+| WKA against WKF | +1.1 | -0.0 to +2.2 | 3 |
+| WR against A | +43.9 | +39.0 to +47.7 | 3 |
+| WR against FS | +16.3 | +13.6 to +19.5 | 3 |
+| WR against V | +8.6 | +6.4 to +11.0 | 3 |
+| WR against CMV | +3.3 | +1.6 to +5.2 | 3 |
+| WR against WK | +0.4 | -0.3 to +1.2 | 3 |
+| WR against WW | +4.7 | +3.2 to +6.5 | 3 |
+| WR against VW | +1.8 | +0.0 to +3.5 | 3 |
+| WJ against A | +31.9 | +26.8 to +36.7 | 1 |
+| WJ against FS | +9.4 | +4.5 to +14.5 | 1 |
+| WJ against V | +6.2 | +2.3 to +10.1 | 1 |
+| WJ against CMV | -0.1 | -4.0 to +4.1 | 1 |
+| WJ against WK | -7.8 | -10.5 to -4.9 | 1 |
+| WJ against WW | +0.7 | -3.1 to +4.4 | 1 |
+| WJ against VW | -3.3 | -7.4 to +0.8 | 1 |
+| WJ against WR | -7.7 | -10.9 to -4.8 | 1 |
 <!-- /differences -->
