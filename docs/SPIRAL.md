@@ -45,7 +45,7 @@ In the prize scrolls the judge is ATLAS-15k: patches that somebody else traced a
 
 ## Results, one by one
 
-Written on 27 December 2026, 23:24 UTC.
+Written on 28 December 2026, 01:48 UTC.
 
 **Paris 4, next to patches that people checked.** Hidden points on the right winding:
 
@@ -105,8 +105,8 @@ Between sheetstack's input and the patches that people checked no difference can
 | PHerc. 1447, z 7000 | 82 % / 4.3 % | 86 % / 6.9 % | 89 % / 6.9 % | 89 % / 3.1 % | 91 % / 3.5 % | 90 % / 2.1 % | 97 / 97 / 96 | 96 / 96 / 96 |
 | PHerc. 1447, z 8500 | 93 % / 2.6 % | 92 % / 3.6 % | 93 % / 4.2 % | 92 % / 4.3 % | 93 % / 4.4 % | 93 % / 4.8 % | 96 / 95 / 96 | 96 / 96 / 95 |
 | PHerc. 1447, z 10000 | 93 % / 2.4 % | 93 % / 2.8 % | 95 % / 2.7 % | 94 % / 1.5 % | 93 % / 2.9 % | 91 % / 2.1 % | 97 / 96 / 95 | 97 / 97 / 97 |
-| PHerc. 1447, z 11500 | 88 % / 3.7 % |  | 95 % / 3.2 % | 97 % / 0.9 % |  | 97 % / 0.9 % | 99 / 99 / 98 | 99 / 98 / 98 |
-| PHerc. 1447, z 13000 | 86 % / 3.6 % |  | 93 % / 3.7 % | 95 % / 1.6 % |  | 93 % / 1.4 % | 97 / 96 / 97 | 97 / 96 / 96 |
+| PHerc. 1447, z 11500 | 88 % / 3.7 % | 92 % / 3.5 % | 95 % / 3.2 % | 97 % / 0.9 % | 97 % / 0.9 % | 97 % / 0.9 % | 99 / 99 / 98 | 99 / 98 / 98 |
+| PHerc. 1447, z 13000 | 86 % / 3.6 % | 90 % / 4.8 % | 93 % / 3.7 % | 95 % / 1.6 % | 96 % / 2.0 % | 93 % / 1.4 % | 97 / 96 / 97 | 97 / 96 / 96 |
 | PHerc. 800, z 11000 | 88 % / 3.7 % | 89 % / 5.0 % | 91 % / 5.4 % | 80 % / 7.2 % | 81 % / 9.7 % | 85 % / 9.5 % | 95 / 94 / 94 | 93 / 91 / 94 |
 | PHerc. 125, z 8000 |  | 66 % / 15.3 % | 84 % / 10.7 % |  | 82 % / 7.2 % | 85 % / 6.8 % |  |  |
 | PHerc. 358, z 3500 |  | 84 % / 7.8 % | 89 % / 6.4 % |  | 86 % / 8.6 % | 90 % / 7.0 % |  |  |
@@ -116,7 +116,7 @@ Between sheetstack's input and the patches that people checked no difference can
 | PHerc. 1218, z 11000 |  | 63 % / 14.8 % | 77 % / 13.1 % |  | 80 % / 10.7 % | 82 % / 7.7 % |  |  |
 | PHerc. 1545, z 8000 |  | 75 % / 12.3 % | 83 % / 9.5 % |  | 78 % / 6.1 % | 81 % / 6.2 % |  |  |
 | **all windows with a count of our own** | **88 % / 3.4 %** |  | **93 % / 4.4 %** | **88 % / 3.9 %** |  | **90 % / 4.9 %** | | |
-| **all windows with sheetwalk's numbers in our fit** |  | **83 % / 7.0 %** | **89 % / 6.4 %** |  | **87 % / 6.1 %** | **89 % / 5.8 %** | | |
+| **all windows with sheetwalk's numbers in our fit** |  | **84 % / 6.7 %** | **89 % / 6.2 %** |  | **88 % / 5.4 %** | **90 % / 5.1 %** | | |
 
 *Cells: share of the area that lies within 6 voxels of one winding / share of what is met at all that lies on another winding than the rest of its patch ([bench/windings_judge.py](../bench/windings_judge.py)). KOLLEMA: right pairs on one sheet inside a crop / over two crops / on sheets that touch, in %. All measured on the finished surfaces.*
 
@@ -173,9 +173,9 @@ The eight windows of PHerc. 1447 lie one above the other, slices 2,500 to 14,500
 | z 7000 | 131 | 37 % | **95 % of 131** | 99 % |
 | z 8500 | 29 | 55 % | **88 % of 34** | 97 % |
 | z 10000 | 46 | 76 % | **96 % of 47** | 96 % |
-| z 11500 | 118 | 31 % | not fitted | 98 % |
-| z 13000 | 123 | 74 % | not fitted | 100 % |
-| **all** | **652** | **59 %** | **97 % of 417** | **98 %** |
+| z 11500 | 118 | 31 % | **92 % of 119** | 98 % |
+| z 13000 | 123 | 74 % | **100 % of 123** | 100 % |
+| **all** | **652** | **59 %** | **97 % of 659** | **98 %** |
 
 *Of sheetwalk's windings a few more patches can be asked, 660 in all.*
 
@@ -190,11 +190,11 @@ At z 4000, 5500, 10000 and 13000 nearly all of the others are one winding off: o
 
 *The last two columns: share of the area of ATLAS-15k on one winding. The middle line was put right in the same step, so a part of the gain at z 7000 may be its. It does not mend a join by itself: at z 10000 both fits of the table above have the better line, and 76 % keep their number.*
 
-![Four windings in the middle slice of six windows](pherc1447_slices.png)
+![Four windings in the middle slice of eight windows](pherc1447_slices.png)
 
-*Windings 68, 62, 56 and 50 in the middle slice of each of the six windows.*
+*Windings 68, 62, 56 and 50 in the middle slice of each of the eight windows.*
 
-**The strip.** The flat papyrus at the top of the [README](../README.md) is made of these six fits with one count. In the slice that two windows share, every column goes on in the nearest sheet of the next window; nothing else joins them, and no patch of other people had a part in it. 417 of these patches cross a border, and 402 of them run on in the same column of the strip, within 1 cm.
+**The strip.** The flat papyrus at the top of the [README](../README.md) is made of these eight fits with one count. In the slice that two windows share, every column goes on in the nearest sheet of the next window; nothing else joins them, and no patch of other people had a part in it. 659 of these patches cross a border, and 634 of them run on in the same column of the strip, within 1 cm.
 
 
 ### What it took, step by step
@@ -246,6 +246,7 @@ Share of the hidden points that lie on the right winding, in %: the mean of the 
 | **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 2,397 / 2,609 / 2,344 | 67.9<br><sub>81 / 39 / 84</sub> | 79.4<br><sub>97 / 49 / 92</sub> | 78.9<br><sub>97 / 48 / 91</sub> | 75.4 |
 | **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 936 / 1,051 / 1,018 | 62.1<br><sub>74 / 31 / 82</sub> | 78.0<br><sub>95 / 46 / 93</sub> | 76.5<br><sub>95 / 44 / 90</sub> | 72.2 |
 | **VW**: V, cut and told by the same windings in the same way as WK | 9,321 / 14,926 / 12,513 | 66.0<br><sub>71 / 40 / 87</sub> | 79.1<br><sub>90 / 52 / 95</sub> | 80.2<br><sub>99 / 49 / 92</sub> | 75.1 |
+| **WKF**: WK and the team's automatic fibre strips together | 23,283 / 27,066 / 24,319 | 71.2<br><sub>83 / 46 / 84</sub> | not run | not run |  |
 | *published by OneSheet: no patches* | | 28.5 | 29.2 | 41.7 | 33.1 |
 | *published by OneSheet: patches checked by people* | | 55.5<br><sub>73 / 29 / 64</sub> | 73.9<br><sub>88 / 44 / 89</sub> | 74.8<br><sub>99 / 49 / 76</sub> | 68.1 |
 | *published by OneSheet: ... with counted windings* | | 66.7<br><sub>76 / 40 / 84</sub> | 77.6<br><sub>87 / 54 / 92</sub> | 79.9<br><sub>100 / 48 / 92</sub> | 74.7 |
@@ -329,6 +330,7 @@ The main differences, over the windows that both have, with the 95 % interval wh
 | **WS**: our published patches and sheetwalk's published windings (`--patches`, `--windings`) | 8.5 % / 84 % / 12.7 | 0.7 % / 99 % / 10.0 | 2.0 % / 96 % / 11.0 |
 | **WW**: sheetwalk's own published patches, told by the same windings in the same way as WK | 9.5 % / 80 % / 13.0 | 0.0 % / 100 % / 10.6 | 2.0 % / 97 % / 11.3 |
 | **VW**: V, cut and told by the same windings in the same way as WK | 10.0 % / 83 % / 12.4 | 1.4 % / 99 % / 9.4 | 2.3 % / 95 % / 10.8 |
+| **WKF**: WK and the team's automatic fibre strips together | 7.7 % / 85 % / 11.8 |  |  |
 | *published by OneSheet: patches checked by people* | 12.9 % / 78 % / 12.4 | 2.2 % / 96 % / 9.3 | 5.5 % / 76 % / 9.8 |
 | *published by OneSheet: ... with counted windings* | 7.1 % / 83 % / 10.5 | 0.7 % / 100 % / 8.9 | 2.5 % / 96 % / 8.8 |
 | *published by OneSheet: OneSheet's grown patches, checked and with counted windings* | 7.9 % / 84 % / 10.8 | 0.0 % / 100 % / 9.1 | 2.9 % / 95 % / 8.8 |
@@ -348,8 +350,8 @@ Windows of 1,500 slices. Share of the area of the ATLAS-15k patches, which no fi
 | PHerc. 1447, z 7000 to 8500 | 181 patches, 17 cm² |  |  |  | **82.8 %** | **85.4 %** | 12,864 |
 | PHerc. 1447, z 8500 to 10000 | 197 patches, 17 cm² |  |  |  | **91.1 %** | **90.2 %** | 12,868 |
 | PHerc. 1447, z 10000 to 11500 | 173 patches, 14 cm² |  |  |  | **93.1 %** | **93.5 %** | 7,413 |
-| PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** |  | 10,486 |
-| PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** |  | 8,186 |
+| PHerc. 1447, z 11500 to 13000 | 161 patches, 13 cm² |  |  |  | **89.1 %** | **91.4 %** | 10,486 |
+| PHerc. 1447, z 13000 to 14500 | 154 patches, 12 cm² | 25.3 % |  |  | **88.5 %** | **88.0 %** | 8,186 |
 | PHerc. 800, z 11000 to 12500 | 836 patches, 79 cm² | 34.7 % | 75.9 % | 85.2 % | **85.9 %** | **87.8 %** | 18,066 |
 | PHerc. 125, z 8000 to 9500 | 158 patches, 16 cm² |  |  |  |  | **63.9 %** | 11,028 |
 | PHerc. 358, z 3500 to 5000 | 59 patches, 7 cm² |  |  |  |  | **78.7 %** | 18,961 |
@@ -383,8 +385,8 @@ Does the cut help? In PHerc. 800, with the same told windings and the density ma
 | PHerc. 1447, z 7000 |  |  |  | **97 / 96 / 92** | 95 / 95 / 97 |  |  |  | **88** | 90 |
 | PHerc. 1447, z 8500 |  |  |  | **96 / 95 / 96** | 95 / 95 / 96 |  |  |  | **91** | 92 |
 | PHerc. 1447, z 10000 |  |  |  | **96 / 95 / 96** | 95 / 95 / 97 |  |  |  | **93** | 93 |
-| PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** |  |  |  |  | **96** |  |
-| PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** |  | 42 |  |  | **94** |  |
+| PHerc. 1447, z 11500 |  |  |  | **98 / 98 / 97** | 98 / 97 / 98 |  |  |  | **96** | 97 |
+| PHerc. 1447, z 13000 | 67 / 45 / 91 |  |  | **96 / 94 / 97** | 96 / 94 / 97 | 42 |  |  | **94** | 95 |
 | PHerc. 800, z 11000 | 65 / 53 / 84 | 87 / 85 / 94 | 90 / 89 / 86 | **94 / 93 / 92** | 92 / 90 / 96 | 27 | 70 | 68 | **80** | 81 |
 | PHerc. 125, z 8000 |  |  |  |  | 92 / 88 / 94 |  |  |  |  | 80 |
 | PHerc. 358, z 3500 |  |  |  |  | 89 / 83 / 93 |  |  |  |  | 84 |
