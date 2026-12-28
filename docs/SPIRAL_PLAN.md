@@ -216,10 +216,14 @@ Added on 28 December 2026, 00:01 UTC. Known by then: everything above, and WK in
 - **Better rays for the fit: WR, and what two programs agree on: WJ.** In every fit above the fitter also reads the rays of the team's winding inference: 256,000 pairs of windings a step, against about 2,000 told pairs of ours. By [sheetwalk's test](https://github.com/musicowololo-source/sheetwalk) on rows that people counted, 86.7 % of such pairs are right, so the fit is told a good many wrong ones; for its own count it is 93.5 %, and it publishes that count in the same file format. **WR** is WK with sheetwalk's rays in the place of the team's, and nothing else changed. **WJ** asks a third program. [vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) 1.1.0 has numbered the three windows from the same surface prediction without knowing sheetwalk's numbers. By its own test on Paris 4 the two say the same for 92.9 % of the pairs, and then 97.9 % are right. In WJ our patches are cut where either count changes, sheetwalk's rays are split where the two part, and only the rest is told to the fit, through the rays and through the 30,000 told ones. All three windows, one fit each, after WKF and before JN. Better than WK only if the whole 95 % interval of the difference lies above zero. Reported whatever comes out.
 - **What was looked at before.** At z 9900 we asked three counts at the hidden marks. On the arcs the number is right at 95 % of the points with sheetwalk, 84 % with vesuvius-wraps, 94 % with its joined count of both; on the winding marks at 93, 90 and 85 %. The joined count was not better than sheetwalk's, so WJ takes what they agree on. Nothing else was chosen by these marks. sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, and vesuvius-wraps looked at 8,192 to 9,216 while it was made.
 
+Added on 28 December 2026, 02:15 UTC. Known by then: everything above, and WKF in all three windows (71.2, 83.9 and 78.4 %, 1.4 points ahead of WK, 0.3 to 2.5). Not known: any score of WR and WJ, and any fit with the patches named here and sheetwalk's numbers.
+
+- **Everything together: WKA.** WKF, and beside it the 13,874, 13,957 and 13,931 patches that OneSheet's program grew and checked in each window. They are cut where sheetwalk's windings change, like ours, and the told windings are drawn anew over our pieces and theirs. The strips are those of WKF. All three windows, one fit each, after WR and WJ and before JN. Better than WKF only if the whole 95 % interval of WKA minus WKF lies above zero. Reported whatever comes out.
+
 <!-- ledger -->
 ## What became of each
 
-State of 28 December 2026, 01:47 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
+State of 28 December 2026, 02:16 UTC. Three numbers are the shares of hidden points on the right winding in the windows of Paris 4 at z 9900 / 13400 / 8000, in %; a dash means that this window was not fitted. In the prize scrolls it is the share of the ATLAS-15k area on one winding. "Not fitted" says that there was no score by then. No score was left out. On 27 December at 16:03 UTC the memory of the machine was full and three fits stopped; they went on from their last checkpoints: WW at z 8000 from step 24,000 of 30,000, WK of PHerc. 826 and 813 from steps 9,000 and 8,000.
 
 | named | what | what became of it |
 |---|---|---|
@@ -259,9 +263,10 @@ State of 28 December 2026, 01:47 UTC. Three numbers are the shares of hidden poi
 | 11:48 | PHerc. 1447, the other six windows with one count | z 4000: 93.1 %; z 8500: 90.2 %; z 10000: 93.5 %; z 11500: 91.4 %; z 13000: 88.0 %. z 2500, where ATLAS-15k has no patch: 95.7 % by ATLAS-30K (own count 94.7 %) |
 | 13:37 | WZ: PHerc. 800 from the published file | 85.8 %, the input for the window alone (WK) 87.8 %. 2.0 points behind (1.2 to 3.0), less than the 3 of the rule, so the files stay as they are |
 | 14:22 | VW | **VW** 66.0 / 79.1 / 80.2. WK is ahead by 1.3 points, 0.5 behind to 3.2 ahead: by the rule our patches are as good as the checked ones. In the last window the checked ones are ahead (by 2.2, 0.0 to 4.2). At 18:02 UTC, before any score of it, it was put ahead of the scrolls and windows that had not begun |
-| 21:26 | WKF | **WKF** 71.2 / – / – |
+| 21:26 | WKF | **WKF** 71.2 / 83.9 / 78.4. Ahead of WK by 1.4 points, the whole interval (0.3 to 2.5) above zero, so by the rule it is better. The gain is on the fibres: by arcs and winding marks alone the two are level (WKF 0.5 behind, 2.1 behind to 1.2 ahead) |
 | 21:45 | WK and V with a second seed | not fitted |
 | 28 Dec 00:01 | WR, WJ | **WR** not fitted, **WJ** not fitted |
+| 02:15 | WKA | **WKA** not fitted |
 <!-- /ledger -->
 
 ## All differences
@@ -387,4 +392,10 @@ State of 28 December 2026, 01:47 UTC. Three numbers are the shares of hidden poi
 | VW against CM4 | +3.8 | +1.2 to +6.5 | 3 |
 | VW against CMV | +1.6 | -0.6 to +3.8 | 3 |
 | VW against WW | +2.9 | +0.7 to +5.2 | 3 |
+| WKF against A | +44.9 | +40.3 to +48.4 | 3 |
+| WKF against FS | +17.3 | +14.4 to +20.5 | 3 |
+| WKF against V | +9.6 | +7.5 to +11.9 | 3 |
+| WKF against WK | +1.4 | +0.3 to +2.5 | 3 |
+| WKF against WW | +5.7 | +4.1 to +7.4 | 3 |
+| WKF against VW | +2.7 | +1.0 to +4.5 | 3 |
 <!-- /differences -->
