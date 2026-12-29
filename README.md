@@ -39,7 +39,7 @@ The team wants winding constraints that are "precise and fast enough to use wide
 
 ## An input for the spiral fit, from one command
 
-The team unrolls whole scrolls with a spiral fit. Its main input are patches that people have checked, and only Paris 4 has many of those. This makes one for any prize scroll, from the surface prediction, the masked scan, the sheet normals and a middle line. The middle line was drawn by the team for seven of the 13 scrolls and found by a program for the other six.
+The team unrolls whole scrolls with a spiral fit. Its main input are patches that people have checked, and only Paris 4 has many of those. This makes one for any prize scroll, from the surface prediction, the masked scan, the sheet normals and a middle line. The middle line was drawn by hand for seven of the 13 scrolls and found by a program for the other six.
 
 ```bash
 sheetvote spiral PHerc1447 --z 13000 14500 --windings --out spiral/PHerc1447_z13000
@@ -286,7 +286,7 @@ sheetvote scrolls      # the 36 scrolls whose published predictions it knows by 
 ## What it cannot do
 
 - It works on the surface prediction. Where two sheets are glued together in the prediction over centimetres, all tracings make the same mistake and agree on it.
-- It gives patches, not a scroll. `sheetvote spiral` numbers the windings of a window, but these numbers hold between neighbours, not from the middle of the scroll outwards. The middle line itself is an input: for seven of the 13 prize scrolls the team drew it by hand, for the other six, PHerc. 1447 among them, a program found it.
+- It gives patches, not a scroll. `sheetvote spiral` numbers the windings of a window, but these numbers hold between neighbours, not from the middle of the scroll outwards. The middle line itself is an input: for seven of the 13 prize scrolls it was drawn by hand, for the other six, PHerc. 1447 among them, a program found it.
 - The fit does not follow papyrus that is broken and folded. In our windows of PHerc. 813 and 826 only 56 and 62 % of the area of other people's patches lies on one winding: the windings of a fit are smooth, and they cut across the folds.
 - A window of 1,500 slices is one fit, and its last 25 slices are its worst. Without `--windings` each window has a count of its own, and the counts of neighbours part: over the borders of our eight windows of PHerc. 1447 59 % of other people's patches keep their number ([border by border](docs/SPIRAL.md#where-two-windows-meet)). With it all windows take their numbers from one count over the whole height.
 - Confirmed means *several tracings agree*, not *a human has checked*. The error that is left is in the tables.
@@ -311,7 +311,7 @@ Sheet switches get a lot of attention at the moment. These tools do something el
 ## Credits
 
 - Surface predictions, scans, Lasagna fields, spiral datasets, hand-made sheets and fibres: [Vesuvius Challenge](https://scrollprize.org) (data CC BY-NC 4.0). The scans: G. Angelotti, S. Parsons, S. Johnson, E. R. Dal Prà, J. Rudolph, P. Tafforeau, A. Mirone, P. Henderson, H. Schilling, F. McDonald, D. Josey, Y. Nader, C. S. Parker, W. B. Seales, *Vesuvius Challenge - CT Scans of Herculaneum Papyri*, Vesuvius Challenge.
-- The count of the windings: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (MIT); the links between patches: `link_windings.py` of OneSheet; middle lines of the scrolls: drawn by the team where there is one, else found by [vesuvius-auto-umbilicus](https://github.com/laoniandisko/vesuvius-auto-umbilicus) (MIT); up to version 1.5.0 those of [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) (MIT). `sheetvote spiral` fetches these at fixed versions.
+- The count of the windings: [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (MIT); the links between patches: `link_windings.py` of OneSheet; middle lines of the scrolls: the hand-drawn ones that the team publishes, those of PHerc. 358, 800, 813 and 1203 by [Alexey Drobkov](https://github.com/AlexeyDrobkovStrikesBack/herculaneum-umbilici) (MIT), else found by [vesuvius-auto-umbilicus](https://github.com/laoniandisko/vesuvius-auto-umbilicus) (MIT); up to version 1.5.0 those of [yupengtang](https://github.com/yupengtang/vesuvius-3d-ink) (MIT). `sheetvote spiral` fetches these at fixed versions.
 - The formula that puts the density map right: [sheetstack](https://github.com/brilliantnodes/sheetstack) by Brilliant Nodes (Apache 2.0).
 - `--model-votes`: the [winding surface model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) of the Vesuvius Challenge team, run with the network code of [TriGeoInk3D](https://github.com/laoniandisko/trigeo-ink-3d) by Xiang Lee (MIT). Both are fetched at fixed versions.
 - `--windings`: made for and tried with the windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) (code MIT, data CC BY-NC 4.0).
